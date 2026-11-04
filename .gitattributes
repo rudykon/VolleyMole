@@ -1,0 +1,2 @@
+# Preserve the exact, hash-pinned upstream license, including its trailing space.
+src/volleymole/assets/fonts/OFL-MaShanZheng.txt whitespace=-blank-at-eol

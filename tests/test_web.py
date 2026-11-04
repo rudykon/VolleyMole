@@ -273,7 +273,7 @@ class HTTPTests(unittest.TestCase):
 
     def test_bootstrap_and_packaged_static_files(self):
         status,_,data=self.request('/api/bootstrap');self.assertEqual(status,200)
-        self.assertEqual(len(json.loads(data)['commands']),10)
+        self.assertEqual({row['id'] for row in json.loads(data)['commands']},set(COMMANDS))
         for path in ('/','/static/app.js','/static/app.css','/static/previews/matchday.png'):
             status,_,body=self.request(path);self.assertEqual(status,200);self.assertTrue(body)
 
@@ -354,6 +354,15 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request('/api/templates',{**doc,'name':'matchday'})[0],400)
         self.assertEqual(self.request('/api/templates',{**doc,'name':'../escape'})[0],400)
         self.assertIn(b'web-test',self.request('/api/templates')[2])
+
+    def test_sumi_template_roundtrip_preserves_type_and_narration_policies(self):
+        from volleymole.templates import load_template
+        doc={**load_template('sumi'),'name':'web-sumi-editorial'}
+        status,_,body=self.request('/api/templates',doc)
+        self.assertEqual(status,201,body)
+        saved=load_template('web-sumi-editorial',self.root/'templates')
+        for section in ('typography','narration','audio'):
+            self.assertEqual(saved[section],doc[section])
 
     def test_real_job_submission_polling_and_validation(self):
         status,_,data=self.request('/api/jobs',{'command':'templates','subcommand':'list','values':{}})

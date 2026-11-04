@@ -1,7 +1,22 @@
 {
   "version": 1,
   "name": "sumi",
-  "description": "墨间回合 · v2.0.0 定稿 · 楷体题签 · 中文 · 1080p",
+  "description": "墨间回合 · 毛笔标题与国风辅字 · 激情幽默解说 · 1080p",
+  "typography": {
+    "profile": "sumi_brush_kai"
+  },
+  "narration": {
+    "enabled": true,
+    "profile": "passionate_humorous",
+    "backend": "qwen3_local",
+    "speaker": "Dylan",
+    "language": "Chinese",
+    "rms_db": -18.5,
+    "action_rms_db": -17.5,
+    "duck_db": -10,
+    "max_tempo": 1.08,
+    "gap_sec": 0.12
+  },
   "options": {
     "style": "lively",
     "design_suite": "sumi",

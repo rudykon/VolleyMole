@@ -133,3 +133,15 @@ envelopes are code-native; no third-party motion-template pack is bundled.
 ## AR PL UKai
 
 The sumi Chinese title template uses face 0 (AR PL UKai CN) from the complete, unmodified `ukai.ttc` collection distributed in the Debian/Ubuntu `fonts-arphic-ukai` package. The font is included in `assets-v2` and the frozen sumi template bundle. It retains the ARPHIC PUBLIC LICENSE; see `src/volleymole/assets/fonts/ARPHICPL.TXT` and `NOTICE-UKai.txt`. The project MIT license does not replace the font license.
+
+
+## Ma Shan Zheng brush headlines
+
+The current sumi template pairs large Chinese brush headings in Ma Shan Zheng with
+AR PL UKai supporting text. `assets/fonts/MaShanZheng-Regular.ttf` is the unmodified
+upstream file from [googlefonts/mashanzheng](https://github.com/googlefonts/mashanzheng),
+commit `6bfdbe288f5935c6e9072cdd6ab1aa102a006aab`, SHA-256
+`b844c59bf20bf530e41c20d6ff12b383b23a2e553b9b68cc89f070869213155d`.
+Copyright 2018 The Ma Shan Zheng Project Authors. It retains SIL OFL 1.1; see
+`assets/fonts/OFL-MaShanZheng.txt` and `MaShanZheng.source.json`. This locally added
+font is separate from the previously frozen `assets-v2` release and sumi v2.0.0 bundle.

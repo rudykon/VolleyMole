@@ -14,6 +14,7 @@ COMMANDS = {
     'review-replays': ('慢回放复核', 'replay_stage', 'argument_parser'),
     'meme-audio': ('本地配音混音', 'meme_audio', 'argument_parser'),
     'meme-director': ('智能配音导演', 'meme_stage', 'argument_parser'),
+    'narrate': ('激情幽默解说', 'narration', 'argument_parser'),
     'models': ('模型管理', 'models', 'argument_parser'),
     'assets': ('视觉素材管理', 'assets', 'argument_parser'),
     'templates': ('模板导入与导出', 'templates', 'argument_parser'),
@@ -52,6 +53,7 @@ LABELS = {
     'kind':'推理类型', 'max_frames':'最大帧数（测试用）',
     'half':'半精度推理', 'directory':'安装 / 模板目录', 'names':'模型名称（多个用空格分隔）',
     'name':'名称', 'source':'本地模型文件', 'archive':'素材 ZIP', 'file':'模板文件', 'from_run':'从运行配置导出',
+    'model_path':'本地语音模型目录', 'tts_python':'语音运行环境', 'seed':'语音采样种子',
 }
 GROUPS = {
     '基础设置': {'video','input_dir','date','top_k','collection','analysis_mode','ranker','output','template','run','kind','manifest','plan','list'},
@@ -60,7 +62,7 @@ GROUPS = {
     '事件与声音': {'analysis_timeout','review_budget_fraction','event_chunk_sec','event_overlap_sec','coarse_fps','review_fps','max_review_sec','semantic_modality','sound_model','sound_labels','sound_thresholds','no_sound_model','sound_device','action_evidence','action_evidence_dir'},
     'API 与请求': {'api_base','model','vision_model','llm_config','api_timeout','semantic_concurrency','semantic_max_tokens','semantic_frame_width','semantic_reasoning_effort','semantic_retries','protocol','max_output_tokens','thinking_level','max_calls'},
 }
-DIR_FIELDS = {'input_dir','run','models','directory','analysis_cache_dir','analytics_cache','tracking_cache','evidence_cache','action_evidence_dir','from_run'}
+DIR_FIELDS = {'input_dir','run','models','directory','model_path','analysis_cache_dir','analytics_cache','tracking_cache','evidence_cache','action_evidence_dir','from_run'}
 
 
 def parser_for(command):

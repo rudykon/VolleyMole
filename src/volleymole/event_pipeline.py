@@ -381,6 +381,8 @@ def complete_collections(args, manifest, timeline, directory):
             report['output'] = stages.execute('render', signature, make_video)
             stages.execute('verify', {**signature, 'output': digest(report['output'])},
                 lambda: verify(target, len(decision['selected']), args.style, sys.executable))
+            from .narration import prepare_if_enabled
+            prepare_if_enabled(target)
             report['stages'] = stages.current_run
         reports.append(report)
         print(f'{collection}：入选 {decision["actual_count"]}/{decision["requested_count"]}；{report["output"] or target}', flush=True)

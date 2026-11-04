@@ -5,7 +5,7 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser(prog='volleymole', description='完整回合五佳球／十佳球；可选事件理解双榜')
-    parser.add_argument('command', choices=['web','run','match','templates','infer','models','assets','verify','review-replays','meme-audio','meme-director'])
+    parser.add_argument('command', choices=['web','run','match','templates','infer','models','assets','verify','review-replays','meme-audio','meme-director','narrate'])
     if len(sys.argv)==1 or sys.argv[1] in ('-h','--help'):
         parser.print_help()
         return
@@ -31,6 +31,8 @@ def main():
         from .meme_audio import main as command
     elif args.command == 'meme-director':
         from .meme_stage import main as command
+    elif args.command == 'narrate':
+        from .narration import main as command
     else:
         from .run_match import main as command
     try:

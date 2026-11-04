@@ -164,9 +164,10 @@ def lively_headers(item, font_path, top_k, art_theme='default',title_template='l
     return headers({**item,'collection':collection},font_path,top_k,item['title'] if collection == 'bloopers' else lively_title(item,title_template),art_theme,title_template,design_suite)
 
 
-def overlay_asset(path, kind, font_path, index=0, art_theme='default',title_template='legacy',design_suite='custom'):
+def overlay_asset(path, kind, font_path, index=0, art_theme='default',title_template='legacy',design_suite='custom',*,playback_rate=REPLAY_SPEED,teaser_count=5,collection='highlights'):
     from .illustrated import overlay
-    return overlay(path,kind,font_path,index,art_theme,title_template,design_suite)
+    return overlay(path,kind,font_path,index,art_theme,title_template,design_suite,
+                   playback_rate=playback_rate,teaser_count=teaser_count,collection=collection)
 
 
 def effect_clip(source, path, segment, relative_start, overlay,design_suite='custom',quality='720p'):
@@ -253,7 +254,9 @@ def render_lively(directory, font, workers=1, art_theme='default',title_template
         elif kind in ('teaser','replay'):
             print(f"{kind} #{segment['rank']}",flush=True)
             overlay=extras/f'{kind}_{segment["index"]:02d}.png'
-            overlay_asset(overlay,kind,font,segment['index'],art_theme,title_template,design_suite)
+            overlay_asset(overlay,kind,font,segment['index'],art_theme,title_template,design_suite,
+                          playback_rate=segment['playback_rate'],
+                          teaser_count=min(5,len(decision['selected'])),collection=decision.get('collection','highlights'))
             path=extras/f'{kind}_{segment["index"]:02d}.mp4'
             base=by_rank[segment['rank']]
             effect_clip(base['path'],path,segment,segment['source_start_sec']-base['source_start_sec'],overlay,design_suite,quality)
@@ -267,7 +270,7 @@ def render_lively(directory, font, workers=1, art_theme='default',title_template
     output=directory/f'top{len(clips)}_lively.mp4'
     concatenate_segments(segments,output,quality)
     render_elapsed=time.perf_counter()-started
-    save_json(directory/'render_report_lively.json',{'output_quality':q.report(),'output':str(output),'style':'lively','design_revision':12,'order':'countdown',
+    save_json(directory/'render_report_lively.json',{'output_quality':q.report(),'output':str(output),'style':'lively','design_revision':13,'order':'countdown',
         'view_layout':'single','simultaneous_views':1,
         'replay_policy_version':2,
         'replay_review_report':replay_review_report,

@@ -47,8 +47,8 @@ def option_schema():
 
 
 def validate(document):
-    if not isinstance(document, dict) or set(document) - {'version', 'name', 'description', 'options', 'audio'}:
-        raise ValueError('模板只接受 version、name、description、options、audio 字段')
+    if not isinstance(document, dict) or set(document) - {'version', 'name', 'description', 'options', 'audio', 'typography', 'narration'}:
+        raise ValueError('模板只接受 version、name、description、options、audio、typography、narration 字段')
     if type(document.get('version')) is not int or document['version'] != 1:
         raise ValueError('模板 version 必须为 1')
     name = document.get('name')
@@ -87,6 +87,11 @@ def validate(document):
     ):
         raise ValueError('classic 不能使用 lively 的套装、插画、标题或转场')
     validate_audio(document.get('audio', {}))
+    from .editorial_profiles import validate_typography, validate_narration
+    validate_typography(document.get('typography', {}), options)
+    validate_narration(document.get('narration', {}))
+    if document.get('narration', {}).get('enabled') and options.get('style') == 'classic':
+        raise ValueError('逐句解说当前需要 lively 的片段时间轴')
     return document
 
 
@@ -222,6 +227,16 @@ class TemplateArgumentParser(argparse.ArgumentParser):
             'options': {key: getattr(result, key) for key in option_schema()
                         if getattr(result, key, None) is not None},
         }
+        if result.template_snapshot and 'typography' in result.template_snapshot:
+            # Explicit CLI design overrides win over a preset's type profile too.
+            from .editorial_profiles import validate_typography
+            try:
+                validate_typography(result.template_snapshot['typography'], result.template_snapshot['options'])
+            except ValueError:
+                result.template_snapshot.pop('typography')
+        if result.template_snapshot and getattr(result,'style',None)=='classic':
+            if 'narration' in result.template_snapshot:
+                result.template_snapshot['narration']={**result.template_snapshot['narration'],'enabled':False}
         return result
 
 
@@ -274,8 +289,10 @@ def main(argv=None):
                         'description': '从成片配置导出',
                         'options': {key: config[key] for key in option_schema()
                                     if config.get(key) is not None}}
-            if isinstance(config.get('template'), dict) and 'audio' in config['template']:
-                document['audio'] = config['template']['audio']
+            if isinstance(config.get('template'), dict):
+                for section in ('audio', 'typography', 'narration'):
+                    if section in config['template']:
+                        document[section] = config['template'][section]
         else:
             document = load_template(args.template, directory)
         if args.name:

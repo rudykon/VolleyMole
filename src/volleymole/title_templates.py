@@ -4,6 +4,7 @@ from pathlib import Path
 from .common import APP
 from .assets import asset_root
 from .font_support import load_font, font_assets, normalize_text, text_units
+from .editorial_profiles import SUMI_TYPOGRAPHY
 
 FONTS=asset_root()/'fonts'
 STYLES=('editorial','arena','cinema','pop','minimal','sumi')
@@ -18,15 +19,22 @@ class TitleTemplate:
 
     @property
     def font(self):
-        if self.style=='sumi' and self.language=='zh':
-            # The frozen sumi bundle carries the exact approved Kai collection.
-            # Older asset installs can still use a system Kai or Serif fallback.
-            for path in (FONTS/'ukai.ttc',Path('/usr/share/fonts/truetype/arphic/ukai.ttc')):
+        if self.style=='sumi':
+            # Keep the Kai request even when absent so font_support can enforce
+            # traditional-only fallback, including in English layouts.
+            for path in (FONTS/SUMI_TYPOGRAPHY['supporting_font'],Path('/usr/share/fonts/truetype/arphic/ukai.ttc')):
                 if path.is_file():return path
+            return FONTS/SUMI_TYPOGRAPHY['supporting_font']
         if self.language=='en':
             return FONTS/({'cinema':'NotoSerif-Regular.ttf','sumi':'NotoSerif-Regular.ttf','arena':'NotoSans-BoldItalic.ttf'}.get(self.style,'NotoSans-Bold.ttf'))
         return FONTS/({'cinema':'NotoSerifCJKsc-Regular.otf','sumi':'NotoSerifCJKsc-Regular.otf','pop':'ZCOOLKuaiLe-Regular.ttf'}.get(self.style,'NotoSansCJKsc-Bold.otf'))
 
+
+    @property
+    def display_font(self):
+        """Brush lettering for large sumi headings; Kai remains the reading face."""
+        brush=FONTS/SUMI_TYPOGRAPHY['headline_font']
+        return brush if self.style=='sumi' and self.language=='zh' else self.font
 
 def get_template(name='legacy'):
     if name not in TEMPLATE_IDS:raise ValueError(f'未知标题模板：{name}')
@@ -37,37 +45,56 @@ def get_template(name='legacy'):
 
 def template_assets(name='legacy'):
     template=get_template(name)
-    if name=='legacy':return [APP/'title_templates.py',*font_assets(template.font)]
-    return list(dict.fromkeys([APP/'title_templates.py',*font_assets(template.font),
-                              FONTS/'NOTICE-Noto-CJK.txt',FONTS/'NOTICE-Noto-Core.txt']))
+    if name=='legacy':return [APP/'title_templates.py',*font_assets(template.font,template.display_font)]
+    return list(dict.fromkeys([APP/'title_templates.py',APP/'editorial_profiles.py',*font_assets(template.font,template.display_font),
+                              FONTS/'NOTICE-Noto-CJK.txt',FONTS/'NOTICE-Noto-Core.txt']
+                             +[path for path in (FONTS/'OFL-MaShanZheng.txt',FONTS/'MaShanZheng.source.json')
+                               if template.style=='sumi' and path.is_file()]))
 
 
 def words(name,key):
     en=get_template(name).language=='en'
     return {
-        'teaser':('精彩抢先看','THE HIGHLIGHT REEL'),
-        'teaser_sub':('五次快切 · 好球马上来','FIVE QUICK CUTS / LET\'S PLAY'),
-        'teaser_bottom':('好球，即将登场','HERE COMES THE ACTION'),
-        'replay':('精彩回放','REPLAY'),
-        'first':('精彩开场','OPENING PLAY'),
-        'last':('压轴登场','FINAL PICK'),
-        'next':('好球接着来','UP NEXT'),
-        'footer':('日常排球，也有高光时刻','EVERYDAY VOLLEYBALL. REAL HIGHLIGHTS.'),
+        'teaser':('好球，在这一刻','THE MOMENTS'),
+        'teaser_sub':('把目光交给球场','ALL EYES ON COURT'),
+        'teaser_bottom':('回到球场','BACK ON COURT'),
+        'replay':('再看这一球','REPLAY'),
+        'first':('开场这一球','THE OPENING'),
+        'last':('最后这一球','THE FINAL PICK'),
+        'next':('下一球','UP NEXT'),
+        'footer':('每一球，都值得回看。','THE GAME, WORTH A SECOND LOOK.'),
         'caption':('回合精选','RALLY SELECTION'),
     }[key][int(en)]
 
 
+def format_title(title,name):
+    """Use an authored 'main · subtitle' pair as two type roles in sumi."""
+    title=normalize_text(title)
+    template=get_template(name)
+    if template.style=='sumi' and template.language=='zh' and '\n' not in title:
+        main,separator,sub=title.partition(' · ')
+        if separator and main.strip() and sub.strip():
+            return main.strip()+'\n'+sub.strip()
+    return title
+
+
 def display_title(item,name):
     """Evidence-limited editorial copy, without invented scores or winners."""
+    formatted=format_title(item['title'],name)
+    if get_template(name).style=='sumi' and get_template(name).language=='zh' and '\n' in formatted:
+        return formatted
     en=get_template(name).language=='en'
-    title=item['title']
-    if '极低' in title:pair=('贴地救球\n看这一瞬','LOW DIG\nIN FOCUS')
+    title=item['title'].lower()
+    if '极低' in title or '救球' in title or 'dig' in title:pair=('贴地救球\n把这一瞬，放慢看','THE DIG\nA CLOSER LOOK')
     elif '低姿' in title:pair=('压低重心\n迎接来球','GET LOW\nMEET THE BALL')
     elif '低位' in title:pair=('低位防守\n这一拍','LOW DEFENSE\nIN FOCUS')
-    elif '二传' in title or '组织' in title:pair=('二传组织\n衔接之间','THE SET\nCONNECTING PLAYS')
-    elif '长回合' in title:pair=('长回合\n攻防之间','LONG RALLY\nBACK AND FORTH')
-    elif '攻防' in title or '往返' in title:pair=('来回攻防\n继续较量','BACK AND FORTH\nTHE RALLY CONTINUES')
-    else:pair=('球场时刻\n一起看球','ON COURT\nIN THE MOMENT')
+    elif '长回合' in title or 'long rally' in title:pair=('攻防之间\n跟着这一球，看到最后','THE LONG RALLY\nSTAY WITH THE PLAY')
+    elif '拦网' in title or 'block' in title:pair=('网前一瞬\n看清这一次拦网','AT THE NET\nTHE BLOCK, IN FOCUS')
+    elif '扣球' in title or '扣杀' in title or 'spike' in title:pair=('起跳之后\n目光跟随这次扣球','THE ATTACK\nFOLLOW THE STRIKE')
+    elif '发球' in title or 'serve' in title:pair=('从这一球开始\n留意发球的瞬间','THE SERVE\nWHERE THE PLAY BEGINS')
+    elif '二传' in title or '组织' in title or 'set' in title:pair=('衔接之间\n看这一次二传','THE SET\nCONNECTING THE PLAY')
+    elif '攻防' in title or '往返' in title:pair=('来回之间\n让回合继续','BACK AND FORTH\nTHE RALLY CONTINUES')
+    else:pair=('球场时刻\n留住这一段','ON COURT\nIN THE MOMENT')
     result=pair[int(en)]
     if en and get_template(name).style in ('cinema','sumi'):result='\n'.join(line.capitalize() for line in result.splitlines())
     return result
@@ -115,7 +142,7 @@ def headline(title,name,ink,accent,paper,box=(608,260)):
     template=get_template(name)
     style,lang=template.style,template.language
     width,height=box
-    title=normalize_text(title)
+    title=format_title(title,name)
     if not title.strip():raise ValueError('主标题不能为空')
     canvas=Image.new('RGBA',box)
     draw=ImageDraw.Draw(canvas)
@@ -142,7 +169,8 @@ def headline(title,name,ink,accent,paper,box=(608,260)):
         if style=='arena':fill=paper
         tracking=(5 if lang=='zh' else 1.5) if style=='cinema' else (3 if lang=='zh' else 1) if style=='sumi' else 0
         pad=36 if style in ('arena','pop') else 16
-        layer=text_layer(line,sizes[index],fill,width-pad,name,tracking=tracking)
+        layer=text_layer(line,sizes[index],fill,width-pad,name,tracking=tracking,
+                         font_path=template.display_font if style=='sumi' and index==0 else None)
         x=8 if style in ('editorial','arena') else (width-layer.width)//2
         y=positions[index]
         if style=='arena':
@@ -210,7 +238,7 @@ def title_card(item,title,font_path,top_k,art_theme,name):
     block=headline(title,name,ink,accent,paper)
     canvas.alpha_composite(block,(56,799))
     caption=text_layer(words(name,'caption'),18,foreground,580,name,
-                       font_path=FONTS/'NotoSans-Bold.ttf' if template.language=='en' else None)
+                       font_path=FONTS/'NotoSans-Bold.ttf' if template.language=='en' and style!='sumi' else None)
     canvas.alpha_composite(caption,((720-caption.width)//2,1110))
     footer=text_layer(words(name,'footer'),16,foreground,608,name)
     canvas.alpha_composite(footer,((720-footer.width)//2,1201))

@@ -141,6 +141,30 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(films.publish_job(self.root, self.job(started_at=time.time()+10)), [])
         self.assertEqual(len(films.publish_job(self.root, self.job(started_at=time.time()+10), '[render] 复用已验证结果')), 1)
 
+    def test_narration_publishes_only_a_matching_verified_mix(self):
+        output=self.root/'outputs/narrated.mp4';output.parent.mkdir()
+        shutil.copy2(self.fixture,output)
+        plan_path=self.run/'narration_plan.json'
+        self.write('narration_plan.json',{'source_video':str(self.video),
+            'decision_path':str(self.run/'edit_decision.json')})
+        report={'status':'passed','full_decode':'passed','video_and_timestamps_unchanged':True,
+            'output':str(output),'output_sha256':films.sha256(output),
+            'plan':str(plan_path),'plan_sha256':films.sha256(plan_path),
+            'source_video':str(self.video),'source_sha256':films.sha256(self.video)}
+        sidecar=output.with_suffix('.narration.json');sidecar.write_text(json.dumps(report))
+        job=self.job(command='narrate',subcommand='synthesize',
+            values={'plan':str(plan_path),'output':str(output)})
+        self.assertEqual(films.publish_job(self.root,job),[])
+        job['subcommand']='run'
+        with patch.object(films,'publish',return_value='narrated') as publish:
+            self.assertEqual(films.publish_job(self.root,job),['narrated'])
+            self.assertEqual(publish.call_args.kwargs['run'],self.run)
+            self.assertIn('激情幽默解说',publish.call_args.kwargs['title'])
+        self.assertEqual(films.verification(self.app,self.run,output,films.sha256(output)),'passed')
+        sidecar.write_text(json.dumps({**report,'output_sha256':'stale'}))
+        self.assertEqual(films.publish_job(self.root,job),[])
+        self.assertEqual(films.verification(self.app,self.run,output,films.sha256(output)),'unknown')
+
     def test_invalid_media_and_thumbnail_failure_never_leave_visible_partial_package(self):
         self.video.write_bytes(b'broken video')
         with self.assertRaises(subprocess.CalledProcessError): films.publish_run(self.app, self.run)

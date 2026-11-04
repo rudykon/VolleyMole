@@ -27,6 +27,8 @@ volleymole models --directory models fetch
 volleymole models --directory models verify
 volleymole assets fetch
 volleymole assets verify
+# 水墨模板使用的毛笔标题字体
+volleymole assets fetch-sumi-font
 ```
 
 模型、字体和视觉素材先安装，之后本地规则剪辑可离线运行。素材固定版本为 `assets-v2`，迁移见[素材管理](模板与配音.md#assets)。使用项目锁安装，避免无锁重解依赖引入不兼容的 CUDA 库或两个 OpenCV 包。
@@ -189,7 +191,7 @@ volleymole run --video data/match.mp4 --ranker rules \
 
 | 问题 | 检查方式 |
 | --- | --- |
-| 缺字或素材缺失 | `assets verify`，部署正确素材后重渲染 |
+| 缺字或素材缺失 | `assets verify`；水墨毛笔字体另运行 `assets fetch-sumi-font`，部署后重渲染 |
 | 模型下载失败 | 检查来源连通性，或 `import-file` 导入匹配权重 |
 | 没选够十球 | 查候选排除原因，不重复片段凑数 |
 | API 失败仍出了视频 | 完整回合路线可能规则兜底，查 `ranking_log.json` |

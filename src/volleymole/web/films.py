@@ -129,6 +129,11 @@ def probe(path):
 
 
 def verification(workspace, run, source, source_hash):
+    narration = read(workspace, source.with_suffix('.narration.json'))
+    if (narration.get('output_sha256') == source_hash and narration.get('status') == 'passed'
+            and narration.get('full_decode') == 'passed'
+            and narration.get('video_and_timestamps_unchanged') is True):
+        return 'passed'
     delivery = read(workspace, run / 'delivery.json')
     if delivery.get('sha256') == source_hash and delivery.get('complete_decode') == 'passed':
         return 'passed'
@@ -250,6 +255,27 @@ def publish_job(root, job, log='', cancelled=None):
         if workspace.path(report.get('source')) != source or workspace.path(report.get('output')) != output:
             return []
         return [publish(workspace, output, title=original['title'] + ' · 配音版', inherited=original, cancelled=cancelled)]
+    if job.get('command') == 'narrate' and job.get('subcommand') in {'render', 'run'}:
+        output = workspace.path(values.get('output'), exist=True)
+        plan_path = workspace.path(values.get('plan'), exist=True)
+        report = read(workspace, output.with_suffix('.narration.json'))
+        if (report.get('status') != 'passed' or report.get('full_decode') != 'passed'
+                or report.get('video_and_timestamps_unchanged') is not True
+                or report.get('output_sha256') != sha256(output)
+                or report.get('plan_sha256') != sha256(plan_path)):
+            return []
+        if (workspace.path(report.get('output')) != output
+                or workspace.path(report.get('plan')) != plan_path):
+            return []
+        plan = read(workspace, plan_path)
+        source = workspace.path(plan.get('source_video'), exist=True)
+        if (report.get('source_sha256') != sha256(source)
+                or workspace.path(report.get('source_video')) != source):
+            return []
+        run = workspace.path(plan.get('decision_path'), exist=True).parent
+        decision = read(workspace, run / 'edit_decision.json')
+        title = (decision.get('title') or source.stem) + ' · 激情幽默解说'
+        return [publish(workspace, output, title=title, run=run, cancelled=cancelled)]
     return []
 
 

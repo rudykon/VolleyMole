@@ -179,10 +179,11 @@ def composite_header(background,layer):
     return np.rint(layer[:,:,:3]*alpha+background*(1-alpha)).astype(np.uint8)
 
 
-def overlay(path,kind,font_path,index=0,art_theme='default',title_template='legacy',design_suite='custom'):
+def overlay(path,kind,font_path,index=0,art_theme='default',title_template='legacy',design_suite='custom',*,playback_rate=2/3,teaser_count=5,collection='highlights'):
     if design_suite!='custom':
         from .design_suites import suite_overlay
-        return suite_overlay(path,kind,index,design_suite,get_template(title_template).language)
+        return suite_overlay(path,kind,index,design_suite,get_template(title_template).language,
+                             playback_rate=playback_rate,teaser_count=teaser_count,collection=collection)
     from PIL import Image,ImageDraw
     theme=get_theme(art_theme)
     ART_ROOT,INK,CREAM,COLORS=theme.root,theme.ink,theme.cream,theme.colors
@@ -207,7 +208,8 @@ def overlay(path,kind,font_path,index=0,art_theme='default',title_template='lega
         # Transparent replay caption: only glyphs/outline cover the live picture.
         text=lettering('再看一次' if title_template=='legacy' else words(title_template,'replay'),37,COLORS[0],207,-2,outline=INK,title_template=title_template)
         canvas.alpha_composite(text,(29,125))
-        draw.text((228,145),'0.67×',font=load_font('0.67×',font_path,28),fill=CREAM,
+        speed=f'{playback_rate:.2f}'.rstrip('0').rstrip('.')+'×'
+        draw.text((228,145),speed,font=load_font(speed,font_path,28),fill=CREAM,
                   stroke_width=2,stroke_fill=INK)
     canvas.save(path)
 
@@ -272,7 +274,11 @@ def encode_transition(previous,following,path,segment,font_path,art_theme='defau
     card=cv2.cvtColor(np.asarray(card),cv2.COLOR_RGB2BGR)
     card=cv2.resize(card,(q.width,q.height),interpolation=cv2.INTER_LANCZOS4)
     from .transitions import TransitionRenderer
-    renderer=TransitionRenderer(transition_style,before,card,after,segment['output_frames'],TRANSITION_RAMP_FRAMES)
+    if scene:
+        from .studio_graphics import SuiteTransitionRenderer
+        renderer=SuiteTransitionRenderer(scene.suite,before,card,after,segment['output_frames'],TRANSITION_RAMP_FRAMES)
+    else:
+        renderer=TransitionRenderer(transition_style,before,card,after,segment['output_frames'],TRANSITION_RAMP_FRAMES)
     duration=segment['duration_sec']
     sound=f'anoisesrc=d={duration}:c=pink:r=48000:a=0.08:seed=42,highpass=f=800,lowpass=f=4500,afade=t=in:d=0.10,afade=t=out:st=0.15:d=0.30'
     if scene:

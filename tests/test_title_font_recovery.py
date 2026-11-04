@@ -43,7 +43,8 @@ class TitleFontRecoveryTests(unittest.TestCase):
                 title=next(s['display_title'] for s in timeline if s['kind']=='transition')
                 self.assertEqual(title,item['title'])
                 audit=validate_render_fonts(decision,asset_root()/'fonts/NotoSans-Bold.ttf','lively',name)
-                self.assertTrue(audit['titles'][0]['fallback'])
+                # Sumi deliberately keeps Kai for Chinese, Latin and digits.
+                self.assertEqual(audit['titles'][0]['fallback'],suite.name!='sumi')
                 self.assertFalse(missing_glyphs(title,audit['titles'][0]['resolved_font']))
                 card=SuiteCard({**item,'collection':'bloopers'},title,1,suite.name,'en').image()
                 self.assertEqual(card.size,(720,1280))
@@ -57,6 +58,25 @@ class TitleFontRecoveryTests(unittest.TestCase):
             if name.endswith('-en'):
                 primary=get_template(name).font
                 self.assertEqual(resolve_font('BACK AND FORTH',primary),primary.resolve())
+
+    def test_sumi_authored_title_pair_keeps_copy_and_uses_brush_headline(self):
+        from volleymole.title_templates import format_title,display_title
+        item={'rank':1,'title':'这一发 · 全场表情包'}
+        title='这一发\n全场表情包'
+        self.assertEqual(format_title(item['title'],'sumi-zh'),title)
+        self.assertEqual(display_title(item,'sumi-zh'),title)
+        self.assertEqual(format_title(item['title'],'sumi-en'),item['title'])
+        for collection in ('highlights','bloopers'):
+            audit=validate_render_fonts({'collection':collection,'selected':[item]},
+                asset_root()/'fonts/ukai.ttc','lively','sumi-zh')
+            self.assertEqual(audit['display_titles'][0]['text'],'这一发')
+            self.assertEqual(Path(audit['display_titles'][0]['resolved_font']).name,'MaShanZheng-Regular.ttf')
+        direct=SuiteCard({**item,'collection':'bloopers'},item['title'],5,'sumi','zh').image()
+        split=SuiteCard({**item,'collection':'bloopers'},title,5,'sumi','zh').image()
+        self.assertEqual(direct.tobytes(),split.tobytes())
+        self.assertEqual(headline(item['title'],'sumi-zh','black','red','white').tobytes(),
+                         headline(title,'sumi-zh','black','red','white').tobytes())
+        self.assertEqual(item['title'],'这一发 · 全场表情包')
 
     def test_missing_template_primary_still_has_a_valid_fallback_asset_set(self):
         with tempfile.TemporaryDirectory() as temp:

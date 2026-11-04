@@ -54,6 +54,31 @@ class AssetTests(unittest.TestCase):
     def install(self, archive=None):
         return assets.install(archive, self.target, self.manifest)
 
+    def test_brush_font_extension_checks_hashes_and_preserves_existing_files(self):
+        bundled=self.root/'bundled';(bundled/'fonts').mkdir(parents=True)
+        blobs={'MaShanZheng-Regular.ttf':b'pinned brush face','OFL-MaShanZheng.txt':b'pinned license'}
+        provenance={'family':'Ma Shan Zheng','files':[
+            {'file':name,'url':'https://example.invalid/'+name,**entry(blob)} for name,blob in blobs.items()]}
+        (bundled/'fonts/MaShanZheng.source.json').write_text(json.dumps(provenance))
+        with patch.object(assets,'BUNDLED_ROOT',bundled):
+            with patch.object(assets,'urlopen',side_effect=lambda request,**kw:Response(blobs[request.full_url.rsplit('/',1)[1]])):
+                self.assertEqual(assets.install_sumi_font(self.target)['downloaded'],2)
+            with patch.object(assets,'urlopen',side_effect=AssertionError('must reuse offline')):
+                self.assertEqual(assets.install_sumi_font(self.target)['downloaded'],0)
+                face=self.target/'fonts/MaShanZheng-Regular.ttf';face.write_bytes(b'user replacement')
+                with self.assertRaisesRegex(ValueError,'未覆盖'):assets.install_sumi_font(self.target)
+                self.assertEqual(face.read_bytes(),b'user replacement')
+
+    def test_brush_font_extension_rejects_bad_download_without_publishing(self):
+        bundled=self.root/'bundled';(bundled/'fonts').mkdir(parents=True)
+        provenance={'family':'Ma Shan Zheng','files':[
+            {'file':name,'url':'https://example.invalid/'+name,**entry(b'expected')}
+            for name in ('MaShanZheng-Regular.ttf','OFL-MaShanZheng.txt')]}
+        (bundled/'fonts/MaShanZheng.source.json').write_text(json.dumps(provenance))
+        with patch.object(assets,'BUNDLED_ROOT',bundled),patch.object(assets,'urlopen',return_value=Response(b'corrupt')):
+            with self.assertRaises(ValueError):assets.install_sumi_font(self.target)
+        self.assertFalse((self.target/'fonts/MaShanZheng-Regular.ttf').exists())
+
     def test_fetch_checks_all_files_then_reuses_install_offline(self):
         with patch.object(assets, 'urlopen', return_value=Response(self.archive.read_bytes())) as request:
             result = self.install()

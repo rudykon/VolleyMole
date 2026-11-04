@@ -102,6 +102,23 @@ class FontSupportTests(unittest.TestCase):
         self.assertEqual(fonts.resolve_font('中 TOP 10', missing), self.fallback.resolve())
         self.assertEqual(fonts.load_font('中 TOP 10', missing, 18).getname()[0], 'Fixture CJK')
 
+    def test_brush_headline_never_falls_back_to_regular_type(self):
+        brush=make_font(self.root/'MaShanZheng-Regular.ttf','A',family='Fixture Brush')
+        with self.assertRaises(fonts.FontCoverageError):
+            fonts.resolve_font('排球',brush)
+        self.assertEqual(fonts.resolve_font('A',brush),brush.resolve())
+        brush.unlink()
+        with self.assertRaisesRegex(fonts.FontCoverageError,'fetch-sumi-font'):
+            fonts.resolve_font('排球',brush)
+
+    def test_kai_supporting_type_only_allows_traditional_fallback(self):
+        serif=make_font(self.root/'NotoSerifCJKsc-Regular.otf','排球',family='Fixture Serif')
+        with patch.object(fonts,'FONTS',self.root):
+            self.assertEqual(fonts.resolve_font('排球',self.root/'ukai.ttc'),serif.resolve())
+            serif.unlink()
+            with self.assertRaises(fonts.FontCoverageError):
+                fonts.resolve_font('排球',self.root/'ukai.ttc')
+
     def test_corrupt_preferred_font_falls_back(self):
         corrupt = self.root/'corrupt.ttf'
         corrupt.write_bytes(b'not a loadable font')

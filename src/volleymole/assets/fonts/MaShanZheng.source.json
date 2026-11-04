@@ -1,0 +1,27 @@
+{
+  "family": "Ma Shan Zheng",
+  "revision": "6bfdbe288f5935c6e9072cdd6ab1aa102a006aab",
+  "source": "https://github.com/googlefonts/mashanzheng",
+  "license": "SIL OFL 1.1",
+  "files": [
+    {
+      "file": "MaShanZheng-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/googlefonts/mashanzheng/6bfdbe288f5935c6e9072cdd6ab1aa102a006aab/fonts/ttf/MaShanZheng-Regular.ttf",
+      "bytes": 5858048,
+      "sha256": "b844c59bf20bf530e41c20d6ff12b383b23a2e553b9b68cc89f070869213155d"
+    },
+    {
+      "file": "OFL-MaShanZheng.txt",
+      "url": "https://raw.githubusercontent.com/googlefonts/mashanzheng/6bfdbe288f5935c6e9072cdd6ab1aa102a006aab/OFL.txt",
+      "bytes": 4397,
+      "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08"
+    },
+    {
+      "file": "README-upstream.md",
+      "url": "https://raw.githubusercontent.com/googlefonts/mashanzheng/6bfdbe288f5935c6e9072cdd6ab1aa102a006aab/README.md",
+      "bytes": 253,
+      "sha256": "bc65ea368686708770398e582d90a1506548515ea2bb6749b0cc10f04efb25ef"
+    }
+  ],
+  "all_15_headlines_covered": true
+}

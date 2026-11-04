@@ -31,6 +31,13 @@ class FontCoverageError(ValueError):
 
 def _candidates(preferred):
     preferred = Path(preferred)
+    if preferred.name == 'MaShanZheng-Regular.ttf':
+        # A brush headline must not silently become a regular or sans headline.
+        return (preferred,)
+    if preferred.name == 'ukai.ttc':
+        return tuple(dict.fromkeys((preferred, FONTS/'NotoSerifCJKsc-Regular.otf',
+            FONTS/'NotoSerif-Regular.ttf',
+            *(p for p in SYSTEM_FONTS if 'serif' in p.name.lower()))))
     bundled = list(BUNDLED_FONTS)
     if any(style in preferred.name.lower() for style in ('serif','kai')):
         bundled.sort(key=lambda p: 'serif' not in p.name.lower())
@@ -132,6 +139,8 @@ def _select(required, keys):
 def _resolve_key(text, preferred):
     if not isinstance(text, str) or not text.strip() or not _codepoints(text):
         raise FontCoverageError('文字不能为空')
+    if Path(preferred).name == 'MaShanZheng-Regular.ttf' and not Path(preferred).is_file():
+        raise FontCoverageError('缺少毛笔标题字体；请运行 volleymole assets fetch-sumi-font 安装固定版本字体')
     keys = []
     for path in _candidates(preferred):
         try:
@@ -169,17 +178,26 @@ def font_fingerprint(*preferred):
 
 def validate_render_fonts(decision, font_path, style='classic', title_template='legacy'):
     """Preflight every displayed title before starting any video encoders."""
-    from .title_templates import get_template
+    from .title_templates import get_template, format_title
     from .presentation import lively_title
     from .illustrated import TITLE_FONT
     primary = Path(font_path) if style=='classic' else (
         TITLE_FONT if title_template=='legacy' else get_template(title_template).font)
     rows = []
+    display_rows = []
     for item in decision['selected']:
         text = item['title'] if style=='classic' or decision.get('collection')=='bloopers' else lively_title(item, title_template)
         key = _resolve_key(text, primary)
         rows.append({'rank': item['rank'], 'text': text, 'requested_font': str(primary),
             'resolved_font': key[0], 'face_index': _face_index(key),
             'fallback': Path(key[0]) != primary.resolve()})
+        template=get_template(title_template)
+        if style=='lively' and template.style=='sumi' and template.language=='zh':
+            heading=format_title(text,title_template).splitlines()[0]
+            display_key=_resolve_key(heading,template.display_font)
+            display_rows.append({'rank':item['rank'],'text':heading,
+                'requested_font':str(template.display_font),'resolved_font':display_key[0]})
     return {'status': 'passed', 'policy': 'glyph_coverage_v1', 'titles': rows,
-            'fingerprint': font_fingerprint(font_path, primary)}
+            'display_titles':display_rows,
+            'fingerprint': font_fingerprint(font_path, primary,
+                *(row['requested_font'] for row in display_rows[:1]))}

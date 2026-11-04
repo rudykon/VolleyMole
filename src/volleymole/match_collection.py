@@ -223,6 +223,8 @@ def execute_match(args,day,sets):
         output=stages.execute('render',render_sig,make_video)
         stages.execute('verify',{'output':digest(output),'report':digest(report_path),'code':code,'fonts':font_fingerprint(args.font)},
                        lambda:verify(directory,args.top_k,args.style,sys.executable))
+        from .narration import prepare_if_enabled
+        prepare_if_enabled(directory)
         result={'date':day,'status':'passed','sets':[{'number':n,'path':str(p)} for n,p in sets],
                 'replay_review_status':replay_report['status'],
                 'analysis_mode':args.analysis_mode,'ranking_mode':decision.get('ranking_mode'),'fallback':decision.get('fallback'),

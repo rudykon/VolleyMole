@@ -433,6 +433,8 @@ def main(argv=None):
                              'fonts':font_fingerprint(args.font),
                              'title_cards':digest(APP/'check_title_cards.py') if args.style=='lively' else None},
                    lambda:verify(directory,args.top_k,args.style,args.tracking_python))
+    from .narration import prepare_if_enabled
+    prepare_if_enabled(directory)
     finish_timing(output)
     print(f'VolleyMole 成片：{output}',flush=True)
 

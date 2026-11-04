@@ -2,6 +2,8 @@
 
 从仓库根目录执行；除 `check_release.py` 外，通常使用项目 `.venv/bin/python`。
 
+水墨模板的“毛笔字标题、国风辅助字体、激情幽默解说”已进入生产代码，后续剪辑统一使用 `--template sumi` 和 `volleymole narrate prepare/validate/synthesize/render/run`，无需复用某一场比赛的临时配音脚本。字体安装入口为 `volleymole assets fetch-sumi-font`，详细步骤见[模板与配音](../docs/模板与配音.md#sumi-editorial)。
+
 | 脚本 | 用途与前提 |
 | --- | --- |
 | `install_sound_model.py` | 下载并校验 PANNs 作者权重、导出本地逐帧声音模型；不训练或新增标签 |
@@ -29,7 +31,8 @@
 | `freeze_sumi_template.py` | 将确认版水墨模板连同源码、字体、素材和预览封存到 `templates/bundles/`，拒绝覆盖已有版本 |
 | `sumi_frozen.py` | 复制进定稿包的入口，校验文件、复现预览并使用封存模板剪辑 |
 | `preview_transitions.py` | 五套动画转场视频预览、编码校验与透明 ProRes 4444 导出；需要 FFmpeg，无需 GPU 或 API |
-| `preview_design_suites.py` | 五套完整设计的动画、角标与图集；`--language en/zh/both` 选择语言，默认 1080p；可复用已有运行制作短实拍样片 |
+| `preview_design_suites.py` | 五套 Studio v2 设计的动画、角标、总览图与图集；`--language en/zh/both` 选择语言，默认 1080p；支持单视频及多局参考运行，`--refresh-web-previews` 同步应用预览 |
+| `preview_sumi_scenes.py` | 墨间回合八幕分镜、1080p 单幕动画与 29 秒样片；可接入已有比赛作为回放窗口，`--stills-only` 导出 PNG/PDF |
 | `prepare_title_fonts.py` | 开发用字体集合 SC 字面提取，需要 FontTools；正常运行无需执行 |
 | `benchmark_optimizations.py` | 顺序比较四种推理配置；需要四卡 CUDA、模型与录像 |
 | `benchmark_render.py` | 同一剪辑单的串行/并行渲染对照；需要完整参考运行目录 |

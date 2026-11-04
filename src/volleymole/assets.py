@@ -160,10 +160,37 @@ def install(archive=None, directory=None, manifest=None):
     return {**verify(target, data), 'reused': False}
 
 
+def install_sumi_font(directory=None):
+    """Install the separate, hash-pinned brush font without changing assets-v2."""
+    source=BUNDLED_ROOT/'fonts/MaShanZheng.source.json'
+    provenance=json.loads(source.read_text(encoding='utf-8'))
+    root=(Path(directory).expanduser().resolve() if directory else asset_root())/'fonts'
+    entries=[e for e in provenance['files'] if e['file'] in ('MaShanZheng-Regular.ttf','OFL-MaShanZheng.txt')]
+    if len(entries)!=2:raise ValueError('毛笔字体的来源清单不完整')
+    root.mkdir(parents=True,exist_ok=True)
+    missing=[]
+    for entry in entries:
+        validate_entry(entry)
+        target=root/entry['file']
+        if target.exists():
+            if target.stat().st_size!=entry['bytes'] or digest(target)!=entry['sha256']:
+                raise ValueError(f'已有同名文件与固定字体不同，未覆盖：{target}')
+        else:missing.append(entry)
+    with tempfile.TemporaryDirectory(prefix='.sumi-font-',dir=root) as temp:
+        temp=Path(temp)
+        for entry in missing:
+            with urlopen(Request(entry['url'],headers={'User-Agent':'VolleyMole'}),timeout=45) as stream:
+                _copy_checked(stream,temp/entry['file'],entry)
+        for entry in missing:(temp/entry['file']).replace(root/entry['file'])
+    target=root/'MaShanZheng.source.json'
+    if not target.exists():target.write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return {'status':'verified','family':provenance['family'],'directory':str(root),'downloaded':len(missing)}
+
+
 def argument_parser():
     parser = argparse.ArgumentParser(description='安装与校验固定版本的插画、字体和转场素材；模型与录像单独管理')
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('fetch', 'verify', 'import-file'):
+    for name in ('fetch', 'verify', 'import-file', 'fetch-sumi-font'):
         command = commands.add_parser(name)
         command.add_argument('--directory', type=Path, help='自定义素材根目录；运行时设置 VOLLEYMOLE_ASSETS 为同一路径')
         if name == 'import-file':
@@ -174,7 +201,9 @@ def argument_parser():
 def main(argv=None):
     parser = argument_parser()
     args = parser.parse_args(argv)
-    if args.command == 'verify':
+    if args.command == 'fetch-sumi-font':
+        result = install_sumi_font(args.directory)
+    elif args.command == 'verify':
         result = verify(args.directory)
     else:
         result = install(getattr(args, 'archive', None), args.directory)
