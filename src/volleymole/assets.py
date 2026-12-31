@@ -55,6 +55,11 @@ def install_directory(manifest=None):
     return Path(override).expanduser() if override else cache_directory(manifest)
 
 
+def workspace_directory(root):
+    # Versioned installs leave an existing unversioned assets-v2 directory intact.
+    return Path(root) / 'data' / 'visual-assets' / load_manifest()['version']
+
+
 def asset_root():
     """Explicit override, installed release, then existing developer assets."""
     target = install_directory()
@@ -161,7 +166,7 @@ def install(archive=None, directory=None, manifest=None):
 
 
 def install_sumi_font(directory=None):
-    """Install the separate, hash-pinned brush font without changing assets-v2."""
+    """Repair a missing brush font or verify the copy distributed in assets-v3."""
     source=BUNDLED_ROOT/'fonts/MaShanZheng.source.json'
     provenance=json.loads(source.read_text(encoding='utf-8'))
     root=(Path(directory).expanduser().resolve() if directory else asset_root())/'fonts'

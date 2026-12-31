@@ -129,8 +129,15 @@ def render_clip(directory, item, manifest, font_path, center_only=False, style='
                       '-c:a','aac','-b:a','192k','-ac','2']
     else:
         encoder_cmd+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0','-c:a','aac','-b:a','192k']
-    encoder_cmd+=['-t',str(frames/30),'-c:v','libx264','-preset','fast','-crf',str(q.crf),'-threads','4',
-                  '-pix_fmt','yuv420p','-vf','setsar=1','-movflags','+faststart',str(temp)]
+    vf, crf = 'setsar=1', q.crf
+    if design_suite == 'side-out':
+        # The venue master is tagged Rec.709. Convert RGB before tagging every
+        # other segment, so concatenation never reinterprets Rec.601 as 709.
+        from .side_out import COLOR_TAGS, RGB_TO_VIDEO
+        encoder_cmd += COLOR_TAGS
+        vf, crf = RGB_TO_VIDEO+',setsar=1', min(crf,17)
+    encoder_cmd+=['-t',str(frames/30),'-c:v','libx264','-preset','fast','-crf',str(crf),'-threads','4',
+                  '-pix_fmt','yuv420p','-vf',vf,'-movflags','+faststart',str(temp)]
     done=0
     with log.open('w') as errors:
         decoder=subprocess.Popen(decoder_cmd,stdout=subprocess.PIPE,stderr=errors)

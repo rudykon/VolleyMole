@@ -202,6 +202,22 @@ class AssetTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('import-file', result.stdout)
 
+    def test_v3_covers_every_studio_layer_and_brush_font(self):
+        data = assets.load_manifest()
+        self.assertEqual(data['version'], 'assets-v3')
+        work = assets.workspace_directory(self.root)
+        self.assertEqual(work, self.root/'data/visual-assets/assets-v3')
+        files = data['files']
+        index = assets.BUNDLED_ROOT/'studio3d/manifest.json'
+        self.assertEqual(files['studio3d/manifest.json'], entry(index.read_bytes()))
+        studio = json.loads(index.read_text())
+        self.assertEqual(studio['file_count'], len(studio['files']))
+        self.assertIn('rigs.json', studio['files'])
+        for name, digest in studio['files'].items():
+            self.assertEqual(files['studio3d/'+name]['sha256'], digest, name)
+        for name in ('fonts/MaShanZheng-Regular.ttf', 'fonts/OFL-MaShanZheng.txt'):
+            self.assertIn(name, files)
+
     def test_pack_builder_is_repeatable_and_excludes_models(self):
         path = Path(__file__).resolve().parents[1]/'scripts/build_asset_bundle.py'
         spec = importlib.util.spec_from_file_location('build_asset_bundle_test', path)

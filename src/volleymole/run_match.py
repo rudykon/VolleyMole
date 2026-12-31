@@ -13,6 +13,7 @@ from .common import APP, ROOT, Stages, digest, functions_digest, identity, probe
 from .font_support import DEFAULT_FONT, font_fingerprint
 from .adapters import ingest_analytics, ingest_tracking, ingest_shared, inference_signature
 from .models import ModelRegistry
+from .model_catalog import installed_model_id, optional_model_path, selected_model_directory
 from .rally import build_manifest
 from .ranker import rank, shortlist, rule_decision
 from .schemas import validate_decision
@@ -23,6 +24,7 @@ from .transitions import STYLE_IDS
 from .design_suites import SUITE_IDS, resolve_design
 from .quality import QUALITY_IDS,DEFAULT_QUALITY,get_quality,report_dimensions
 from .templates import TemplateArgumentParser
+from . import side_out
 
 
 def verify(directory, top_k, style='classic', alignment_python=None):
@@ -34,7 +36,8 @@ def verify(directory, top_k, style='classic', alignment_python=None):
         from .replay_stage import load_reviewed_manifest
         manifest,_=load_reviewed_manifest(directory,render.get('replay_review_report'))
     from .font_support import validate_render_fonts
-    font_validation=validate_render_fonts(decision,render.get('font_path',DEFAULT_FONT),style,render.get('title_template','legacy'))
+    font_validation=validate_render_fonts(decision,render.get('font_path',DEFAULT_FONT),style,
+                                          render.get('title_template','legacy'),render.get('design_suite','custom'))
     if len(render['clips'])!=top_k or [c['rank'] for c in render['clips']]!=list(range(top_k,0,-1)):
         raise ValueError('成片回合数量或播放顺序错误')
     if style=='lively':
@@ -79,6 +82,7 @@ def verify(directory, top_k, style='classic', alignment_python=None):
 def argument_parser():
     parser=TemplateArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--template',help='内置/已导入的模板名称，或 JSON 文件；显式命令行参数优先')
+    side_out.add_arguments(parser)
     parser.add_argument('--video',type=Path,required=True)
     parser.add_argument('--top-k',type=int,choices=(5,10),default=5)
     parser.add_argument('--collection',choices=('highlights','bloopers','both'),default='highlights')
@@ -103,14 +107,14 @@ def argument_parser():
     parser.add_argument('--max-review-sec',type=float,default=90)
     parser.add_argument('--semantic-modality',choices=('frames-audio','frames'),default='frames-audio',
                         help='显式采样的视频帧序列＋同步 WAV；frames 用于不支持音频的服务并记录声音未知')
-    parser.add_argument('--sound-model',type=Path,help='本地 TorchScript framewise 声音事件模型（32 kHz）')
+    parser.add_argument('--sound-model',type=Path,help='场边声音事件检测权重（32 kHz 逐帧 TorchScript，项目模型使用 PANNs CNN14）')
     parser.add_argument('--sound-labels',type=Path,help='声音模型类别顺序 JSON 数组')
     parser.add_argument('--sound-thresholds',type=Path,help='与模型及类别哈希绑定的声音发现阈值 JSON')
     parser.add_argument('--no-sound-model',action='store_true',help='关闭已安装的本地声音事件模型')
     parser.add_argument('--sound-device',default='cpu',choices=('cpu','cuda:0','cuda:1','cuda:2','cuda:3'),
                         help='声音模型设备；默认 CPU，避免挤占现有共享视觉推理设备')
     action_group=parser.add_mutually_exclusive_group()
-    action_group.add_argument('--action-evidence',type=Path,help='导入与本视频 SHA256 绑定的本地动作候选 JSON；仅作待核实定位假设')
+    action_group.add_argument('--action-evidence',type=Path,help='导入绑定源视频 SHA256 的动作时间候选 JSON（项目模型使用 ResNet18 + BiGRU）')
     action_group.add_argument('--action-evidence-dir',type=Path,help='按源视频 SHA256.json 查找动作候选缓存，支持多局共享')
     parser.add_argument('--event-frame-cache',type=Path,help=argparse.SUPPRESS)
     parser.add_argument('--format',choices=['vertical'],default='vertical')
@@ -130,12 +134,12 @@ def argument_parser():
     parser.add_argument('--preview-workers',type=int,choices=range(1,5),default=2)
     parser.add_argument('--render-workers',type=int,choices=range(1,5),default=1)
     parser.add_argument('--device',choices=['auto','cpu','cuda','cuda:0','cuda:1','cuda:2','cuda:3'],default='auto')
-    from .gpu_stages import parse_devices
+    from .gpu_stages import DEVICES_HELP, parse_devices
     parser.add_argument('--devices',type=parse_devices,
-                        help='四卡共享推理：cuda:0,cuda:1,cuda:2,cuda:3（状态/动作/人物/球轨迹）')
+                        help=DEVICES_HELP)
     parser.add_argument('--ranker',choices=['auto','rules'],default='auto')
     parser.add_argument('--api-base',default=os.getenv('VOLLEYMOLE_API_BASE','https://api.openai.com/v1'))
-    parser.add_argument('--model',default=os.getenv('VOLLEYMOLE_MODEL'))
+    parser.add_argument('--model',default=os.getenv('VOLLEYMOLE_MODEL'),help='外部语义生成或多模态分析服务的模型 ID')
     parser.add_argument('--vision-model',default=os.getenv('VOLLEYMOLE_VISION_MODEL'),help='显式指定独立视觉评审模型；不自动切换到其他模型')
     parser.add_argument('--api-timeout',type=float,default=240)
     parser.add_argument('--llm-config',type=Path,default=ROOT/'llm_api.json',help='读取 llm 节点；rank 节点为文本 reranker，不用于生成剪辑单')
@@ -160,6 +164,15 @@ def resolved_analysis_mode(args):
 
 
 def validate_event_arguments(args, parser):
+    if (getattr(args,'design_suite',None)==side_out.NAME and args.stop_after=='render'
+            and not getattr(args,'list',False)):
+        try:
+            side_out.ledger()
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        if ((args.venue_intro=='top10' and (args.collection!='highlights' or args.top_k!=10))
+                or (args.venue_intro=='fun5' and args.collection!='bloopers')):
+            parser.error('指定的场馆片头与榜单不匹配，双榜或其他数量请使用 --venue-intro auto')
     import math
     from .replay_stage import validate_arguments
     try:validate_arguments(args)
@@ -184,9 +197,9 @@ def validate_event_arguments(args, parser):
         parser.error('--no-sound-model 不能与显式声音模型同时使用')
     if bool(args.sound_model)!=bool(args.sound_labels): parser.error('声音模型与类别文件须一起指定')
     if not args.no_sound_model and not args.sound_model and args.analysis_mode=='events' and args.ranker!='rules':
-        model_root=Path(args.models or os.environ.get('VOLLEYMOLE_MODELS',ROOT/'models'))
-        model=model_root/'audio/panns_cnn14_sed.pt'
-        labels=model_root/'audio/panns_cnn14_sed.labels.json'
+        model_root=selected_model_directory(args.models, root=ROOT)
+        model=optional_model_path(model_root,'crowd-reaction')
+        labels=model.with_suffix('.labels.json')
         if model.is_file() and labels.is_file():
             args.sound_model,args.sound_labels=model,labels
     if args.sound_model and (not args.sound_model.is_file() or not args.sound_labels.is_file()): parser.error('声音模型或类别文件不存在')
@@ -230,6 +243,21 @@ def main(argv=None):
         parser.error('--devices 仅适用于共享推理，不能与 --device、independent 或显式证据导入同时使用')
     args.analytics_python=args.tracking_python=sys.executable
     registry=ModelRegistry(args.models)
+    consolidated = bool(getattr(registry, 'consolidated', None))
+    if (consolidated and args.analysis_mode == 'events' and args.ranker != 'rules'
+            and args.stop_after != 'manifest' and not args.no_sound_model):
+        sound_path = registry.target('crowd_reaction')
+        if args.sound_model is None or args.sound_model.resolve() == sound_path:
+            registry.verify(['crowd_reaction'])
+            args.sound_model = sound_path
+            args.sound_labels = args.sound_labels or sound_path.with_suffix('.labels.json')
+            args.sound_thresholds = args.sound_thresholds or sound_path.with_suffix('.thresholds.json')
+    if consolidated and not (args.evidence_cache or (args.analytics_cache and args.tracking_cache)):
+        from .consolidated_inference import check_shared_options
+        try:
+            check_shared_options(args.inference_mode,args.devices,args.pipeline_depth,args.auxiliary_device,args.vball_engine)
+        except ValueError as exc:
+            parser.error(str(exc))
     os.environ['VOLLEYMOLE_MODELS']=str(registry.directory)
     suffix='_lively' if args.style=='lively' else ''
     render_stage='render'+suffix;verify_stage='verify'+suffix
@@ -255,13 +283,18 @@ def main(argv=None):
         unknown=set(override)-set(config)
         if unknown:parser.error(f'未知配置项：{sorted(unknown)}')
         config['weights'].update(override.pop('weights',{}));config.update(override)
-    for k in ('bin_sec','bridge_gap_sec','min_rally_sec','max_rally_sec','preview_limit'):
+    for k in ('bin_sec','bridge_gap_sec','min_rally_sec','max_rally_sec','preview_limit','rally_duration_full_sec'):
         if not isinstance(config[k],(int,float)) or config[k]<=0:parser.error(f'{k} 必须为正数')
     from .events import DIMENSIONS, WEIGHTS, score_event, number
+    if not number(config['rally_duration_full_sec'], .001, 3600):parser.error('rally_duration_full_sec 必须为有限正数')
     if not number(config['event_score_threshold'],0,100):parser.error('event_score_threshold 必须在 0–100')
     if not isinstance(config['event_weights'],dict) or set(config['event_weights'])!=set(WEIGHTS):parser.error('event_weights 必须包含双榜')
+    if not isinstance(config['event_preferences'],dict) or set(config['event_preferences'])-set(WEIGHTS):parser.error('event_preferences 只能包含精彩榜和趣味榜')
     for collection in WEIGHTS:
-        score_event({'dimensions':{k:{'value':None} for k in DIMENSIONS}},collection,config['event_weights'][collection])
+        try:
+            score_event({'dimensions':{k:{'value':None} for k in DIMENSIONS}},collection,
+                config['event_weights'][collection],config['event_preferences'].get(collection))
+        except ValueError as exc:parser.error(str(exc))
     meta=probe(video);meta['identity']=identity(video)
     code={str(p.relative_to(APP)):digest(p) for p in APP.glob('*.py')}
     stages=Stages(directory)
@@ -312,9 +345,21 @@ def main(argv=None):
     cached={k:args.evidence_cache.resolve()/k for k in ('analytics','tracking')} if args.evidence_cache else {}
     analytics_cache=args.analytics_cache or cached.get('analytics')
     tracking_cache=args.tracking_cache or cached.get('tracking')
+    generated_actions = (consolidated and not analytics_cache and
+                         not args.action_evidence and not args.action_evidence_dir)
+    if generated_actions:
+        args.action_evidence = directory/'action-evidence.json'
+    elif consolidated and analytics_cache and not args.action_evidence and not args.action_evidence_dir:
+        from .adapters import cached_action_evidence
+        origin = Path(analytics_cache).resolve()
+        args.action_evidence = cached_action_evidence(origin, meta)
+        if not args.action_evidence and (origin.name == 'analytics' or
+                (tracking_cache and origin.parent == Path(tracking_cache).resolve().parent)):
+            args.action_evidence = cached_action_evidence(origin.parent, meta)
     from .replay_stage import config_from as replay_config
     save_json(directory/'run_config.json',{'video':str(video),'top_k':args.top_k,
               'style':args.style,'template':args.template_snapshot,
+              **side_out.config_from(args),
               **replay_config(args),
               'quality':args.quality,'collection':args.collection,'analysis_mode':args.analysis_mode,
               'analysis_timeout':args.analysis_timeout,'review_budget_fraction':args.review_budget_fraction,
@@ -323,6 +368,7 @@ def main(argv=None):
               'semantic_reasoning_effort':args.semantic_reasoning_effort,
               'semantic_max_tokens':args.semantic_max_tokens,'semantic_frame_width':args.semantic_frame_width,
               'sound_model':str(args.sound_model) if args.sound_model else None,
+              'sound_model_id':installed_model_id('crowd-reaction',args.sound_model,digest(args.sound_model)) if args.sound_model else None,
               'sound_labels':str(args.sound_labels) if args.sound_labels else None,'sound_device':args.sound_device,
               'sound_thresholds':str(args.sound_thresholds) if args.sound_thresholds else None,
               'action_evidence':str(args.action_evidence) if args.action_evidence else None,
@@ -336,13 +382,15 @@ def main(argv=None):
         return [identity(Path(path)/f) for f in files] if path else None
     discovery = None
     frame_cache = args.event_frame_cache
-    if args.analysis_mode == 'events' and args.ranker != 'rules' and args.stop_after != 'manifest':
+    needs_discovery = args.analysis_mode == 'events' and args.ranker != 'rules' and args.stop_after != 'manifest'
+    if needs_discovery:
         from .event_pipeline import Discovery
         if args.inference_mode=='shared' and not analytics_cache and not tracking_cache and (args.model or args.vision_model) and (os.getenv('VOLLEYMOLE_API_KEY') or os.getenv('OPENAI_API_KEY')):
             frame_cache = directory/'event_frames'
             save_json(frame_cache/'status.json', {'status':'pending'})
-        discovery = Discovery(meta, directory, args, frame_cache=frame_cache)
-        print('[events] 全场分块粗读与本地推理并行启动', flush=True)
+        if not generated_actions:
+            discovery = Discovery(meta, directory, args, frame_cache=frame_cache)
+            print('[events] 全场分块粗读与本地推理并行启动', flush=True)
     try:
         if args.inference_mode=='shared' and not analytics_cache and not tracking_cache:
             signature=inference_signature(meta['identity'],registry,args.device,args.devices,performance)
@@ -351,8 +399,10 @@ def main(argv=None):
             try:
                 result=stages.execute('inference',signature,lambda:ingest_shared(video,directory,registry,signature,args.analysis_cache_dir,force,frame_cache,args.review_fps))
             finally:
-                if frame_cache and read_json(frame_cache/'status.json')['status'] != 'complete':
-                    save_json(frame_cache/'status.json', {'status':'unavailable'})
+                if frame_cache:
+                    status_path = frame_cache/'status.json'
+                    if not status_path.is_file() or read_json(status_path)['status'] != 'complete':
+                        save_json(status_path, {'status':'unavailable'})
             analytics,tracking=(result[k] for k in ('analytics','tracking'))
         else:
             analytics=stages.execute('analytics',{'source':meta['identity'],'cache':cache_sig(analytics_cache,['summary.json','detections.jsonl']),
@@ -371,6 +421,8 @@ def main(argv=None):
                                     'evidence_code':code['rally_evidence.py'],'source':meta},make_manifest)
         if args.stop_after=='manifest':finish_timing();return
         manifest=read_json(manifest_path)
+        if needs_discovery and generated_actions:
+            discovery = Discovery(meta, directory, args, frame_cache=frame_cache)
     except BaseException:
         if discovery is not None: discovery.close()
         lock.close()
@@ -415,6 +467,7 @@ def main(argv=None):
         return report['output'],[report['output'],directory/f'render_report{suffix}.json']+[c['path'] for c in report.get('segments',report['clips'])]
     if args.style=='lively':prepare_brand()
     output=stages.execute(render_stage,{'decision':digest(decision),'manifest':digest(manifest_path),'code':code['media_worker.py'],
+                          **side_out.config_from(args),
                           'replay_review':digest(directory/'replay_reviews.json'),
                           'render_workers':args.render_workers,'art_theme':args.art_theme,'title_template':args.title_template,'transition_style':args.transition_style,
                           'design_suite':args.design_suite,'design_language':args.design_language,

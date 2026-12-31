@@ -14,7 +14,7 @@ from unittest.mock import patch
 import numpy as np
 
 from volleymole.common import digest,read_json,save_json
-from volleymole.editorial_profiles import performance_direction
+from volleymole.editorial_profiles import narration_settings,performance_direction
 from volleymole.narration import prepare,prepare_if_enabled,validate_plan,speech_input,key
 from volleymole.narration_audio import fit_sentence,render,write_wav
 from volleymole.templates import load_template,main as templates,validate
@@ -64,6 +64,7 @@ class NarrationTests(unittest.TestCase):
 
     def test_invalid_policy_and_hidden_paths_are_rejected(self):
         for change in ({'narration':{'max_tempo':2}}, {'narration':{'api_key':'x'}},
+                       {'narration':{'delivery':'unknown'}}, {'narration':{'speaker':'unknown'}},
                        {'narration':{'duck_db':float('nan')}}, {'narration':{'enabled':'yes'}},
                        {'narration':[]},
                        {'typography':{'profile':'sumi_brush_kai','font_path':'/tmp/font'}}):
@@ -85,6 +86,74 @@ class NarrationTests(unittest.TestCase):
         self.assertIn('惊喜',performance_direction('highlights','action'))
         self.assertIn('包袱前停半拍',performance_direction('bloopers','replay'))
         self.assertNotEqual(performance_direction('highlights','setup'),performance_direction('highlights','action'))
+
+    def test_fast_delivery_and_voice_are_independent_and_old_plans_still_match(self):
+        path,plan=self.reviewed()
+        cue=plan['cues'][0]
+        request=speech_input(plan,cue)
+        self.assertEqual(request['speaker'],'Vivian')
+        self.assertIn('语速快',request['instruct'])
+        self.assertIn('拔高音调',request['instruct'])
+        self.assertIn(cue['direction'],request['instruct'])
+        self.assertNotIn('语速适中',request['instruct'])
+        plan['settings']['speaker']='Eric'
+        self.assertEqual(speech_input(plan,cue),{**request,'speaker':'Eric'})
+        plan['settings'].update(speaker='Dylan',delivery='standard')
+        original=speech_input(plan,cue)
+        self.assertIn('语速适中',original['instruct'])
+        self.assertNotEqual(key(original),key(request))
+        del plan['settings']['delivery']
+        save_json(path,plan)
+        self.assertEqual(speech_input(validate_plan(path),cue),original)
+        self.assertEqual(narration_settings()['delivery'],'courtside')
+
+    def test_side_out_intro_and_funny_delivery(self):
+        doc=load_template('side-out')
+        self.assertTrue(doc['narration']['enabled'])
+        self.assertEqual(doc['narration']['speaker'],'Vivian')
+        self.report['segments'][0]={'kind':'intro','index':0,'timeline_start_sec':0.,'timeline_end_sec':1.}
+        save_json(self.root/'render_report_lively.json',self.report)
+        decision=read_json(self.root/'edit_decision.json')
+        save_json(self.root/'edit_decision.json',{**decision,'collection':'bloopers'})
+        save_json(self.root/'run_config.json',{'style':'lively','template':doc})
+        path=prepare_if_enabled(self.root)
+        plan=read_json(path)
+        for cue in plan['cues']:cue.update(text='人呢？',reviewed=True)
+        save_json(path,plan)
+        self.assertEqual(validate_plan(path)['cues'][0]['phase'],'intro')
+        self.assertIn('包袱前停半拍',speech_input(plan,plan['cues'][2])['instruct'])
+        plan['cues'][0]['segment_indexes']=[0,1]
+        save_json(path,plan)
+        with self.assertRaisesRegex(ValueError,'片段类型'):validate_plan(path)
+
+    @unittest.skipUnless(shutil.which('ffmpeg'),'FFmpeg required')
+    def test_speed_is_capped_once_and_preserves_pitch(self):
+        tone=.1*np.sin(np.arange(RATE*2)*2*np.pi*240/RATE)
+        sound=np.repeat(tone[:,None],2,axis=1).astype(np.float32)
+        for limit,expected in ((1.,1.),(1.03,1.03),(1.08,1.07)):
+            fitted,stats=fit_sentence(sound,2.5,limit,preferred_tempo=1.07)
+            self.assertAlmostEqual(stats['tempo_factor'],expected)
+            self.assertAlmostEqual(len(fitted)/RATE,2./expected,delta=.03)
+            peak=np.argmax(np.abs(np.fft.rfft(fitted[:,0])))*RATE/len(fitted)
+            self.assertAlmostEqual(peak,240,delta=1)
+        _,stats=fit_sentence(sound,1.9,1.08,preferred_tempo=1.07)
+        self.assertAlmostEqual(stats['tempo_factor'],2/1.86)
+
+    def test_shorten_internal_silence_preserves_speech_and_comic_beat(self):
+        word=np.full((RATE//4,2),.1,dtype=np.float32)
+        gap=np.zeros((RATE//2,2),dtype=np.float32)
+        original=np.concatenate([word,gap,-word])
+        for pause,removed in ((None,0),(.14,.36),(.26,.24)):
+            fitted,stats=fit_sentence(original,2.,1.08,pause_sec=pause)
+            self.assertAlmostEqual(stats['pause_reduction_sec'],removed)
+            self.assertEqual(len(fitted),round((1-removed)*RATE))
+            self.assertTrue(np.all(fitted[500:len(word)]==word[500:]))
+            self.assertTrue(np.all(fitted[-len(word):-500]==-word[:-500]))
+        # A quiet syllable on only one channel must not be mistaken for silence.
+        original[len(word):-len(word),1]=.002
+        fitted,stats=fit_sentence(original,2.,1.08,pause_sec=.14)
+        self.assertEqual(stats['pause_reduction_sec'],0)
+        self.assertEqual(len(fitted),len(original))
 
     def test_draft_stale_video_and_tampered_evidence_fail_before_synthesis(self):
         path=prepare(self.root)
@@ -128,6 +197,7 @@ class NarrationTests(unittest.TestCase):
         report=read_json(target.with_suffix('.narration.json'))
         self.assertTrue(report['video_and_timestamps_unchanged'])
         self.assertFalse(report['sentence_truncation'])
+        self.assertAlmostEqual(report['cues'][0]['tempo_factor'],1.07)
         self.assertLess(report['true_peak_dbfs'],0)
         self.assertIn('追出去',target.with_suffix('.srt').read_text())
         plan['cues'][0]['direction']='新的语气';save_json(path,plan)

@@ -9,7 +9,7 @@ src/volleymole/   CLI、模型适配、推理、回合、排名与渲染
   licenses/      改编源码的版权与许可说明
 tests/           自动测试及另行执行的真实模型测试
 scripts/         发布检查、素材准备、预览和评测工具
-docs/            使用、原理、模板与开发四份文档
+docs/            使用、原理、模板、场馆与开发指南
 templates/       统一模板库：builtin/、custom/、bundles/
 ```
 
@@ -17,15 +17,18 @@ templates/       统一模板库：builtin/、custom/、bundles/
 
 ## 开发与验证
 
+请在干净检出中构建发行包，避免将本地训练及年度影片脚本打入源码包。项目使用实体目录和普通文件。重新创建环境后，以下检查会将虚拟环境的解释器入口转为普通文件，并报告工作区内残留的软链接。日常检查只需运行 `python3 scripts/check_workspace_paths.py`。
+
 ```bash
 uv sync --locked
+python3 scripts/check_workspace_paths.py --prepare-venv .venv
 .venv/bin/volleymole assets fetch
 .venv/bin/python -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/check_release.py
 git diff --check
 ```
 
-自动测试不需要下载模型、GPU 或真实 API。完整本地测试还会检查通过 Releases 安装、或开发目录已有的生成式设计素材；GitHub Actions 中的 [Engineering checks](.github/workflows/engineering-checks.yml) 只运行可发布的核心与双榜回归，并用 4 秒合成音视频确认新榜单入口会生成原画面／原声对齐报告。该 Actions 结果不代表真实模型精度、GPU 兼容性、外部 API 能力或真实比赛成片已验收。
+自动测试不需要下载模型、GPU 或真实 API。完整本地测试还会检查通过 Releases 安装、或开发目录已有的生成式设计素材；GitHub Actions 中的 [Engineering checks](.github/workflows/engineering-checks.yml) 运行轻量依赖可覆盖的核心、双榜、模型目录与场馆回归，并用 4 秒合成音视频确认新榜单入口会生成原画面／原声对齐报告。该 Actions 结果不代表真实模型精度、GPU 兼容性、外部 API 能力或真实比赛成片已验收。
 
 真实推理和性能脚本需要本地模型与素材，运行方法见 [脚本说明](scripts/README.md)。修改推理时，应核对帧覆盖、PTS、模型窗口、原始证据与回合边界；修改呈现时，应核对成片解码、帧数、音视频起点／时长、原片画面／原声内容对齐与标题检查。
 

@@ -76,7 +76,7 @@ def prepare(directory, template=None, output=None):
             'window_start_sec':round(start,6),'window_end_sec':round(end,6),
             'preferred_start_sec':round(start if preferred is None else max(start,min(preferred,end-.3)),6),
             'evidence':evidence(item) if item else {}, 'text':'','direction':'','reviewed':False})
-    teasers=[s for s in report['segments'] if s['kind']=='teaser']
+    teasers=[s for s in report['segments'] if s['kind'] in ('teaser','intro')]
     if teasers:
         add('intro',teasers,teasers[0]['timeline_start_sec']+.15,teasers[-1]['timeline_end_sec']-.2)
     for s in report['segments']:
@@ -127,7 +127,12 @@ def validate_plan(path):
     path=Path(path).resolve();plan=read_json(path)
     if type(plan.get('version')) is not int or plan['version']!=1:
         raise ValueError('不支持的解说计划版本')
-    settings=narration_settings(plan.get('settings'))
+    saved=plan.get('settings')
+    settings=narration_settings(saved)
+    # Plans saved before selectable delivery must still match their original WAVs.
+    if 'delivery' not in (saved or {}):
+        settings['delivery']='standard'
+        settings['speaker']=(saved or {}).get('speaker','Dylan')
     if not settings['enabled']:raise ValueError('解说已关闭')
     for name in ('source','report','decision'):
         field='source_video' if name=='source' else name+'_path'
@@ -166,6 +171,8 @@ def validate_plan(path):
         if len(set(refs))!=len(refs) or refs!=list(range(min(refs),max(refs)+1)):
             raise ValueError(f'{cid} 对应片段须连续且不重复')
         expected={'intro':'teaser','title':'transition','setup':'rally','action':'rally','replay':'replay'}[phase]
+        if phase=='intro' and len(refs)==1 and segments[refs[0]]['kind']=='intro':
+            expected='intro'
         if any(segments[i]['kind']!=expected for i in refs) or (phase!='intro' and len(refs)!=1):
             raise ValueError(f'{cid} 不能跨回合或使用错误的片段类型')
         rank=cue.get('rank')
@@ -191,7 +198,8 @@ def validate_plan(path):
 def speech_input(plan,cue):
     settings=plan['settings']
     return {'text':cue['text'],'speaker':settings['speaker'],'language':settings['language'],
-            'instruct':performance_direction(plan['collection'],cue['phase'],cue.get('direction',''))}
+            'instruct':performance_direction(plan['collection'],cue['phase'],cue.get('direction',''),
+                                             delivery=settings.get('delivery','standard'))}
 
 
 def synthesize(plan_path,model_path,tts_python=None,device='cuda:0',seed=17):

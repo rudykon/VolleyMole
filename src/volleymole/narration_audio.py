@@ -9,6 +9,7 @@ import wave
 import numpy as np
 
 from .common import digest, read_json, save_json
+from .editorial_profiles import COURTSIDE_TEMPO
 from .meme_audio import RATE, decode_audio, media_info, mix_cue, video_signature
 from .narration import key, speech_input, validate_plan
 
@@ -29,7 +30,29 @@ def write_wav(path,sound):
         stream.writeframes((sound*32767).round().astype('<i2').tobytes())
 
 
-def fit_sentence(sound,window,max_tempo):
+def shorten_pauses(sound,keep_sec):
+    """Join only the quiet middle of internal pauses, away from consonants."""
+    block=RATE//100
+    frames=sound[:len(sound)//block*block].reshape(-1,block,2)
+    quiet=np.max(np.abs(frames),axis=(1,2)) < np.max(np.abs(sound))*.004
+    edges=np.flatnonzero(np.diff(np.r_[False,quiet,False])).reshape(-1,2)
+    keep=round(keep_sec*RATE)
+    fade=round(.005*RATE)
+    ramp=np.linspace(0,1,fade,dtype=sound.dtype)[:,None]
+    chunks=[]
+    cursor=0
+    for first,last in edges:
+        if first==0 or last==len(frames) or (last-first)*block<=keep+fade:
+            continue
+        left=first*block+keep//2
+        right=last*block-(keep-keep//2)
+        chunks.append(sound[cursor:left])
+        chunks.append(sound[left:left+fade]*(1-ramp)+sound[right:right+fade]*ramp)
+        cursor=right+fade
+    return np.concatenate([*chunks,sound[cursor:]]) if chunks else sound
+
+
+def fit_sentence(sound,window,max_tempo,*,preferred_tempo=1.,pause_sec=None):
     """Remove boundary silence, retain breathing room and reject clipped speech."""
     peak=float(np.max(np.abs(sound)))
     active=np.flatnonzero(np.max(np.abs(sound),axis=1)>max(1e-5,peak*.001))
@@ -37,7 +60,10 @@ def fit_sentence(sound,window,max_tempo):
     start=max(0,int(active[0])-round(.05*RATE))
     end=min(len(sound),int(active[-1])+round(.12*RATE))
     sound=sound[start:end].copy();before=len(sound)/RATE
-    tempo=max(1.,before/max(.001,window-.04))
+    if pause_sec is not None:
+        sound=shorten_pauses(sound,pause_sec)
+    duration=len(sound)/RATE
+    tempo=max(1.,min(preferred_tempo,max_tempo),duration/max(.001,window-.04))
     if tempo>max_tempo+1e-8:
         raise ValueError(f'整句需加速至 {tempo:.2f} 倍才能放入 {window:.2f} 秒，请缩短文案；未裁断语音')
     # TTS can overshoot full scale. Preserve the sentence, with modest headroom.
@@ -51,13 +77,16 @@ def fit_sentence(sound,window,max_tempo):
     ramp=min(round(.008*RATE),len(sound)//3)
     sound[:ramp]*=np.linspace(0,1,ramp)[:,None]
     sound[-ramp:]*=np.linspace(1,0,ramp)[:,None]
-    return sound,{'original_duration_sec':before,'tempo_factor':tempo,'trim_start_sec':start/RATE}
+    return sound,{'original_duration_sec':before,'tempo_factor':tempo,'trim_start_sec':start/RATE,
+                  'pause_reduction_sec':round(before-duration,6)}
 
 
 def timed_cues(plan,folder):
     fitted=folder/'fitted';fitted.mkdir(exist_ok=True)
     result=[]
     settings=plan['settings']
+    tempos=COURTSIDE_TEMPO[plan['collection']] if settings.get('delivery')=='courtside' else {}
+    action_pause=.14 if plan['collection']=='highlights' else .26
     for cue in plan['cues']:
         raw=folder/'raw'/(cue['id']+'.wav')
         if not raw.is_file() or not raw.with_suffix('.json').is_file():
@@ -66,7 +95,9 @@ def timed_cues(plan,folder):
         if meta.get('input_key')!=key(speech_input(plan,cue)) or meta.get('audio_sha256')!=digest(raw):
             raise ValueError(f'{cue["id"]} 文案、表演要求或音频已变化，请重新合成')
         try:
-            sound,stats=fit_sentence(decode(raw),cue['window_end_sec']-cue['window_start_sec'],settings['max_tempo'])
+            sound,stats=fit_sentence(decode(raw),cue['window_end_sec']-cue['window_start_sec'],
+                                     settings['max_tempo'],preferred_tempo=tempos.get(cue['phase'],1.),
+                                     pause_sec=action_pause if tempos and cue['phase']=='action' else None)
         except ValueError as exc:raise ValueError(f'{cue["id"]}: {exc}') from exc
         path=fitted/(cue['id']+'.wav');write_wav(path,sound)
         length=len(sound)/RATE

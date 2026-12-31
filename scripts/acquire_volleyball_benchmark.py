@@ -19,6 +19,7 @@ from fractions import Fraction
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import subprocess
 import time
 import urllib.request
@@ -182,21 +183,54 @@ def select_samples(splits: dict, split: str, count: int, per_match: int | None =
 
 
 def prepare_layout(output: Path, name: str) -> Path:
-    """Independent manifests with the established raw/videos relative layout."""
+    """Create real data directories beside each independent manifest."""
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', name):
         raise ValueError('Prepared name must contain only letters, digits, underscores or hyphens')
     prepared = output/'prepared'/name
-    prepared.mkdir(parents=True, exist_ok=True)
-    for directory in ('raw', 'videos'):
-        target = output/directory
-        target.mkdir(parents=True, exist_ok=True)
-        link = prepared/directory
-        if link.is_symlink() or link.exists():
-            if not link.is_symlink() or link.resolve() != target.resolve():
-                raise ValueError('Existing prepared data link has a different target')
-        else:
-            link.symlink_to(Path('../..')/directory, target_is_directory=True)
+    for folder in (output, output/'prepared', prepared, output/'raw', output/'videos',
+                   prepared/'raw', prepared/'videos'):
+        if folder.is_symlink():
+            raise ValueError(f'Expected a real dataset directory: {folder}')
+        folder.mkdir(parents=True, exist_ok=True)
     return prepared
+
+
+def populate_layout(output: Path, prepared: Path, manifest: dict) -> None:
+    """Keep frozen paths local to the split. Share immutable file data when supported."""
+    def relative(value, section):
+        path = Path(value)
+        if path.is_absolute() or '..' in path.parts or path.parts[:1] != (section,):
+            raise ValueError(f'Invalid dataset path: {path}')
+        return path
+
+    def store(path):
+        source, dest = output/path, prepared/path
+        if source.resolve() != source.absolute() or dest.resolve() != dest.absolute():
+            raise ValueError(f'Expected real dataset paths: {path}')
+        if not source.is_file() or source.is_symlink() or dest.is_symlink():
+            raise ValueError(f'Invalid dataset file: {path}')
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.exists():
+            if not dest.samefile(source) and sha256(dest) != sha256(source):
+                raise ValueError(f'Refusing to change a frozen file: {dest}')
+            return
+        try:
+            os.link(source, dest)
+        except OSError:
+            with source.open('rb') as src, dest.open('xb') as dst:
+                shutil.copyfileobj(src, dst)
+
+    for item in manifest['original_annotation_files']:
+        store(relative(item['path'], 'raw'))
+    for row in manifest['samples']:
+        directory = relative(row['frame_directory'], 'raw')
+        frames = [p for p in (output/directory).iterdir() if p.suffix.lower() in ('.jpg', '.jpeg', '.png')]
+        if len(frames) != row['frames']:
+            raise ValueError(f'Incomplete frame sequence: {directory}')
+        for frame in frames:
+            store(directory/frame.name)
+        if row.get('derived_video'):
+            store(relative(row['derived_video'], 'videos'))
 
 
 def validate_encoded_video(probe: dict, frames: int, fps: float) -> None:
@@ -376,6 +410,7 @@ def main() -> None:
                                 "Public ZIP is named vnl_1.0.zip but contains vnl_1.5; actual training event counts differ from the publication",
                                 "Some source frame counts or num_events summaries are stale; original data is preserved and discrepancies are recorded",
                                 "Current test split contains one match only; broader match generalization needs additional source matches"]}
+    populate_layout(args.output, prepared, manifest)
     write_json(prepared/'manifest.json', manifest)
     if prior_hash is not None and sha256(prior) != prior_hash:
         raise ValueError('Legacy observed-test manifest unexpectedly changed')

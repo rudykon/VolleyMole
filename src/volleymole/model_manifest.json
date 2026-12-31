@@ -3,51 +3,65 @@
   "note": "Weights are not redistributed. Hashes pin the locally validated upstream artifacts, not a blanket license grant. See THIRD_PARTY.md.",
   "models": {
     "action": {
-      "path": "action.pt",
+      "path": "player-action-detection-yolov8n/player-action-detection-yolov8n.pt",
       "bytes": 6290265,
       "sha256": "bfd7f2354ff15c91839cbe987a069d5f04b2311d296989487c87fb04bddef109",
       "download": "volleyball-core",
-      "member": "action/weights/best.pt"
+      "member": "action/weights/best.pt",
+      "model_id": "player-action-detection-yolov8n",
+      "legacy_path": "action.pt"
     },
     "ball": {
-      "path": "ball.pt",
+      "path": "ball-fallback-yolov8n-seg/ball-fallback-yolov8n-seg.pt",
       "bytes": 6836131,
       "sha256": "3dffdc1dfe5e652cb3a217c0dde4b68f76b8f96e5897e7ab926c563df68a40ec",
       "download": "volleyball-core",
-      "member": "ball/weights/best.pt"
+      "member": "ball/weights/best.pt",
+      "model_id": "ball-fallback-yolov8n-seg",
+      "legacy_path": "ball.pt"
     },
     "state_weights": {
-      "path": "state/model.safetensors",
+      "path": "rally-state-videomae-base/model.safetensors",
       "bytes": 344940412,
       "sha256": "801b8d1fba0f139c2f2c2e64732831b8b642b4e382c496502142bef1fec8f7dc",
       "download": "volleyball-core",
-      "member": "game_state/model.safetensors"
+      "member": "game_state/model.safetensors",
+      "model_id": "rally-state-videomae-base",
+      "legacy_path": "state/model.safetensors"
     },
     "state_config": {
-      "path": "state/config.json",
+      "path": "rally-state-videomae-base/config.json",
       "bytes": 988,
       "sha256": "1b6bb6dfa69cfa7c57f23666c4df35289b2825aa3943fe9fb1640a0f3e0e4971",
       "download": "volleyball-core",
-      "member": "game_state/config.json"
+      "member": "game_state/config.json",
+      "model_id": "rally-state-videomae-base",
+      "legacy_path": "state/config.json"
     },
     "state_processor": {
-      "path": "state/preprocessor_config.json",
+      "path": "rally-state-videomae-base/preprocessor_config.json",
       "bytes": 471,
       "sha256": "2dad1f26b7123d6a7c5071a6098f63b43de668a5475b07ee9c7fa9071133f59f",
       "download": "volleyball-core",
-      "member": "game_state/preprocessor_config.json"
+      "member": "game_state/preprocessor_config.json",
+      "model_id": "rally-state-videomae-base",
+      "legacy_path": "state/preprocessor_config.json"
     },
     "person": {
-      "path": "person.pt",
+      "path": "player-pose-yolo11l/player-pose-yolo11l.pt",
       "bytes": 53164402,
       "sha256": "61921abe1f2ed930bf28328a16b3162278cdb239a1e8280b6ac827119f13cee0",
-      "download": "person"
+      "download": "person",
+      "model_id": "player-pose-yolo11l",
+      "legacy_path": "person.pt"
     },
     "vball": {
-      "path": "vball.onnx",
+      "path": "ball-tracking-vballnetv1-seq9/ball-tracking-vballnetv1-seq9.onnx",
       "bytes": 196713,
       "sha256": "2f36bd129c51a4d8afb9a23fd4816be578c65041d463d55a81d1667735070b76",
-      "download": "vball"
+      "download": "vball",
+      "model_id": "ball-tracking-vballnetv1-seq9",
+      "legacy_path": "vball.onnx"
     }
   },
   "downloads": {

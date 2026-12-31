@@ -1,9 +1,12 @@
-include LICENSE README.md THIRD_PARTY.md CONTRIBUTING.md uv.lock llm_api.example.json
+include LICENSE README.md README_EN.md CHANGELOG.md THIRD_PARTY.md CONTRIBUTING.md uv.lock llm_api.example.json
 recursive-include docs *.md
 recursive-include scripts *.py *.md
 include templates/README.md
 recursive-include templates/builtin *.json
 recursive-exclude src/volleymole/assets *.png *.jpg *.jpeg *.webp *.ttf *.otf *.ttc
+prune scripts/annual_buluo
+exclude scripts/annual_buluo_frozen.py scripts/freeze_annual_buluo_template.py
+include docs/media/workbench.png docs/media/studio3d.gif
 prune templates/custom
 prune templates/bundles
 global-exclude __pycache__ *.py[cod]

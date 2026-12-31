@@ -8,13 +8,15 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL_DIRS = {'data','models','runs','outputs','reports','templates','.local','refer','tools','.venv','venv','.agents','.codex','build','dist'}
+LOCAL_DIRS = {'data','models','runs','outputs','reports','templates','.local','refer','tools','.venv','venv',
+              '.agents','.codex','build','dist','volleyball-hall','馆内余温'}
 LOCAL_NAMES = {'llm_api.json','github_token.json','.env'}
 PUBLIC_TEMPLATES = {'templates/README.md', *(f'templates/builtin/{name}.json'
-                    for name in ('archive', 'atelier', 'aurora', 'matchday', 'sumi'))}
+                    for name in ('archive', 'atelier', 'aurora', 'kinetic',
+                                 'matchday', 'side-out', 'sumi', 'sunlit'))}
 MEDIA = {'.pt','.pth','.onnx','.safetensors','.engine','.plan','.mp4','.mov','.avi','.mkv','.webm',
          '.m4v','.mts','.m2ts','.wav','.mp3','.m4a','.aac','.flac','.ogg','.log','.jsonl',
-         '.tmp','.partial','.zip','.tar','.gz','.tgz','.7z','.pem','.key'}
+         '.tmp','.partial','.zip','.tar','.gz','.tgz','.7z','.pem','.key','.blend','.blend1'}
 LIMIT = 50 * 1024 * 1024
 SECRETS = {
     'GitHub token': re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})'),
@@ -62,6 +64,9 @@ def main():
     largest=0
     for name in sorted(published):
         path=ROOT/name
+        if name.startswith(('scripts/annual_buluo', 'scripts/freeze_annual_buluo')):
+            issues.append(f'{name}: local production script is visible to Git')
+            continue
         if ((Path(name).parts[0] in LOCAL_DIRS and name not in PUBLIC_TEMPLATES) or path.name in LOCAL_NAMES or
                 (path.name.startswith('.env.') and path.name!='.env.example') or path.suffix.lower() in MEDIA):
             issues.append(f'{name}: local-only file is visible to Git')
@@ -76,6 +81,8 @@ def main():
             continue
         data=path.read_bytes()
         issues += credential_issues(name,data)
+        if path.suffix in {'.md','.py','.json','.js','.html'} and re.search(rb'/(?:home|Users)/[a-zA-Z0-9_.-]+/|/data[/]shared/', data):
+            issues.append(f'{name}: check local absolute paths')
         if path.suffix=='.md':
             issues += link_issues(path,data,published)
     history_count=0

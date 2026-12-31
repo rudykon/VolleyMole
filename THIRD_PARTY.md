@@ -53,7 +53,7 @@ clearance opinion.
 ## Presentation asset distribution
 
 Complete illustrations, font binaries, branding and transition plates are distributed
-separately in the versioned `assets-v2` GitHub Release. The source repository and
+separately in the versioned `assets-v3` GitHub Release. The source repository and
 wheel include the pinned `asset_manifest.json`, source records and license notices;
 `volleymole assets fetch` installs the pack into the user cache and validates hashes.
 The archive preserves all font notices below. Model weights, datasets and match
@@ -84,7 +84,8 @@ The optional PANNs SED checkpoint is published under CC BY 4.0 in the
 [author's Zenodo record](https://zenodo.org/records/3987831). Its official MD5
 and pinned SHA-256 are checked before export. Retrieval mirrors, exact model
 and label hashes, attribution and numerical parity results are recorded in
-the ignored `models/audio/panns_cnn14_sed.manifest.json` store.
+the ignored `audio/panns_cnn14_sed.manifest.json` file under the original
+model directory (`models/legacy/` in organized workspaces or `models/` in flat installations).
 
 The optional local action spotter uses the official torchvision ImageNet
 [ResNet18 checkpoint](https://download.pytorch.org/models/resnet18-f37072fd.pth),
@@ -132,7 +133,7 @@ envelopes are code-native; no third-party motion-template pack is bundled.
 
 ## AR PL UKai
 
-The sumi Chinese title template uses face 0 (AR PL UKai CN) from the complete, unmodified `ukai.ttc` collection distributed in the Debian/Ubuntu `fonts-arphic-ukai` package. The font is included in `assets-v2` and the frozen sumi template bundle. It retains the ARPHIC PUBLIC LICENSE; see `src/volleymole/assets/fonts/ARPHICPL.TXT` and `NOTICE-UKai.txt`. The project MIT license does not replace the font license.
+The sumi Chinese title template uses face 0 (AR PL UKai CN) from the complete, unmodified `ukai.ttc` collection distributed in the Debian/Ubuntu `fonts-arphic-ukai` package. The font is included in `assets-v3`, `assets-v2` and the frozen sumi template bundle. It retains the ARPHIC PUBLIC LICENSE; see `src/volleymole/assets/fonts/ARPHICPL.TXT` and `NOTICE-UKai.txt`. The project MIT license does not replace the font license.
 
 
 ## Ma Shan Zheng brush headlines
@@ -143,5 +144,17 @@ upstream file from [googlefonts/mashanzheng](https://github.com/googlefonts/mash
 commit `6bfdbe288f5935c6e9072cdd6ab1aa102a006aab`, SHA-256
 `b844c59bf20bf530e41c20d6ff12b383b23a2e553b9b68cc89f070869213155d`.
 Copyright 2018 The Ma Shan Zheng Project Authors. It retains SIL OFL 1.1; see
-`assets/fonts/OFL-MaShanZheng.txt` and `MaShanZheng.source.json`. This locally added
-font is separate from the previously frozen `assets-v2` release and sumi v2.0.0 bundle.
+`assets/fonts/OFL-MaShanZheng.txt` and `MaShanZheng.source.json`. The `assets-v3`
+release includes this font and its notice. The older `assets-v2` and sumi v2.0.0 remain unchanged.
+
+## Studio 3D and Side Out
+
+The `studio3d` images and joint metadata are project artwork for title cards.
+The local inventory pins each layer in [manifest.json](src/volleymole/assets/studio3d/manifest.json).
+The optional Side Out kit contains pre-rendered venue shots, project music and
+sound mixes using short court sounds, synthesized effects and reverb. It retains
+the ball markings visible in the original venue production. Product markings
+belong to their respective owners. No sponsorship is implied. The project's MIT
+license covers its code. It grants no separate trademark, music or font licenses.
+The kit includes the original font notices. It excludes match recordings,
+production projects and trained weights.

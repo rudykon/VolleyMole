@@ -19,7 +19,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
-from volleymole.audio_events import LocalSoundDetector, decode_audio
+from volleymole.audio_events import LocalSoundDetector, decode_audio, sound_label_path
+from volleymole.model_catalog import installed_model_id, optional_model_path
 
 LABEL_MAP = {'laughing': ['Laughter'], 'clapping': ['Clapping']}
 PROTOCOL = 'esc50-official-all-folds-max-framewise-v1'
@@ -169,7 +170,8 @@ def evaluate(dataset, model, labels_path, output, device='cpu', threads=4):
                 failures.append({'filename': row['filename'], 'error': f'{type(exc).__name__}: {exc}'})
             if (index+1) % 100 == 0:
                 print(f'{index+1}/2000 clips; {len(failures)} failures; {time.monotonic()-started:.1f}s', flush=True)
-    report = {'identity': identity, 'dataset': 'ESC-50', 'expected_clips': 2000,
+    report = {'identity': identity, 'model_id': installed_model_id('crowd-reaction', model, identity['model_sha256']),
+              'dataset': 'ESC-50', 'expected_clips': 2000,
               'evaluated_clips': len(result_rows), 'complete': len(result_rows) == 2000 and not failures,
               'original_cross_fold_source_ids': manifest.get('original_cross_fold_source_ids', {}),
               'freshly_inferred_clips': fresh_clips, 'reused_clips': len(result_rows)-fresh_clips,
@@ -198,12 +200,15 @@ def evaluate(dataset, model, labels_path, output, device='cpu', threads=4):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset', type=Path, default=Path('data/public_benchmarks/audio/esc50'))
-    parser.add_argument('--model', type=Path, default=Path('models/audio/panns_cnn14_sed.pt'))
-    parser.add_argument('--labels', type=Path, default=Path('models/audio/panns_cnn14_sed.labels.json'))
+    installed = optional_model_path(None, 'crowd-reaction')
+    parser.add_argument('--model', type=Path, default=installed)
+    parser.add_argument('--labels', type=Path, help='按模型输出顺序排列的类别文件，默认使用权重旁的 .labels.json')
     parser.add_argument('--output', type=Path, default=Path('runs/public_benchmarks/esc50_panns.json'))
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--threads', type=int, default=4)
     args = parser.parse_args()
+    if args.labels is None:
+        args.labels = sound_label_path(args.model, installed)
     if args.threads < 1:
         parser.error('--threads must be positive')
     report = evaluate(args.dataset, args.model, args.labels, args.output, args.device, args.threads)

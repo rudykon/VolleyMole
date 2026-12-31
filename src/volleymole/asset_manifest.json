@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "version": "assets-v2",
+  "version": "assets-v3",
   "archive": {
-    "url": "https://github.com/rudykon/VolleyMole/releases/download/assets-v2/volleymole-assets-v2.zip",
-    "bytes": 104245104,
-    "sha256": "748f7b474893089b2999de48cf8fb412b8807c15d817aab8abfeac51d95fc515"
+    "url": "https://github.com/rudykon/VolleyMole/releases/download/assets-v3/volleymole-assets-v3.zip",
+    "bytes": 175112546,
+    "sha256": "563d21780904365764931ac5c5306de2f5bb9849dde1a9a6a8cdb39e82d8ec28"
   },
   "files": {
     "README.md": {
-      "bytes": 6715,
-      "sha256": "53afc2d09322ea0226dcb9f62debf3553089ad944ef1558b6ab77283ff6d2a0e"
+      "bytes": 7192,
+      "sha256": "91e2c7568671c0a2ca5da179d6cd4a0a2842d0409787f38c5f55567dc27807c3"
     },
     "branding/volleymole.json": {
       "bytes": 263,
@@ -34,6 +34,14 @@
     "fonts/ARPHICPL.TXT": {
       "bytes": 8133,
       "sha256": "1f11c4a22865e1289f4694dad56b3561790a4b7341a511ddcd0edddcc3b95a46"
+    },
+    "fonts/MaShanZheng-Regular.ttf": {
+      "bytes": 5858048,
+      "sha256": "b844c59bf20bf530e41c20d6ff12b383b23a2e553b9b68cc89f070869213155d"
+    },
+    "fonts/MaShanZheng.source.json": {
+      "bytes": 1093,
+      "sha256": "7e1f067dba4a7ec213488c0430e719dced0621a8095e0d1798ba2e297a97ce91"
     },
     "fonts/NOTICE-Noto-CJK.txt": {
       "bytes": 14712,
@@ -67,6 +75,10 @@
       "bytes": 24425908,
       "sha256": "76ca1852f66609021664280dfbd4deb2916f7691eb2dec811889813d1b6129d4"
     },
+    "fonts/OFL-MaShanZheng.txt": {
+      "bytes": 4397,
+      "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08"
+    },
     "fonts/OFL-ZCOOLKuaiLe.txt": {
       "bytes": 4398,
       "sha256": "538078469839b4a2e7ad22bef4ebe41681a4e53749bb2a072144024f1d6d703d"
@@ -80,12 +92,12 @@
       "sha256": "cfc758e69386a21bade8cb3b373fda20d7f2fac6e8904ced2ded98588b63e274"
     },
     "illustrated/prompts-ranked.json": {
-      "bytes": 5391,
-      "sha256": "3f831c87ef73ace17b69981519648180e98d55142c7978483014f9d335b67141"
+      "bytes": 5151,
+      "sha256": "cbb806b15053c2ab350e7f7531bb9ecc8a361b6cca279ef084559f677076d389"
     },
     "illustrated/prompts.json": {
-      "bytes": 3890,
-      "sha256": "857de99949ac1c445a0fb9a4868812525d2293e9463efe08a527b4d9a118092d"
+      "bytes": 3710,
+      "sha256": "f0309ca4f3c40b83e72cc4f72a30082dc183f56d354d0c5c346cfab1f31df092"
     },
     "illustrated/rank_ribbon.png": {
       "bytes": 999429,
@@ -119,6 +131,10 @@
       "bytes": 757383,
       "sha256": "0d5479828c056740caa3f681a2ea69066734bdb523b6bfe138bc3ad7a06ad104"
     },
+    "illustrated/themes/ink/characters-v3.json": {
+      "bytes": 8752,
+      "sha256": "e53d55d57b48af5160d175facc521c20ed443e6dd1c2d3d8dad67b34caa6c8cf"
+    },
     "illustrated/themes/ink/rank_ribbon.png": {
       "bytes": 1533731,
       "sha256": "929c8255a65c8acc409d679bcba3b71fcc61514474f0a807b5faa7055733c65b"
@@ -127,9 +143,25 @@
       "bytes": 1392699,
       "sha256": "50de9adaa6ca794d0ed39d16fc9a33eb793b0743592c29d48b9cd9cab147203c"
     },
+    "illustrated/themes/ink/volley_block_male_v3.png": {
+      "bytes": 1606315,
+      "sha256": "5e9316eba1653cb2f22703ca4cdab29658bd5ac5910067c2f9f0f3b6ba9dfe67"
+    },
+    "illustrated/themes/ink/volley_defend_v3.png": {
+      "bytes": 1076129,
+      "sha256": "32af20e5ddde7f9ee37c074e1a1281470b1fddee8510c96cc54a69c92c695174"
+    },
     "illustrated/themes/ink/volley_dive.png": {
       "bytes": 1080649,
       "sha256": "c7f768eb9905641e498fc535b6e4143b99f6fcb42ecb726db1a16d6b2f9277cf"
+    },
+    "illustrated/themes/ink/volley_highfive_v3.png": {
+      "bytes": 1384455,
+      "sha256": "ad9802e6512d21d8c1f678b2d520cf25b747c3ba144ebb753ba1b18c544ee5e5"
+    },
+    "illustrated/themes/ink/volley_jump_set_v3.png": {
+      "bytes": 668415,
+      "sha256": "d8f84c514c7d0f4dbc2f144d6f28e78bfb13d90507d2b2c828ca8c836379319b"
     },
     "illustrated/themes/ink/volley_receive.png": {
       "bytes": 1097519,
@@ -138,6 +170,10 @@
     "illustrated/themes/ink/volley_save.png": {
       "bytes": 1394777,
       "sha256": "6745c65b41f2523dcb6b7e7320c63734bfd164c7cc7ead89966e92e57db18a91"
+    },
+    "illustrated/themes/ink/volley_serve_male_v3.png": {
+      "bytes": 1924220,
+      "sha256": "bd13398d0eb5444948e7381ddb9ad5d993c25b7adb047cebd4581a03cdba399b"
     },
     "illustrated/themes/ink/volley_set.png": {
       "bytes": 724969,
@@ -258,6 +294,1670 @@
     "illustrated/volley_spike.png": {
       "bytes": 1168754,
       "sha256": "d088030dbc056ccf36445ff0a0286023f91f90bdd69c85b9b277e647debc5215"
+    },
+    "studio3d/kinetic_approach_back_rig/far_arm.png": {
+      "bytes": 11681,
+      "sha256": "42ec52ba6bdbe0f7e143e0f555939fbb34d8f87d666df9db643fb9b2eb77d1e3"
+    },
+    "studio3d/kinetic_approach_back_rig/far_cuff_lip.png": {
+      "bytes": 5572,
+      "sha256": "d4653293a1d2a8a7e9ec8c4ef38f01310e8785378cff82a79fd476d51ba7a3b1"
+    },
+    "studio3d/kinetic_approach_back_rig/head.png": {
+      "bytes": 65578,
+      "sha256": "5af3afbc6f1f883c5da3e566d4a625ff43ac21e9542ad2d9e187545ae006b460"
+    },
+    "studio3d/kinetic_approach_back_rig/l_shin.png": {
+      "bytes": 14116,
+      "sha256": "f8026fa7a385a303adda7c23800919a6a730001daa4757e9bb9dd849c3553f15"
+    },
+    "studio3d/kinetic_approach_back_rig/l_thigh.png": {
+      "bytes": 12705,
+      "sha256": "6212295bb3f1d35042062583b89c2b798568b95d23924ef8b981f27b27b8f9b3"
+    },
+    "studio3d/kinetic_approach_back_rig/near_arm.png": {
+      "bytes": 12535,
+      "sha256": "2cc2f0b11c11d55583a8778a63380f2a84ccf5dbb8a9ad6ccbb871d936b65f54"
+    },
+    "studio3d/kinetic_approach_back_rig/near_cuff_lip.png": {
+      "bytes": 7871,
+      "sha256": "49635c1ad78d6e42343fa6edde99302244bd2305507534232ba6c6d4ea757c9a"
+    },
+    "studio3d/kinetic_approach_back_rig/r_shin.png": {
+      "bytes": 10719,
+      "sha256": "6b635520152758e91cef790cb06107ce964a52d2c1930825e49261951634edc5"
+    },
+    "studio3d/kinetic_approach_back_rig/r_thigh.png": {
+      "bytes": 10637,
+      "sha256": "02ea5878660e990b89be2737d9fc20c898452d0f8422430c6c44985f731894cb"
+    },
+    "studio3d/kinetic_approach_back_rig/torso.png": {
+      "bytes": 42889,
+      "sha256": "61870c355d7ae5e2cfe45ab6296eab46b4f07e9fde51820c3898a7108f2eb3dc"
+    },
+    "studio3d/kinetic_approach_rig/far_arm.png": {
+      "bytes": 7711,
+      "sha256": "c2d18604c74b948b1527dad8e3c697024dc666d2aafab01448d49c5d807fd646"
+    },
+    "studio3d/kinetic_approach_rig/head.png": {
+      "bytes": 76711,
+      "sha256": "93d551a1880003eaecece66c2aeb38ffca7d09749e14aec67b268b91eca2c21b"
+    },
+    "studio3d/kinetic_approach_rig/l_shin.png": {
+      "bytes": 12181,
+      "sha256": "ef7a1ab98fd6a3224acf847967ca62a579713481007fabbbc6b933af2a057893"
+    },
+    "studio3d/kinetic_approach_rig/l_thigh.png": {
+      "bytes": 12762,
+      "sha256": "b2f9fb9bce067f332a9495f86ccfee2af004f1dc1bc5fde153b553f6b661724c"
+    },
+    "studio3d/kinetic_approach_rig/near_arm.png": {
+      "bytes": 15579,
+      "sha256": "476f83b54949686413ad3053e115095947a063df0e796b445c5e0e9e6139e43b"
+    },
+    "studio3d/kinetic_approach_rig/near_cuff_lip.png": {
+      "bytes": 7328,
+      "sha256": "ea8cb8973bc5fad59ec2321dda4cae0a953c0397850f3f719e10918709e2135d"
+    },
+    "studio3d/kinetic_approach_rig/r_shin.png": {
+      "bytes": 12617,
+      "sha256": "d7fbd6807dcef3dcf148b6392329767fda729f2231c14da4beb492ac7d3af886"
+    },
+    "studio3d/kinetic_approach_rig/r_thigh.png": {
+      "bytes": 12994,
+      "sha256": "a2119e53db23f60882088cee3ac893c66034baf3048e334c5b75f894d28d73d4"
+    },
+    "studio3d/kinetic_approach_rig/torso.png": {
+      "bytes": 48634,
+      "sha256": "a6a2d4b13f90200a2124b1b171e8c24fd44925531acf5f7610673c44b9bac4ae"
+    },
+    "studio3d/kinetic_backset_net.png": {
+      "bytes": 819685,
+      "sha256": "f2cf4ac5d829eceb1ea7fb68a08245b0bbe925a267ba4382c5fdc9c80d510666"
+    },
+    "studio3d/kinetic_backset_scene.png": {
+      "bytes": 718674,
+      "sha256": "3c28c54f061ee5c341bede2a6b18a1f60a04cb612045fce226f355dda7f84318"
+    },
+    "studio3d/kinetic_block2_rig/head.png": {
+      "bytes": 63009,
+      "sha256": "984a308a3ac10664a2b6d2267fdb288445f4c537a9bbd5a849dd6666b189c6f3"
+    },
+    "studio3d/kinetic_block2_rig/l_forearm.png": {
+      "bytes": 16747,
+      "sha256": "258ee75841dbfbe9ee6292e7f68a20753041c31290c1f1fefa8ed8d20667fcc8"
+    },
+    "studio3d/kinetic_block2_rig/l_shin.png": {
+      "bytes": 15767,
+      "sha256": "8c0a014f9fbafd6e3858a96580aa350bda422b8cdd363bcd2f1f4fb57ad2e0d2"
+    },
+    "studio3d/kinetic_block2_rig/l_thigh.png": {
+      "bytes": 12944,
+      "sha256": "105f05804eedd76d33cd714000aaa9ee769a84112d60f4036bd275295ec89b6c"
+    },
+    "studio3d/kinetic_block2_rig/l_upper.png": {
+      "bytes": 22571,
+      "sha256": "0aa2554b28fb63b908020ed2c1311c8f2e958c374a063ff2403955c2a0cfaa72"
+    },
+    "studio3d/kinetic_block2_rig/r_forearm.png": {
+      "bytes": 13807,
+      "sha256": "ec162c499ec1c63aadc134de013505d2f24e74def368b68894a72bbb6cb1e5ab"
+    },
+    "studio3d/kinetic_block2_rig/r_shin.png": {
+      "bytes": 14257,
+      "sha256": "dc1800dcade8f0b14e6b9bfd0629d2c9b1858aa530a9422ea2f61c903e80067b"
+    },
+    "studio3d/kinetic_block2_rig/r_thigh.png": {
+      "bytes": 12257,
+      "sha256": "4813f570723aa4b1173028ffb82095e07abeffde7702bb821f8c4ddc7ee9e925"
+    },
+    "studio3d/kinetic_block2_rig/r_upper.png": {
+      "bytes": 21138,
+      "sha256": "09e17a402bb3c9474b8f75306d9fd690c6d869507b2ae00323b05226e4bcd8e4"
+    },
+    "studio3d/kinetic_block2_rig/torso.png": {
+      "bytes": 33994,
+      "sha256": "a0f4217d163a1d959cf7c36d6ce28a6a2ebe9a1e51d70d9e9804be0397e1c3df"
+    },
+    "studio3d/kinetic_block2_rig/torso_flip.png": {
+      "bytes": 33870,
+      "sha256": "42d98c4a121f40b8dceac9783d686a87bf16ffffa8462c2745f451bce202c038"
+    },
+    "studio3d/kinetic_block_net.png": {
+      "bytes": 844991,
+      "sha256": "9d24294fec8fef1a99408525e6d65fcc238800f69deb0bb8486701e3368df07b"
+    },
+    "studio3d/kinetic_block_rig/head.png": {
+      "bytes": 45797,
+      "sha256": "69f8dd861f5b588c65c712c98b9ed590fdf43b68025d89fd13a208b5eda4ef69"
+    },
+    "studio3d/kinetic_block_rig/l_forearm.png": {
+      "bytes": 14197,
+      "sha256": "da0a5ec6e5757b3a6da399e5f6ce34855af5cad49520efd328927ca0dcd995ec"
+    },
+    "studio3d/kinetic_block_rig/l_shin.png": {
+      "bytes": 18227,
+      "sha256": "0696678410551fc8592a8a39d81d57559547fc940b9532518042a736dbb784d3"
+    },
+    "studio3d/kinetic_block_rig/l_thigh.png": {
+      "bytes": 10326,
+      "sha256": "01cd58d590fef29efa99548664478abab1421e196e31ad16ee216c0878c63692"
+    },
+    "studio3d/kinetic_block_rig/l_upper.png": {
+      "bytes": 11254,
+      "sha256": "d04ae2113a7180ee130f658335cfc27752fcdccba8c786b924e1f8fd8347ffae"
+    },
+    "studio3d/kinetic_block_rig/r_forearm.png": {
+      "bytes": 16690,
+      "sha256": "dedbb7fc48dc0df343856837b4f4fe5a10aae656942334ef2ca8e98754d43e25"
+    },
+    "studio3d/kinetic_block_rig/r_shin.png": {
+      "bytes": 20896,
+      "sha256": "64beb20623ee0710857bbaec796be7f0f2f01964cfbc45a8fe2aaaa709973c98"
+    },
+    "studio3d/kinetic_block_rig/r_thigh.png": {
+      "bytes": 11333,
+      "sha256": "91771fc502901e77ac16aa9bfd4f2a785da5bdd17b3bf785332a2682e44fe976"
+    },
+    "studio3d/kinetic_block_rig/r_upper.png": {
+      "bytes": 11516,
+      "sha256": "6089975b0e1405e4b533a9f0091ed4e3496583f670c9d4165bdd0fd4b3dd1e2c"
+    },
+    "studio3d/kinetic_block_rig/torso.png": {
+      "bytes": 37189,
+      "sha256": "623bf8817b16289e0abad6a552567b69aba194e1ee0aebbe3015b4b9bd17e9c8"
+    },
+    "studio3d/kinetic_block_scene.png": {
+      "bytes": 742559,
+      "sha256": "5de2af4699c88700ba1763660904f54928fc8fb87e03fbe267b2271fe5c30a46"
+    },
+    "studio3d/kinetic_counter_net.png": {
+      "bytes": 830720,
+      "sha256": "b9f3a7ddd1d3a14977d4c9c0b60442f0c039392cf3f76f1d4e4b22db00b0b745"
+    },
+    "studio3d/kinetic_counter_scene.png": {
+      "bytes": 728890,
+      "sha256": "29c0f2ec19f5901933f7b40da249e4af1982a368dc9f5341198e5517de82ded7"
+    },
+    "studio3d/kinetic_cover_back_rig/far_arm.png": {
+      "bytes": 7725,
+      "sha256": "d06101a0ff5abab553c44c3d9b240218e0f6e760a98e771ed23ffae38b505ec8"
+    },
+    "studio3d/kinetic_cover_back_rig/head.png": {
+      "bytes": 60545,
+      "sha256": "8b74d1fd002c33f5d9531ac3bee6e5298dbbc6f5b417ce80b5cf11fa36bd3ff5"
+    },
+    "studio3d/kinetic_cover_back_rig/l_shin.png": {
+      "bytes": 13082,
+      "sha256": "27015781d8dc102b665ce58e9c79e447c5dbe6089b991dbff672ec6cf60557ef"
+    },
+    "studio3d/kinetic_cover_back_rig/l_thigh.png": {
+      "bytes": 11514,
+      "sha256": "4ac2232fd2227c6f53464ab1cc7d81b447144ae3395076513d05b2c5c7b7e8ef"
+    },
+    "studio3d/kinetic_cover_back_rig/near_arm.png": {
+      "bytes": 11704,
+      "sha256": "bf65537b9aba3fce5b56080caa2fc535aa86b864420e83e2a878cbbb7eaa1372"
+    },
+    "studio3d/kinetic_cover_back_rig/near_cuff_lip.png": {
+      "bytes": 7421,
+      "sha256": "7af6790b655f2f85d562c1568bd2fb56f9788fca6fee0235c0fd14915981cc80"
+    },
+    "studio3d/kinetic_cover_back_rig/r_shin.png": {
+      "bytes": 9911,
+      "sha256": "fd0bd5428134cc3574c9d3864f851334d51d16b3f692ad530f8e27b9786006e6"
+    },
+    "studio3d/kinetic_cover_back_rig/r_thigh.png": {
+      "bytes": 10140,
+      "sha256": "52f29a4dc9e72bce5744efcb23d18143a42f4c10a7dd67e362fb7a6f4d2de144"
+    },
+    "studio3d/kinetic_cover_back_rig/torso.png": {
+      "bytes": 46636,
+      "sha256": "5ccb761cae371660753cdba8349be09d4ec839878fea8d978a3e005496ef7fee"
+    },
+    "studio3d/kinetic_dive_net.png": {
+      "bytes": 863218,
+      "sha256": "8371dffb0fc5864f2c36b65b97bfba203405863665e6d34404d91c0008889953"
+    },
+    "studio3d/kinetic_dive_rig/bot_shin.png": {
+      "bytes": 16369,
+      "sha256": "c58ea46275dc473b30ae3541646cf83b506045e8fb3171792ab2132545350da0"
+    },
+    "studio3d/kinetic_dive_rig/bot_thigh.png": {
+      "bytes": 12759,
+      "sha256": "a84fdfd696dc1746116afcf49689209f7526600a72652e59922ce16b63bb1d79"
+    },
+    "studio3d/kinetic_dive_rig/far_arm.png": {
+      "bytes": 8146,
+      "sha256": "d5ccdc65d03f95ecd5271ecbdf600a851fbb659104b72d12d7345ebe5bf01dbb"
+    },
+    "studio3d/kinetic_dive_rig/head.png": {
+      "bytes": 24777,
+      "sha256": "a1a51faae015141e94282b5818e9d7ce749964b5e1193653044590661a82c6fb"
+    },
+    "studio3d/kinetic_dive_rig/near_arm.png": {
+      "bytes": 20446,
+      "sha256": "a4f411b84417fbd0d1b838acaf3f3987a08d069d2c14e801c0386436f22affcd"
+    },
+    "studio3d/kinetic_dive_rig/near_cuff_lip.png": {
+      "bytes": 2013,
+      "sha256": "f51d94cb0b9500d042155678e4dc32f531daf5a2714430bc481f435ef6a53552"
+    },
+    "studio3d/kinetic_dive_rig/tail_base.png": {
+      "bytes": 12979,
+      "sha256": "aab065bac2388eb6edb1ebc204af27738f9ec9b8e343e3c7e47e15f3a8c4ed14"
+    },
+    "studio3d/kinetic_dive_rig/tail_tip.png": {
+      "bytes": 7105,
+      "sha256": "7fb026f8ca30812c89fa04c1ca04c82ab9b1f5b053dcdca03cd94494bb27d926"
+    },
+    "studio3d/kinetic_dive_rig/top_shin.png": {
+      "bytes": 19105,
+      "sha256": "d8246de7878322137dcc2697d63639a32b2df98d579c7ea5582c24c79c60bbfc"
+    },
+    "studio3d/kinetic_dive_rig/top_thigh.png": {
+      "bytes": 11375,
+      "sha256": "3d86bc2e8eaa7002462b74d8410eacfdc23c0b7a2c9be89fb05f6af664f5362f"
+    },
+    "studio3d/kinetic_dive_rig/torso.png": {
+      "bytes": 47785,
+      "sha256": "164d1e33cd85fa98b6917faa646566998bb24185ce0f409708750d8e928b1fd9"
+    },
+    "studio3d/kinetic_double_block_net.png": {
+      "bytes": 934042,
+      "sha256": "3411fb83fa716790136a1ecdf52523f45e45a6fb68032874a96e702465d4d825"
+    },
+    "studio3d/kinetic_double_block_scene.png": {
+      "bytes": 820568,
+      "sha256": "d01365f85527fd061a7681346bd18ef4bf1fbcc8c9214fb2f4a03ad45157b1b0"
+    },
+    "studio3d/kinetic_guard_back_rig/head.png": {
+      "bytes": 69726,
+      "sha256": "f0ca3c8a1265b716c2cdb7ec2ba3dd4633d84351e90c6bd3eb73d2f5643480a5"
+    },
+    "studio3d/kinetic_guard_back_rig/l_shin.png": {
+      "bytes": 13613,
+      "sha256": "70bd81927b66f8da932dea00406ebfc5aa9ec28b54e7859685607ddcaf46cb9c"
+    },
+    "studio3d/kinetic_guard_back_rig/l_thigh.png": {
+      "bytes": 14183,
+      "sha256": "567d6003b0fe8be8b2a9332c8d3dd5b11d2628ff9a48ec97cb9403828528a6f2"
+    },
+    "studio3d/kinetic_guard_back_rig/near_arm.png": {
+      "bytes": 12115,
+      "sha256": "38ad256e5e478de96c6850781c502da52f50ca2217850485e3fb439944c256f9"
+    },
+    "studio3d/kinetic_guard_back_rig/near_cuff_lip.png": {
+      "bytes": 8674,
+      "sha256": "34ea9506a64a5b806a20334fcfec3b25ae04de573e5a40d635b2d1333b8e8023"
+    },
+    "studio3d/kinetic_guard_back_rig/r_shin.png": {
+      "bytes": 10096,
+      "sha256": "92be2728ab1620b631cdecf7df9e527951bf31be95609255de06bfd7000fb06b"
+    },
+    "studio3d/kinetic_guard_back_rig/r_thigh.png": {
+      "bytes": 11259,
+      "sha256": "63f2f3be14986eefe344b6d331198f0379febe50566d2b43a311203a23f42f70"
+    },
+    "studio3d/kinetic_guard_back_rig/torso.png": {
+      "bytes": 44914,
+      "sha256": "bc41047673f1e7d0db3c5961ebbe9554a578479b6ab522ca572a636b3973302c"
+    },
+    "studio3d/kinetic_net_read_rig/head.png": {
+      "bytes": 73499,
+      "sha256": "d37c761ed0684a48f5d1491f224727285cb312e664787298c0e843dc52ae7243"
+    },
+    "studio3d/kinetic_net_read_rig/l_arm.png": {
+      "bytes": 13867,
+      "sha256": "211320ee32389f123bd967e83d24f4334f436c781f8c98a5fe631fb7cc50a98b"
+    },
+    "studio3d/kinetic_net_read_rig/l_cuff_lip.png": {
+      "bytes": 7171,
+      "sha256": "665c1e6d34c46578f8538fe8a02fce60ec6dbd42dc223e18bf80b59caff19446"
+    },
+    "studio3d/kinetic_net_read_rig/l_shin.png": {
+      "bytes": 12596,
+      "sha256": "dcd669685c7a74f0b49b07ba3b78ece032f325ad9252a28137f0af253e952d25"
+    },
+    "studio3d/kinetic_net_read_rig/l_thigh.png": {
+      "bytes": 12776,
+      "sha256": "a75a6d75391e2af476098a4a927122849072ef5b1699453c4ce9d46e2b6dfb02"
+    },
+    "studio3d/kinetic_net_read_rig/r_arm.png": {
+      "bytes": 12402,
+      "sha256": "0f35127f5129b40342a17f24ff6b7f845c18a7d99b162d1d0ba9684936faef7f"
+    },
+    "studio3d/kinetic_net_read_rig/r_cuff_lip.png": {
+      "bytes": 6978,
+      "sha256": "bd0a232337501aa9c9b06e43972258acb481b9399088ca2baa2fd9b54cdc7400"
+    },
+    "studio3d/kinetic_net_read_rig/r_shin.png": {
+      "bytes": 12220,
+      "sha256": "2644de90a716772dd4e62edb52b7e77e1d3982a761a6540d8cb9d3e31af812d6"
+    },
+    "studio3d/kinetic_net_read_rig/r_thigh.png": {
+      "bytes": 12590,
+      "sha256": "450dc8a7db470522b434ae7922d9e1fe4b2e1855d47f932d2039bf2cf0f832cf"
+    },
+    "studio3d/kinetic_net_read_rig/torso.png": {
+      "bytes": 50684,
+      "sha256": "879f9edccca4662419c6c60cf939361d0a7e69225ad78b7e69527777152d03a6"
+    },
+    "studio3d/kinetic_pipe_net.png": {
+      "bytes": 870301,
+      "sha256": "1f2117b2e9a1ea308efb3ad40848b389d06ea3dffe658f294603770d87714e02"
+    },
+    "studio3d/kinetic_pipe_rig/head.png": {
+      "bytes": 57943,
+      "sha256": "1121314c2e564679f88a8791cf835a65b227a913abb3ff21080089e3b19ef8d1"
+    },
+    "studio3d/kinetic_pipe_rig/l_arm.png": {
+      "bytes": 14673,
+      "sha256": "98f0356c6024c54af3caf01af7cdcc518e4e09493d92db1e81f259b8d23085d5"
+    },
+    "studio3d/kinetic_pipe_rig/l_shin.png": {
+      "bytes": 14616,
+      "sha256": "310d00c84984b7eb0a4f4a6753f822d66afa42059e268e346c2caee1ddf2b58e"
+    },
+    "studio3d/kinetic_pipe_rig/l_thigh.png": {
+      "bytes": 8699,
+      "sha256": "cd0a69097de5d0f2863cef8ea338f186c996ed771fe9d9244dc99ab6ec935559"
+    },
+    "studio3d/kinetic_pipe_rig/r_arm.png": {
+      "bytes": 19887,
+      "sha256": "177f74e8c1a421fb14d078550a410ff889db222ad667941c6d7d2a1581d506f0"
+    },
+    "studio3d/kinetic_pipe_rig/r_shin.png": {
+      "bytes": 14528,
+      "sha256": "e83890ba4b65279925322405d0a8a552c5a81829806622f8c21047e9d4522bd8"
+    },
+    "studio3d/kinetic_pipe_rig/r_thigh.png": {
+      "bytes": 9986,
+      "sha256": "5f7b9469c9c4bfcd143196c5ed16369c73d96ba384b068c060f12dbeb503017a"
+    },
+    "studio3d/kinetic_pipe_rig/torso.png": {
+      "bytes": 60092,
+      "sha256": "777c978c954efed009d71d66bd48d7b915f8319cefe3cc6def8c7b5be22864d1"
+    },
+    "studio3d/kinetic_pipe_rig/torso_flip.png": {
+      "bytes": 59822,
+      "sha256": "1bdfb225f713ae5ff40224d19ba21e59d0329f50762a36c2e6c356f050b97b89"
+    },
+    "studio3d/kinetic_pipe_scene.png": {
+      "bytes": 760351,
+      "sha256": "48509a66692e4a0946bdc12081436ae2ff02ee1f2f5c6d172f11fba67d23711c"
+    },
+    "studio3d/kinetic_quick_net.png": {
+      "bytes": 918055,
+      "sha256": "ef1cea143cac42a0480b633c6ba600fa82fa7e7a1870a2d114623f972586dcd1"
+    },
+    "studio3d/kinetic_quick_rig/head.png": {
+      "bytes": 65826,
+      "sha256": "c03cdaebf3ffd07ca902a8873ebad18e6898fe22b4ad95a8ba8066d6508cd3d9"
+    },
+    "studio3d/kinetic_quick_rig/l_arm.png": {
+      "bytes": 10605,
+      "sha256": "723a73568b11b0e07e806a3239f2d7e6cb3ef2ab0efcd7d0638c105a36157ab9"
+    },
+    "studio3d/kinetic_quick_rig/l_shin.png": {
+      "bytes": 14379,
+      "sha256": "715c81dcc48b5864557f39fa4e917d587117c9b0c5fd637ac97867758cac9342"
+    },
+    "studio3d/kinetic_quick_rig/l_thigh.png": {
+      "bytes": 10754,
+      "sha256": "bbc45173be683f30d9f7acf28d1b5c62e4947e92983b565269a481e2a5a2dd76"
+    },
+    "studio3d/kinetic_quick_rig/r_arm.png": {
+      "bytes": 19992,
+      "sha256": "6ddf24e2e6c9e90ae2c4b3a5234e015df4302017f108c3cb58f367fa06fce579"
+    },
+    "studio3d/kinetic_quick_rig/r_shin.png": {
+      "bytes": 14170,
+      "sha256": "0d4a800fc86c7ff2903ac5d3d3cdbe61e6910384c732a211bc94f7c6a5c4c439"
+    },
+    "studio3d/kinetic_quick_rig/r_thigh.png": {
+      "bytes": 9017,
+      "sha256": "305a93e308c32ae561c548320b7f1321dcac0d2470eb52ae64c08c59a25cc0a1"
+    },
+    "studio3d/kinetic_quick_rig/torso.png": {
+      "bytes": 45498,
+      "sha256": "bc6c4f591dfe738fcac336a087a6d14debd56a7483598d4ab0228631b31d1365"
+    },
+    "studio3d/kinetic_quick_scene.png": {
+      "bytes": 804339,
+      "sha256": "cbf8456c682c40a941cfe0d0d0192dce539d164cb9d1f2fa49538a41f1961f9b"
+    },
+    "studio3d/kinetic_ready_boy_rig/far_arm.png": {
+      "bytes": 15474,
+      "sha256": "47acb278246a5883fdda9795f10795d1c219e97b1acb25ea56b6c56f2d9c669e"
+    },
+    "studio3d/kinetic_ready_boy_rig/head.png": {
+      "bytes": 71000,
+      "sha256": "2b3da09e9bad6720ff4536aff374c94f77dcc742b46e18201689951e7b58988a"
+    },
+    "studio3d/kinetic_ready_boy_rig/l_shin.png": {
+      "bytes": 13796,
+      "sha256": "3c569425cdc55f808d9e7dfc00f13932fcccb4386cede2237fa3dad3a2801859"
+    },
+    "studio3d/kinetic_ready_boy_rig/l_thigh.png": {
+      "bytes": 9804,
+      "sha256": "4bab8efb6b6486eb0460e9da4f9a5bb0bb709d30dc0b237a9aefe63da69f543a"
+    },
+    "studio3d/kinetic_ready_boy_rig/near_arm.png": {
+      "bytes": 18686,
+      "sha256": "40a8b9d67e4c2fa92fa12a5943bf7d23055a492b8c25c42ed696e2a9fff44c17"
+    },
+    "studio3d/kinetic_ready_boy_rig/near_cuff_lip.png": {
+      "bytes": 4101,
+      "sha256": "dd9b358ac250acea2a36261ad289778a3beeb91044b008bc51478c760a8c73a1"
+    },
+    "studio3d/kinetic_ready_boy_rig/r_shin.png": {
+      "bytes": 13391,
+      "sha256": "eea94ec7b54cf362237895a5eb64b3f2562acd78ab39f1d36a7e45a563bbd9bb"
+    },
+    "studio3d/kinetic_ready_boy_rig/r_thigh.png": {
+      "bytes": 8870,
+      "sha256": "5c91e7be82ff59e2f524b0940ede439d2167792f95070f94d2794911a103bad2"
+    },
+    "studio3d/kinetic_ready_boy_rig/torso.png": {
+      "bytes": 43800,
+      "sha256": "b1d14655b6f5c819a9cdb56c3ce9da42e4f472760ad468e401848346100279e8"
+    },
+    "studio3d/kinetic_ready_boy_rig/torso_flip.png": {
+      "bytes": 43815,
+      "sha256": "5fbb1f54a7b9608a182a8913d01600fd88e48275fdd880b1cca1153e923dbdf4"
+    },
+    "studio3d/kinetic_ready_rig/far_arm.png": {
+      "bytes": 16393,
+      "sha256": "356d8a8bba0f89a510264b51d6574318908d744f6848849c68c11613b2c68ca0"
+    },
+    "studio3d/kinetic_ready_rig/head.png": {
+      "bytes": 67347,
+      "sha256": "b7064ebfbacef3f9843f55fb33e8acfd59e994ff2062e74e32c6c2322132fd79"
+    },
+    "studio3d/kinetic_ready_rig/l_shin.png": {
+      "bytes": 13468,
+      "sha256": "fa7d1d971a11e05540344d465c3d895d204525cc67e6fda74dfee64338c3300b"
+    },
+    "studio3d/kinetic_ready_rig/l_thigh.png": {
+      "bytes": 10173,
+      "sha256": "6fc673555e252432d5399c0a4dc3b6d865c7fb90a3f5bafffd8d1c675b09ceaf"
+    },
+    "studio3d/kinetic_ready_rig/near_arm.png": {
+      "bytes": 22223,
+      "sha256": "bd66a00462a8d4bc3ae24831714f4f654f6c1036e33b99338665da1f9e4ebb37"
+    },
+    "studio3d/kinetic_ready_rig/near_cuff_lip.png": {
+      "bytes": 4220,
+      "sha256": "ac2c7b5a9db5f4dc2bf664848939f4d4a2c5b34b87bf9d5a6cab1d1e1332454c"
+    },
+    "studio3d/kinetic_ready_rig/r_shin.png": {
+      "bytes": 13311,
+      "sha256": "af50ec088c7ea1fcd19405499d201cb529985c508dacaf641be4b770abf24766"
+    },
+    "studio3d/kinetic_ready_rig/r_thigh.png": {
+      "bytes": 9787,
+      "sha256": "9faea33be2ee3d87268658b3b2b6ec452ddc9d35833a135e5a90089ac3f0d4eb"
+    },
+    "studio3d/kinetic_ready_rig/torso.png": {
+      "bytes": 42225,
+      "sha256": "75adcf82dfc9462ab9dd7a3af7738ba4c7f4e17ac8e60b3bbbdc1dbd05bf0940"
+    },
+    "studio3d/kinetic_ready_rig/torso_flip.png": {
+      "bytes": 42230,
+      "sha256": "f240731ba8eb4288a57ee3e09d591e3614439d184ec49ed9fba48025ce4ddbc2"
+    },
+    "studio3d/kinetic_receive_net.png": {
+      "bytes": 831020,
+      "sha256": "7611e24d83d4394731d67cd4a280d249553706c930e4a7fe625fe8bf03a6ea30"
+    },
+    "studio3d/kinetic_receive_rig/far_arm.png": {
+      "bytes": 14004,
+      "sha256": "4d156c8832f6de6f7509628c99078f534638b2f84b30775d2f35055d21ff7e97"
+    },
+    "studio3d/kinetic_receive_rig/head.png": {
+      "bytes": 63678,
+      "sha256": "522866e8b06924ec2d5ff90e8e971c7b4b0cc6ad41caa53d2f4a464df7973ca9"
+    },
+    "studio3d/kinetic_receive_rig/l_shin.png": {
+      "bytes": 16492,
+      "sha256": "397aab542c8ebab070dfb3487355899c7836b75134d3e7b815da81407ce76a04"
+    },
+    "studio3d/kinetic_receive_rig/l_thigh.png": {
+      "bytes": 10210,
+      "sha256": "15b9e12eeaf5c11ac0926892f5588de14bb39ec1f4dfebd170eb9956f97685cc"
+    },
+    "studio3d/kinetic_receive_rig/near_arm.png": {
+      "bytes": 33326,
+      "sha256": "a018882c320795220383fd2311e45849f5d702cef424b92ffdc5dc344a15f681"
+    },
+    "studio3d/kinetic_receive_rig/near_cuff_lip.png": {
+      "bytes": 6624,
+      "sha256": "46a9cfb03accb4466ddfabf67d3c884ed1ce73029d465176d7cfcb65723a5c26"
+    },
+    "studio3d/kinetic_receive_rig/r_shin.png": {
+      "bytes": 17405,
+      "sha256": "0d376e42d5171d76af22d6272995daa0ea712cfc16d28065a234add7749eb7c2"
+    },
+    "studio3d/kinetic_receive_rig/r_thigh.png": {
+      "bytes": 10798,
+      "sha256": "9bf4bb7a1476396d255407e20f4ccd9ca40e14fb65438074b1fe5642df21dcb7"
+    },
+    "studio3d/kinetic_receive_rig/tail_base.png": {
+      "bytes": 36867,
+      "sha256": "527cac84a1604503734a0b2fc5fcf4b8661388acbfe2421c7f34c4318f615604"
+    },
+    "studio3d/kinetic_receive_rig/torso.png": {
+      "bytes": 62426,
+      "sha256": "b8ccae9bf9fb8d4069d506b06c0d71d1cbd5d4c876debf16a33b65150af62891"
+    },
+    "studio3d/kinetic_receive_scene.png": {
+      "bytes": 731564,
+      "sha256": "aa644725c2806ae76356a09d888a5b3fa96e367264b14a13b60aa6e54a9baa6a"
+    },
+    "studio3d/kinetic_scene.png": {
+      "bytes": 763310,
+      "sha256": "f06189ddd04b1c071335e63346692af190be4e1b89693d2a0eadae2199ef0e90"
+    },
+    "studio3d/kinetic_serve_net.png": {
+      "bytes": 943185,
+      "sha256": "cb4de43169297b2ebc7495926fee8e5d41ba6bef4dc1833e50a80e335570ed51"
+    },
+    "studio3d/kinetic_serve_rig/head.png": {
+      "bytes": 58650,
+      "sha256": "c45a96018ee4494512d6e36ab58d285c1576cd668b6aafde32ab0701b1d85ff5"
+    },
+    "studio3d/kinetic_serve_rig/l_arm.png": {
+      "bytes": 13055,
+      "sha256": "c150d54f2e7fff005475a1d30231645ffa2ca594efc6bb8b70384a5f3c6665b9"
+    },
+    "studio3d/kinetic_serve_rig/l_shin.png": {
+      "bytes": 14217,
+      "sha256": "d742a7b47446793c4eebec0288de4ccacd4bb8a2f618bdc0665d60370ca386b4"
+    },
+    "studio3d/kinetic_serve_rig/l_thigh.png": {
+      "bytes": 9980,
+      "sha256": "9ebd66faa4f4a0003719d7de77d0c56bf9f5f32e80b612cb1f8a21429395e32d"
+    },
+    "studio3d/kinetic_serve_rig/r_arm.png": {
+      "bytes": 17744,
+      "sha256": "f953226395970d2994755c392afe3e0ccce9c303fd749580237999f7b5298b63"
+    },
+    "studio3d/kinetic_serve_rig/r_shin.png": {
+      "bytes": 13707,
+      "sha256": "15f19b68a7969ef6e916c455008af6b446909deab322fff19df76327a0bfde6c"
+    },
+    "studio3d/kinetic_serve_rig/r_thigh.png": {
+      "bytes": 10164,
+      "sha256": "d7410b80ba08e7925e7d2e150c2772d2dd2a5e94d558af4b0b601b76343e709d"
+    },
+    "studio3d/kinetic_serve_rig/torso.png": {
+      "bytes": 42719,
+      "sha256": "2bc92e3147d8eb144b40e18490f26ad58f1dfd0c956364ff5d5290acabbd7f85"
+    },
+    "studio3d/kinetic_serve_rig/torso_flip.png": {
+      "bytes": 42580,
+      "sha256": "fe6a15963653f05fb6b12ab83ea99727bc4937c76cae446522136fa09fa6c53c"
+    },
+    "studio3d/kinetic_serve_scene.png": {
+      "bytes": 852716,
+      "sha256": "bc0285166d5582b3a1f78df616da1c6daba970db5c2a1036de57c58d3cdea9aa"
+    },
+    "studio3d/kinetic_set_net.png": {
+      "bytes": 748472,
+      "sha256": "044942915d026a138a4d14f5ff70ef1539e0092a642a2cd443c296cb34d7ca3d"
+    },
+    "studio3d/kinetic_set_rig/bun_left.png": {
+      "bytes": 10483,
+      "sha256": "2809d10dcef9f26405f5625a09cd235aed900b20205dcbc2f63701fe059896be"
+    },
+    "studio3d/kinetic_set_rig/bun_right.png": {
+      "bytes": 8505,
+      "sha256": "bdbc9edc4d98970dedd674bbc1f18e06a22ab8c8eb91db671c9d8d19ee31ed9a"
+    },
+    "studio3d/kinetic_set_rig/far_arm.png": {
+      "bytes": 24095,
+      "sha256": "985cea659ac1e7cdc95c0269cdb938e332abff2bbd2346461a54df784986f621"
+    },
+    "studio3d/kinetic_set_rig/head.png": {
+      "bytes": 45797,
+      "sha256": "8bc8f1ab19d3f26b39b09a31a1d326c0a8a36b8f21a66be0cbc0ef6ce68ec429"
+    },
+    "studio3d/kinetic_set_rig/l_shin.png": {
+      "bytes": 17185,
+      "sha256": "da0473e6c0118945ef395765c4b2f79917fb02c7c3c2344c4530a1ea6bb9bd09"
+    },
+    "studio3d/kinetic_set_rig/l_thigh.png": {
+      "bytes": 9099,
+      "sha256": "836a6f463d6ef08ac120adec68f62673f4bbe4cfe513925a5716be010b3fe6e3"
+    },
+    "studio3d/kinetic_set_rig/near_arm.png": {
+      "bytes": 27015,
+      "sha256": "75e4dc302fe0cf158fde7ca09511c07585cc8c2c2e3e46a92001841afd4d7465"
+    },
+    "studio3d/kinetic_set_rig/near_cuff_lip.png": {
+      "bytes": 2929,
+      "sha256": "8ce162582ea70ce8c9a438eec43a0022c18dcfada7dcdc3a46f6bb2874e14e06"
+    },
+    "studio3d/kinetic_set_rig/r_shin.png": {
+      "bytes": 17422,
+      "sha256": "c98cc8a86c1937d7d694dcf7414496f699f5ab25ed1239e83af01c72a8cd67cf"
+    },
+    "studio3d/kinetic_set_rig/r_thigh.png": {
+      "bytes": 9188,
+      "sha256": "158b82d236d63ffcea46744abf0106cce3bff3b3516f27189b85bee29573fabf"
+    },
+    "studio3d/kinetic_set_rig/torso.png": {
+      "bytes": 30018,
+      "sha256": "eaf02979da41fad45864a6e778d5f0b4003cd9b94cfb5c12c2858bb36ecb872f"
+    },
+    "studio3d/kinetic_set_scene.png": {
+      "bytes": 662249,
+      "sha256": "ecba100e580323104d7190c99ff9ed1948dd6c4cbf374ae0f1f02e28ea9e827c"
+    },
+    "studio3d/kinetic_spike_net.png": {
+      "bytes": 893894,
+      "sha256": "f220b85466b92a897250946d47dc2fbd8bd775d223809c6e9fdde8aada62283d"
+    },
+    "studio3d/kinetic_spike_rig/head.png": {
+      "bytes": 37454,
+      "sha256": "6bf38a13cb7d6ed05f7fedbfe5b343d2a1110028c71e220bad1bea413c014fd2"
+    },
+    "studio3d/kinetic_spike_rig/l_forearm.png": {
+      "bytes": 8888,
+      "sha256": "747efd01649d5208e0f0fa1fcdfdcd958ca36f89e588819784b9e92e305fe56a"
+    },
+    "studio3d/kinetic_spike_rig/l_shin.png": {
+      "bytes": 21979,
+      "sha256": "57790ebb62cba5ff93f5693ea9e87e7e27faf819d66c5046c92783a2b65cb06b"
+    },
+    "studio3d/kinetic_spike_rig/l_thigh.png": {
+      "bytes": 8558,
+      "sha256": "3297935b29420f614791b578e3cfb726324fd1276ebd0493f24d9b98b4f79bd9"
+    },
+    "studio3d/kinetic_spike_rig/l_upper.png": {
+      "bytes": 8598,
+      "sha256": "9a58a66f506ad304b7a9bcb64b89f979461bcac8f34dc52183b4c419eae081b5"
+    },
+    "studio3d/kinetic_spike_rig/r_cuff_lip.png": {
+      "bytes": 3064,
+      "sha256": "725bd2057c7b48bc3dd841b933fbc8095e8ab3030e4f8883970eecbae74235d1"
+    },
+    "studio3d/kinetic_spike_rig/r_forearm.png": {
+      "bytes": 11203,
+      "sha256": "6b7fc5004ce4392368e938d5e68316e4445d770661e800999e26aba93112ebd5"
+    },
+    "studio3d/kinetic_spike_rig/r_shin.png": {
+      "bytes": 21211,
+      "sha256": "51b9ca0c9650d8609ad22b9b2861a3d7cb464c1beeb41a07a575ac89f2f8a225"
+    },
+    "studio3d/kinetic_spike_rig/r_thigh.png": {
+      "bytes": 11568,
+      "sha256": "98dbd17dc08985f88a010acb30b3f7325489bae1321014ade392ad438520d2d1"
+    },
+    "studio3d/kinetic_spike_rig/r_upper.png": {
+      "bytes": 5118,
+      "sha256": "21dd6f07955821180d064ce44335bb4faf05b89f847e4928e1cf7029a6aa3117"
+    },
+    "studio3d/kinetic_spike_rig/torso.png": {
+      "bytes": 55973,
+      "sha256": "fc058904a7b631565f6805471ea1f8988ebac59c753dd9698711e21bd87ef8ab"
+    },
+    "studio3d/kinetic_spike_rig/torso_flip.png": {
+      "bytes": 55919,
+      "sha256": "0cb6375c7629bba78008fdd92650f076b3abea28c6ce595df9fee8ac6bb849c7"
+    },
+    "studio3d/kinetic_spike_scene.png": {
+      "bytes": 809178,
+      "sha256": "b447828bf3f2f0e6594a851b6cebd5d12d226358ac61cc35c1f1b858502f9739"
+    },
+    "studio3d/kinetic_tip_net.png": {
+      "bytes": 838273,
+      "sha256": "4e5d6e8f6c8c40ad5f563140f235a653738be8da5b1abc145e8aae707d4db561"
+    },
+    "studio3d/kinetic_tip_rig/head.png": {
+      "bytes": 50497,
+      "sha256": "c795da0563ac69d15fcb2c46f55753cdb6aac871329feda18eacd42163eeb2cf"
+    },
+    "studio3d/kinetic_tip_rig/l_arm.png": {
+      "bytes": 17697,
+      "sha256": "69d019ff6f3ba94af89e4508aede6efad33160061c46b2c132fead6dfdac9412"
+    },
+    "studio3d/kinetic_tip_rig/l_shin.png": {
+      "bytes": 13404,
+      "sha256": "d83d445c10c36b7ec1ee28fa31c96a106c6e1410381a34bfe863132b04b261cb"
+    },
+    "studio3d/kinetic_tip_rig/l_thigh.png": {
+      "bytes": 9142,
+      "sha256": "4bbe375bbab79bfe7dfee9cd6b10d64801ca7d040530744ea36cd1ac1330e450"
+    },
+    "studio3d/kinetic_tip_rig/r_arm.png": {
+      "bytes": 10310,
+      "sha256": "a354aa44590a1729c25aa82eccd432c233e69957cac8e53a57a41f92fe663410"
+    },
+    "studio3d/kinetic_tip_rig/r_shin.png": {
+      "bytes": 13718,
+      "sha256": "42e9125fd0ebde368b10d2ae5affd8bd9e4126a0f4206a891105342106da18bb"
+    },
+    "studio3d/kinetic_tip_rig/r_thigh.png": {
+      "bytes": 8757,
+      "sha256": "e80f7defe67d17d9ae23568fd71a30965256ef5007cb5af9755c3700bbf157fb"
+    },
+    "studio3d/kinetic_tip_rig/tail_base.png": {
+      "bytes": 19093,
+      "sha256": "55ee374647789e1277327c322cb6d41ff56ae318646986a3d8ab3be3f2042af8"
+    },
+    "studio3d/kinetic_tip_rig/torso.png": {
+      "bytes": 45760,
+      "sha256": "cd642bc883c7bad2a8fdbba049ec7fc4abbf5f6e6ab64c28a552f50d965d7791"
+    },
+    "studio3d/kinetic_tip_rig/torso_flip.png": {
+      "bytes": 45729,
+      "sha256": "cbd7203ed5598b44d6c23ec2dc1b50d24b13da4bd27e0b026eabf932a2fae785"
+    },
+    "studio3d/kinetic_tip_scene.png": {
+      "bytes": 737287,
+      "sha256": "292006cb20547e39813a90d8d6638b8b2d79f3a03b839b20db84c7b5a96abab8"
+    },
+    "studio3d/kinetic_wait_set_rig/far_arm.png": {
+      "bytes": 11285,
+      "sha256": "0d8032a4e1058add2bdd3a4f3443422a524f109ffbc5f7a1940b51703d3ed5b6"
+    },
+    "studio3d/kinetic_wait_set_rig/head.png": {
+      "bytes": 76533,
+      "sha256": "83af56907a1b543d80521eabb54fbfef9b957aace4d9cae53dffd7528e022d2d"
+    },
+    "studio3d/kinetic_wait_set_rig/l_shin.png": {
+      "bytes": 11817,
+      "sha256": "0c7c0885e30f1991c09db9efe3eb9c769cf00da4224d57954e52a5f0751711af"
+    },
+    "studio3d/kinetic_wait_set_rig/l_thigh.png": {
+      "bytes": 11122,
+      "sha256": "8a2bf562267e57bf92bf0a9597d453d5ed4fddcbc3841ce71f729e8bf772d91c"
+    },
+    "studio3d/kinetic_wait_set_rig/near_arm.png": {
+      "bytes": 14116,
+      "sha256": "40a6fe549b2ea84d5f84f14434c892937a6f0a923f6168318e014fa707939b63"
+    },
+    "studio3d/kinetic_wait_set_rig/near_cuff_lip.png": {
+      "bytes": 9606,
+      "sha256": "f9d5e33f4a7ea58408a139627813949b0f7427dc6634b364156945afe5166493"
+    },
+    "studio3d/kinetic_wait_set_rig/r_shin.png": {
+      "bytes": 12657,
+      "sha256": "cb5c80c956b941f821642fedb5b014c7af8a6f0aa876c1ef1e63dbb50c4d35e7"
+    },
+    "studio3d/kinetic_wait_set_rig/r_thigh.png": {
+      "bytes": 12736,
+      "sha256": "868f8fceaae91eb2aed443361bb9d623ee25e71bce277064b22f5f4c75d56549"
+    },
+    "studio3d/kinetic_wait_set_rig/torso.png": {
+      "bytes": 46757,
+      "sha256": "c3638b645966138351022bd5f98841c079483ea2fc28fb1459a58ffc2173cb04"
+    },
+    "studio3d/manifest.json": {
+      "bytes": 43779,
+      "sha256": "129bdbe36b7198bc5acd569cd38bce4c8153f3cc1aa6d6b150e19c195617e4a0"
+    },
+    "studio3d/rigs.json": {
+      "bytes": 109037,
+      "sha256": "4f76a0ac14411dd47ba57f49fb7edc84263798f33cd359dc882a8270fb1f93bd"
+    },
+    "studio3d/sunlit_approach_back_rig/head.png": {
+      "bytes": 18516,
+      "sha256": "2b8b0ff66b8978952d2f30a5ec841db9e48287d5c22f3e842d37ad1a6553fe0f"
+    },
+    "studio3d/sunlit_approach_back_rig/l_forearm.png": {
+      "bytes": 11687,
+      "sha256": "5118c0e1d2b9dea5fb87983defee5a705e2b595012d669f7ab66809abc624ff9"
+    },
+    "studio3d/sunlit_approach_back_rig/l_shin.png": {
+      "bytes": 22301,
+      "sha256": "faf73064520dadb2e017cffc6861cba76274cc932cfa3dd8aa8d6d180f0eb00e"
+    },
+    "studio3d/sunlit_approach_back_rig/l_thigh.png": {
+      "bytes": 16773,
+      "sha256": "d79c90622debf9cc5e35f26567ff0ad2c28d3fa27b644cd25c5b89eac37ae8b8"
+    },
+    "studio3d/sunlit_approach_back_rig/l_upper.png": {
+      "bytes": 6781,
+      "sha256": "40309e128b6939e0616f90e7137d3032539c6d25c639aed17db7504489e9b1df"
+    },
+    "studio3d/sunlit_approach_back_rig/r_forearm.png": {
+      "bytes": 12140,
+      "sha256": "6b6a3db6f879bf2e1dc5feee60f4c7a6ba153c81b1fa3311b061d7baf67f0b37"
+    },
+    "studio3d/sunlit_approach_back_rig/r_shin.png": {
+      "bytes": 21784,
+      "sha256": "5e10f7f506ee728600a59d984bc5c8ea271b0daa932cf902284bcdba4035844e"
+    },
+    "studio3d/sunlit_approach_back_rig/r_thigh.png": {
+      "bytes": 15130,
+      "sha256": "854aba5ebd46079053faa95eaff91b48784b6b574c9e6a4d5e56a0d93cf1630f"
+    },
+    "studio3d/sunlit_approach_back_rig/r_upper.png": {
+      "bytes": 12412,
+      "sha256": "5edd8e1a8411107f6530dfa0ddae999f117300a8a374eb8a580f9dab57e20feb"
+    },
+    "studio3d/sunlit_approach_back_rig/torso.png": {
+      "bytes": 55735,
+      "sha256": "2cb85bf6d9868a2f217efadbaf4fe23915f87c164e54a823c49a0a6a38cb9efe"
+    },
+    "studio3d/sunlit_approach_rig/far_arm.png": {
+      "bytes": 7869,
+      "sha256": "5109bc7870156eaca4c0f169dd5924db5fe2f9daab5686975b8acff830b5aff5"
+    },
+    "studio3d/sunlit_approach_rig/head.png": {
+      "bytes": 22849,
+      "sha256": "a4f17743513850e9e499324a35419e11d868847b750443b697156d8db6e8665d"
+    },
+    "studio3d/sunlit_approach_rig/l_shin.png": {
+      "bytes": 20579,
+      "sha256": "b7317a78c00009b7075a9adff749789c2dbe61380ebf89c5e396610c79c00e30"
+    },
+    "studio3d/sunlit_approach_rig/l_thigh.png": {
+      "bytes": 17474,
+      "sha256": "548b7b8f4d74821c71c548d0f626496a8dbbe9905a128f48c1783a29ffe06eb5"
+    },
+    "studio3d/sunlit_approach_rig/r_forearm.png": {
+      "bytes": 12981,
+      "sha256": "0915f3906b644fd70bcfbda3efe13ba472d84892890ba6d5d139653b77fa3218"
+    },
+    "studio3d/sunlit_approach_rig/r_shin.png": {
+      "bytes": 21029,
+      "sha256": "f105ea099076c61f208c9ac33cb320c88bf6b801ac3f3a63412514f036d0ae47"
+    },
+    "studio3d/sunlit_approach_rig/r_thigh.png": {
+      "bytes": 15401,
+      "sha256": "aab5759d48e53a9a34113b948a933f0ef80a0caec70e395f0eb913fa84275a9b"
+    },
+    "studio3d/sunlit_approach_rig/r_upper.png": {
+      "bytes": 9094,
+      "sha256": "a031849f086676ece5ec59e4cb851b2618be43f32184f29cdcc4b52dd9086666"
+    },
+    "studio3d/sunlit_approach_rig/torso.png": {
+      "bytes": 59634,
+      "sha256": "5a7ad20cb8ce3e468c97b94296e4b042e0c60ef45c99acb366a54d9c74e94e60"
+    },
+    "studio3d/sunlit_backset_net.png": {
+      "bytes": 1476093,
+      "sha256": "79a8c93f722ca9881d390c40f55f17aabfa69628622112a87b3d55837ae451f3"
+    },
+    "studio3d/sunlit_backset_scene.png": {
+      "bytes": 1299183,
+      "sha256": "afcfdd93fbb658ae3ace1e0f45c53eb431dbf637e2f601cd7ba8610d5124d1cb"
+    },
+    "studio3d/sunlit_block2_rig/head.png": {
+      "bytes": 11591,
+      "sha256": "9bd69ac9be7a211e75cfd69603adcfcacf0711aff0cf96c130d8926f4fc4076e"
+    },
+    "studio3d/sunlit_block2_rig/l_forearm.png": {
+      "bytes": 9640,
+      "sha256": "0951922e6f1d535ab85fb5682a6059f297f1893061d005b0ce1ef4e8b3728ca8"
+    },
+    "studio3d/sunlit_block2_rig/l_shin.png": {
+      "bytes": 17091,
+      "sha256": "3ac58d0af9fad1c210730aef9acbd9e499fb46fde61256748fd1964c2f681d28"
+    },
+    "studio3d/sunlit_block2_rig/l_thigh.png": {
+      "bytes": 9089,
+      "sha256": "2a766b58423b7f29b90fb9d81f14b500dd755f3ae95f2cde8daff235ca499d1a"
+    },
+    "studio3d/sunlit_block2_rig/l_upper.png": {
+      "bytes": 11893,
+      "sha256": "48225e29ad8be0a2a6bf87a71e01761e6992c7383cde976e8d8fb8faa56679db"
+    },
+    "studio3d/sunlit_block2_rig/r_forearm.png": {
+      "bytes": 7538,
+      "sha256": "78312e7c5a29ccdbfadfa3ac49ac829854e2a8e96c85dd2f986c705fbb4f120b"
+    },
+    "studio3d/sunlit_block2_rig/r_shin.png": {
+      "bytes": 13432,
+      "sha256": "503c46bed44b3534fd4414c62a5e561f55d8de059f39ff91455bdaeb36422d44"
+    },
+    "studio3d/sunlit_block2_rig/r_thigh.png": {
+      "bytes": 7608,
+      "sha256": "be119a562383df1cc791ca642526cc437fd9fff50936c37a8c7b780f3d058e6a"
+    },
+    "studio3d/sunlit_block2_rig/r_upper.png": {
+      "bytes": 8229,
+      "sha256": "e7db46f6e7adf9893127f6ee5dde0fd553b83b44f0ab8b8869b5c74863e924d6"
+    },
+    "studio3d/sunlit_block2_rig/tail_base.png": {
+      "bytes": 14393,
+      "sha256": "1024915c9974b5783f7ada9717265a7d28c3c9d8276023beca8f84a1732972c2"
+    },
+    "studio3d/sunlit_block2_rig/torso.png": {
+      "bytes": 27970,
+      "sha256": "6c19d9e4ec494d3f40f4bb00c21ddc61bc51c856c3472a7c7640cc5a86c6ded3"
+    },
+    "studio3d/sunlit_block_net.png": {
+      "bytes": 1339305,
+      "sha256": "aa0b5cf4974fd353088d01bcb4f89882dfa28e7d444cbc3086d26c06f1add2e8"
+    },
+    "studio3d/sunlit_block_rig/head.png": {
+      "bytes": 12898,
+      "sha256": "7d7eab17fb2835ac4ba21ea793f09db4547991fdc6d44080f452e91f0064032c"
+    },
+    "studio3d/sunlit_block_rig/l_forearm.png": {
+      "bytes": 11019,
+      "sha256": "b42c6bff223cea2cc1fc064f3129a4b30b123369ed2b734c9367bbe6160d0a7c"
+    },
+    "studio3d/sunlit_block_rig/l_shin.png": {
+      "bytes": 17418,
+      "sha256": "46ab04f9e17be1da2046a847afcbc75cda56369f82ee39ffade4332f71f2a4ee"
+    },
+    "studio3d/sunlit_block_rig/l_thigh.png": {
+      "bytes": 7476,
+      "sha256": "84a78a57ff6e944641766367fa9de9c05ce02eec64b4871a8247ff80f7bf0ad2"
+    },
+    "studio3d/sunlit_block_rig/l_upper.png": {
+      "bytes": 11083,
+      "sha256": "0e89927bb05b9bf97b93efa28f58ef7fe5c8ad7acc04a410aff42236a14d83b4"
+    },
+    "studio3d/sunlit_block_rig/r_forearm.png": {
+      "bytes": 13379,
+      "sha256": "3e1365bc9c13779421ab453f1b501cc429f76cee7c7a3c4e3989b239bb13225e"
+    },
+    "studio3d/sunlit_block_rig/r_shin.png": {
+      "bytes": 18915,
+      "sha256": "1ebcc544a0fd55b1283742ef217b9a4bee8248132f8fbf6f3846f41e3956e104"
+    },
+    "studio3d/sunlit_block_rig/r_thigh.png": {
+      "bytes": 8467,
+      "sha256": "6092b0b7793b24b826c940fb5142e811d55cbc7dba8d6b490b3d52cf53338568"
+    },
+    "studio3d/sunlit_block_rig/r_upper.png": {
+      "bytes": 12058,
+      "sha256": "16d009438fa645f7c106f839ca9d6c7464c5ae4b6fd7c817834b86735449e7b3"
+    },
+    "studio3d/sunlit_block_rig/torso.png": {
+      "bytes": 38355,
+      "sha256": "f7fe0a0f3e1f266ff95e4eafc47054848510206e2e4caa6999689cf86ff4efaf"
+    },
+    "studio3d/sunlit_block_scene.png": {
+      "bytes": 1154981,
+      "sha256": "f8f36af5398ca64cecf22c5089435da7450a4345d141a2cbe3ee89b551d37efa"
+    },
+    "studio3d/sunlit_cover_back_rig/far_arm.png": {
+      "bytes": 9480,
+      "sha256": "5d6467f688040ce1386dcde3ef75206acff2ef42a237fff444ffb4181a631991"
+    },
+    "studio3d/sunlit_cover_back_rig/head.png": {
+      "bytes": 25930,
+      "sha256": "06dd7f1a1e826d372ffe48101d2f8e060b1a44b020e43765c2164850ea9b8ede"
+    },
+    "studio3d/sunlit_cover_back_rig/l_shin.png": {
+      "bytes": 23861,
+      "sha256": "4838070bff94961bb4a8f8ceb137bb1f07f0d343c1d2b8f882643158e64c429e"
+    },
+    "studio3d/sunlit_cover_back_rig/l_thigh.png": {
+      "bytes": 20648,
+      "sha256": "bcaf3cc1d53872002e28cc49a6aa421db8d204d942a2578e4e8ae7008cf9e2b1"
+    },
+    "studio3d/sunlit_cover_back_rig/r_forearm.png": {
+      "bytes": 13606,
+      "sha256": "5f00bf5fd7d869482d4e6d2ef04a4534fed5fde8c31bb94c1638cad871dd269b"
+    },
+    "studio3d/sunlit_cover_back_rig/r_shin.png": {
+      "bytes": 18628,
+      "sha256": "e4afc6498464d79f99e4e611c50e0a431a45d50131e90c7b8dff4248a03d63e3"
+    },
+    "studio3d/sunlit_cover_back_rig/r_thigh.png": {
+      "bytes": 13353,
+      "sha256": "fca19ca87f2473111fd4b6e64f374364f377d6609ce04a4fa5b86cfc112e04ef"
+    },
+    "studio3d/sunlit_cover_back_rig/r_upper.png": {
+      "bytes": 9144,
+      "sha256": "7854e92c957d15844811edfef872cfea0c399789ad5bfc4e2db2cb67457ac87d"
+    },
+    "studio3d/sunlit_cover_back_rig/torso.png": {
+      "bytes": 52405,
+      "sha256": "f4313011a516518456c03ef6991f94d4e882ffeb0bc4182ce284365346d5f802"
+    },
+    "studio3d/sunlit_cover_net.png": {
+      "bytes": 1494523,
+      "sha256": "5578396d5dc3f2f5aeecb4ba49d394cc6c8c9b46733de186ebc7f12ee2580bc6"
+    },
+    "studio3d/sunlit_cover_scene.png": {
+      "bytes": 1351206,
+      "sha256": "36f61421b90ad7b2aab574c7278d87de661f9c006d7be10315c75890397ee610"
+    },
+    "studio3d/sunlit_dive_net.png": {
+      "bytes": 1492968,
+      "sha256": "93aa0e8362d440059e18c39512171ebf37ca780a4cf06d77c54d3dad84040bad"
+    },
+    "studio3d/sunlit_dive_rig/bot_shin.png": {
+      "bytes": 13518,
+      "sha256": "20d8d546828358693eb33d3d6754a3bb9ff17356ce95dd5b75ba0421e417b200"
+    },
+    "studio3d/sunlit_dive_rig/bot_thigh.png": {
+      "bytes": 14061,
+      "sha256": "9d3967758e634379f51079c501b6c4659e4bed181902f87517e60b9a638f56ca"
+    },
+    "studio3d/sunlit_dive_rig/far_arm.png": {
+      "bytes": 14987,
+      "sha256": "136da27774bfba97e34ee496ce378a3c8f5398b9a2ea070f2fa10e552a17d1ac"
+    },
+    "studio3d/sunlit_dive_rig/head.png": {
+      "bytes": 23434,
+      "sha256": "c1e6c5e4aaff626e4d4f2098a5d2663f31375f4e2d584ac23639b9b33f5b46fb"
+    },
+    "studio3d/sunlit_dive_rig/near_arm.png": {
+      "bytes": 34566,
+      "sha256": "7f34eb0deb1a117b02280cb8b80b5d39c050e3120f22ebd1aa3283f79170e78e"
+    },
+    "studio3d/sunlit_dive_rig/near_cuff_lip.png": {
+      "bytes": 3662,
+      "sha256": "cba9b76b519e68f41f7ecda48d16f320d23e280a6a8a5a579bffa4e30c1146ab"
+    },
+    "studio3d/sunlit_dive_rig/tail_base.png": {
+      "bytes": 14965,
+      "sha256": "0b9849e585fe6ab63573a4bd1bdf93a279a1eb65f5150ad54ed043503aac56e2"
+    },
+    "studio3d/sunlit_dive_rig/top_shin.png": {
+      "bytes": 14573,
+      "sha256": "c2006275f1028a29d45809b1c7bb02dbcb9fc4f1c17c7ef09f9a63ac0fa857f1"
+    },
+    "studio3d/sunlit_dive_rig/top_thigh.png": {
+      "bytes": 12938,
+      "sha256": "a11c2739180ada64c1f2f6fc6b15c592b483f2548ca064e760ddeab79150b0c1"
+    },
+    "studio3d/sunlit_dive_rig/torso.png": {
+      "bytes": 42702,
+      "sha256": "2066548f3eaeee17562e08e5669fa1e4a77b44611c407a8b6aba889889c833b1"
+    },
+    "studio3d/sunlit_dive_scene.png": {
+      "bytes": 1309198,
+      "sha256": "d08fe81f6c83711834df79416c473d4cdb18933a3911d5797de1a2fd155e9cd1"
+    },
+    "studio3d/sunlit_guard_back_rig/head.png": {
+      "bytes": 17967,
+      "sha256": "93ebfaa7a0b1f40fd63a15d32e0ed27277223fdf0f96151049ca926d96fbc1f2"
+    },
+    "studio3d/sunlit_guard_back_rig/l_shin.png": {
+      "bytes": 20548,
+      "sha256": "3e684001a250fbdd7fa1bda4610a8c4916e9724152dce71bb0975094bb067f97"
+    },
+    "studio3d/sunlit_guard_back_rig/l_thigh.png": {
+      "bytes": 14755,
+      "sha256": "2c225d9d6161eaa9eb7a257f84ad286ec73966846ada7e073e7a7c12e40d71e2"
+    },
+    "studio3d/sunlit_guard_back_rig/l_upper.png": {
+      "bytes": 9105,
+      "sha256": "008f9830c8f104c227d51d7bad4d8b92db249f88e773d48f7eca96ffd4f2a4e1"
+    },
+    "studio3d/sunlit_guard_back_rig/r_forearm.png": {
+      "bytes": 8844,
+      "sha256": "3c96e273af76678af523e40f941a8bdaf779cb252cead2b20ee6155c294ed536"
+    },
+    "studio3d/sunlit_guard_back_rig/r_shin.png": {
+      "bytes": 17331,
+      "sha256": "b1134d0f9f450292a083bbf5905448bc55bf0dd8627b4bf912da0bed57a075a2"
+    },
+    "studio3d/sunlit_guard_back_rig/r_thigh.png": {
+      "bytes": 11994,
+      "sha256": "ab20f289d89d6abe540a2b48fa2683a7c062d4d9e259c5040ee28963ef24a238"
+    },
+    "studio3d/sunlit_guard_back_rig/r_upper.png": {
+      "bytes": 11414,
+      "sha256": "f200b7f669743cae15aff530f302241a9f8a6b8d1557d48351f9aa52b7478c59"
+    },
+    "studio3d/sunlit_guard_back_rig/torso.png": {
+      "bytes": 55789,
+      "sha256": "1cff5e80c29545472c6005785790f3ec78af713f3d896f429dc34002acf1c211"
+    },
+    "studio3d/sunlit_guard_rig/head.png": {
+      "bytes": 21876,
+      "sha256": "f32e83f020c841f48b41636f39d1f3af0241700979527086db9573d4a4169dc2"
+    },
+    "studio3d/sunlit_guard_rig/l_forearm.png": {
+      "bytes": 9249,
+      "sha256": "5694dac3337aee069ac7b54e238808535f89adc37f08ba5d64ad288f15e004c3"
+    },
+    "studio3d/sunlit_guard_rig/l_shin.png": {
+      "bytes": 18017,
+      "sha256": "2c137e8b0c5016156a3a9a362a580c7b527d78145d8ee99f55a17231f90ebb87"
+    },
+    "studio3d/sunlit_guard_rig/l_thigh.png": {
+      "bytes": 9597,
+      "sha256": "c557e33f7b5b01e7e7d93f62463de3fa57f8a57426d42f24f9cab29bb927d3fa"
+    },
+    "studio3d/sunlit_guard_rig/l_upper.png": {
+      "bytes": 8485,
+      "sha256": "6a12744c075cf0211a544c03b7ec63a99fc373634c033401631c2a6bab83686f"
+    },
+    "studio3d/sunlit_guard_rig/r_cuff_lip.png": {
+      "bytes": 2549,
+      "sha256": "9b105a9af966b7ed451ac9ea862c625e99ea3e0a5271d8238a75dc2e4c5b80ab"
+    },
+    "studio3d/sunlit_guard_rig/r_forearm.png": {
+      "bytes": 15288,
+      "sha256": "b873f8ad137a058a19be7cfe601db8a24e9943554f9d2d938269987bb25b86de"
+    },
+    "studio3d/sunlit_guard_rig/r_shin.png": {
+      "bytes": 18356,
+      "sha256": "fe5a130fd4c27204e483f8e4aef84933587ae99b94c5b089c98fd79d91d392eb"
+    },
+    "studio3d/sunlit_guard_rig/r_thigh.png": {
+      "bytes": 8668,
+      "sha256": "560cf821c24c8e25e4d2d0d03f2135ba22f5d8fea2f1f5a4ba91d51638a47ca1"
+    },
+    "studio3d/sunlit_guard_rig/r_upper.png": {
+      "bytes": 10555,
+      "sha256": "4c44b7883507023f2085ae9b707f36aa05d1e5df7659ec731fcc27a1c3c57771"
+    },
+    "studio3d/sunlit_guard_rig/torso.png": {
+      "bytes": 54792,
+      "sha256": "f753357eae25ab5dd00924820d226a45fac3ab54dd788b119acba7abcf949d8e"
+    },
+    "studio3d/sunlit_guard_rig/torso_flip.png": {
+      "bytes": 54685,
+      "sha256": "00b8396c6107f289ceb86723ef8a021e7a084d93744b24fe02914c744aebf2fd"
+    },
+    "studio3d/sunlit_net_read_rig/head.png": {
+      "bytes": 18048,
+      "sha256": "4a6049b66901d795c3c7c68e2cd6a6fc4ec7d55be5bb9ba4cc90a229739969b9"
+    },
+    "studio3d/sunlit_net_read_rig/l_forearm.png": {
+      "bytes": 14065,
+      "sha256": "2bd001645213df9fb24e7e1643c0af492cd29e3406b9ed08e8bea61c1a66db28"
+    },
+    "studio3d/sunlit_net_read_rig/l_shin.png": {
+      "bytes": 18250,
+      "sha256": "9cd1c262bf92f3d41410c9c882b9c20d15eec413c37dd8d15f92558655669908"
+    },
+    "studio3d/sunlit_net_read_rig/l_thigh.png": {
+      "bytes": 15257,
+      "sha256": "4f94b7bb101d1153d512acf267d6399a07757198f3d84c5b6befe5d409a525d0"
+    },
+    "studio3d/sunlit_net_read_rig/l_upper.png": {
+      "bytes": 11048,
+      "sha256": "046bfdf9975dae8bee566c4b8203c2374328af9102a5d103c869cb4752bc511d"
+    },
+    "studio3d/sunlit_net_read_rig/r_forearm.png": {
+      "bytes": 17924,
+      "sha256": "98decc74b30002b4d7ce205fd14d6992c032e3237696da0a1be69555303efd57"
+    },
+    "studio3d/sunlit_net_read_rig/r_shin.png": {
+      "bytes": 20058,
+      "sha256": "cb11c79416cbfd658996317300984c0f0d8f73a23d9ea5e996f663ac21a669ea"
+    },
+    "studio3d/sunlit_net_read_rig/r_thigh.png": {
+      "bytes": 14744,
+      "sha256": "eb03bdff748d59d4c81bcdc06e447cd37fe1ed6bfbf587059c4b3b61cfcaf110"
+    },
+    "studio3d/sunlit_net_read_rig/r_upper.png": {
+      "bytes": 12393,
+      "sha256": "a52ce72a1a34e55ca6d2d3ad99ef49b40e7ab7aa33427fa36eb20af446eef970"
+    },
+    "studio3d/sunlit_net_read_rig/torso.png": {
+      "bytes": 56282,
+      "sha256": "65bfdae779d43131e2ad215bbc69596d3cd6afd44a433e96a8f5639e3dd74ca9"
+    },
+    "studio3d/sunlit_pipe_net.png": {
+      "bytes": 1545004,
+      "sha256": "66468241aceeb4b95c1d95d2d72f6dc0894dc72951685c39b9ec79901af58bb8"
+    },
+    "studio3d/sunlit_pipe_rig/head.png": {
+      "bytes": 18091,
+      "sha256": "c6cc8a4373e18b18b9ff6bc164589920add04ba3deab12748cc80957b62351a9"
+    },
+    "studio3d/sunlit_pipe_rig/l_forearm.png": {
+      "bytes": 8488,
+      "sha256": "a07f20d0e758f92f11b046f5e5a57fa61c126cd9d6fb08f4285a4e400ff65321"
+    },
+    "studio3d/sunlit_pipe_rig/l_shin.png": {
+      "bytes": 17799,
+      "sha256": "dead85bf573c128ac910baf888412264d0d89d1131afc19302e394bc03133826"
+    },
+    "studio3d/sunlit_pipe_rig/l_thigh.png": {
+      "bytes": 9556,
+      "sha256": "2c8c5097d45cdb760c5dfe926027bde7899c238956fe489624b5fae8e8f41372"
+    },
+    "studio3d/sunlit_pipe_rig/l_upper.png": {
+      "bytes": 7838,
+      "sha256": "96e6fe0be396803bf7a22b34457f5b75ff2f6b370fea746167de031e57fc0557"
+    },
+    "studio3d/sunlit_pipe_rig/r_forearm.png": {
+      "bytes": 11555,
+      "sha256": "931a92f7e59ea7c585dead3bc9eefef39540424f40c3313edd09a5c0a6b77407"
+    },
+    "studio3d/sunlit_pipe_rig/r_shin.png": {
+      "bytes": 16576,
+      "sha256": "f8486e5ae3a28932a55dc08685f29e088ce16ae9becc3e05c5f17420e890feea"
+    },
+    "studio3d/sunlit_pipe_rig/r_thigh.png": {
+      "bytes": 10587,
+      "sha256": "1de0baa5d250a5e89a7fbdaa4d8fc755a4445b0c6f3abc43bbac4a8f9e6ee579"
+    },
+    "studio3d/sunlit_pipe_rig/r_upper.png": {
+      "bytes": 10449,
+      "sha256": "06122f35fb4b9615285bb2981ff98138c0760a0c5f1b270464d32bd8dcafa82c"
+    },
+    "studio3d/sunlit_pipe_rig/torso.png": {
+      "bytes": 44266,
+      "sha256": "59a2e5ea20b5bc49ff95161389e0a7818578e4ea4693f4bbedd43a23c9f44428"
+    },
+    "studio3d/sunlit_pipe_rig/torso_flip.png": {
+      "bytes": 44282,
+      "sha256": "993516500c0038c9890e9e45820a6c19cff0ff6e4377eaeb77bc7ccb9d856a3b"
+    },
+    "studio3d/sunlit_pipe_scene.png": {
+      "bytes": 1337352,
+      "sha256": "a8a4a6af11e54a6e0618f8fb758ef6f224038939ce2c1392e8d5bf65a63b48f9"
+    },
+    "studio3d/sunlit_quick_net.png": {
+      "bytes": 1719972,
+      "sha256": "290e60ee489232bc017e4d8e55997144ee14d1580cf6a10a3062fde7af2b860e"
+    },
+    "studio3d/sunlit_quick_rig/head.png": {
+      "bytes": 18012,
+      "sha256": "4fca444a24c25801887c8c8cfa9c8758fe376f3245bbe9492807439558314d01"
+    },
+    "studio3d/sunlit_quick_rig/l_forearm.png": {
+      "bytes": 9526,
+      "sha256": "695c2e9e36188f228c792bb1ca1296597493f85945d299470f815c6581e72e83"
+    },
+    "studio3d/sunlit_quick_rig/l_shin.png": {
+      "bytes": 17580,
+      "sha256": "b1833978a03c590aae05b411441441d3861a485f13f96843788a4f701c308fac"
+    },
+    "studio3d/sunlit_quick_rig/l_thigh.png": {
+      "bytes": 9818,
+      "sha256": "aa02e606218469139ba879a6b0924b5cb3f745ec175f59d3a51e910497a780b9"
+    },
+    "studio3d/sunlit_quick_rig/l_upper.png": {
+      "bytes": 9053,
+      "sha256": "03a8548adfbb5f6b730d94549d11d78ffdee2296d0675e8e9baadf8c4ad3991c"
+    },
+    "studio3d/sunlit_quick_rig/r_forearm.png": {
+      "bytes": 13024,
+      "sha256": "588ca85a5b48d4db8f182555184538aa185a62169b43d36d42c2d46e49bffd6b"
+    },
+    "studio3d/sunlit_quick_rig/r_shin.png": {
+      "bytes": 15764,
+      "sha256": "53d6a2d7adbf1365ad2e160c151c5ba0c0561dad1db21e43b9892d03c3317772"
+    },
+    "studio3d/sunlit_quick_rig/r_thigh.png": {
+      "bytes": 11117,
+      "sha256": "1e899ac28df028d81e7a1b5b838bf8d3dc09794a17bcd5bd50e32c47f4406595"
+    },
+    "studio3d/sunlit_quick_rig/r_upper.png": {
+      "bytes": 12484,
+      "sha256": "6f2295c3d2e493951cd8687d0509d2d4add97aa305c634212b7a886543294a4c"
+    },
+    "studio3d/sunlit_quick_rig/torso.png": {
+      "bytes": 41938,
+      "sha256": "b24fe91eddd095d72682402aec1a0d782d0e2b43e767ad59bea75932cbef683e"
+    },
+    "studio3d/sunlit_quick_scene.png": {
+      "bytes": 1476678,
+      "sha256": "66fdc63ffd27391264c89ba8e4454cce92b3ccd0fafd769757bc9cbba5f23ebf"
+    },
+    "studio3d/sunlit_ready_rig/head.png": {
+      "bytes": 33282,
+      "sha256": "9c56e80591faf2559c88fd542cee7a11f01a93e678f04ca1e3ad678c9eeee2bb"
+    },
+    "studio3d/sunlit_ready_rig/l_forearm.png": {
+      "bytes": 14707,
+      "sha256": "bf32ca73e5d68bfc45bf40d2c00cbdfe79feb67840386ba92efd4e632fcb6b86"
+    },
+    "studio3d/sunlit_ready_rig/l_shin.png": {
+      "bytes": 20144,
+      "sha256": "2750c5b81610612d3aadc679f3015ba3ae5627aa8ef77f98e04524fd741df4d4"
+    },
+    "studio3d/sunlit_ready_rig/l_thigh.png": {
+      "bytes": 13565,
+      "sha256": "9b0143dbb4a55b868c555b275fde5b673340a8deff9cbe0710fdf0d06121f870"
+    },
+    "studio3d/sunlit_ready_rig/l_upper.png": {
+      "bytes": 9805,
+      "sha256": "ff775683b529d5c97b8525bd23cff7632e5d14c4592581e91c598e439a2177ac"
+    },
+    "studio3d/sunlit_ready_rig/r_cuff_lip.png": {
+      "bytes": 1840,
+      "sha256": "23ddc70a336f599193619530467f5115c46c42ad47c9015b0c0245e3462e9c43"
+    },
+    "studio3d/sunlit_ready_rig/r_forearm.png": {
+      "bytes": 20990,
+      "sha256": "c54d997ada36fc56a067adb10b8b624d6a29ab7ee047094df8b4bf135bf212ff"
+    },
+    "studio3d/sunlit_ready_rig/r_shin.png": {
+      "bytes": 21557,
+      "sha256": "411126fd9fbda8c65532b0c9ecfca6baa6c5bc39d9236adf4b808c7b42fbeb2e"
+    },
+    "studio3d/sunlit_ready_rig/r_thigh.png": {
+      "bytes": 13421,
+      "sha256": "2c718c1031c22c6e1ecdbd009ea323b041a23e5027d4dfc271fa2225148bbb48"
+    },
+    "studio3d/sunlit_ready_rig/r_upper.png": {
+      "bytes": 9323,
+      "sha256": "2cd5878afaeca4d385e62890e65422939d9415f43500aa46770e87c34a6daac8"
+    },
+    "studio3d/sunlit_ready_rig/torso.png": {
+      "bytes": 52886,
+      "sha256": "54f4218e0c4cd7aee4da2e93c789defe1a06a4a6838b57a9dc975e4c2203bef8"
+    },
+    "studio3d/sunlit_ready_rig/torso_flip.png": {
+      "bytes": 52995,
+      "sha256": "f8d546da152b3ab55a3ded06d56805c8b6a526db323cfd2daea65396eb62f1a8"
+    },
+    "studio3d/sunlit_receive_net.png": {
+      "bytes": 1513238,
+      "sha256": "a108c8f6a29abc7b72a79105ef190f1fd637a54e3d60626d99efca89163316da"
+    },
+    "studio3d/sunlit_receive_rig/far_arm.png": {
+      "bytes": 19281,
+      "sha256": "a15297c3e70c0efa70e8b2af20488c0cedca6f3899c937de74638343cd9f61f6"
+    },
+    "studio3d/sunlit_receive_rig/head.png": {
+      "bytes": 30240,
+      "sha256": "ce9fd1059ae6aa0c21010d7f831f54f4a7cd52036af0296e6d7e02a7e816352e"
+    },
+    "studio3d/sunlit_receive_rig/l_shin.png": {
+      "bytes": 18614,
+      "sha256": "6ee0031d82df782aada8b71d349685602b1c70344ffea405aa10c2f659d8b102"
+    },
+    "studio3d/sunlit_receive_rig/l_thigh.png": {
+      "bytes": 15498,
+      "sha256": "d2ad8c0cd1ee86aa1414d8aa5d696804bb3225ccc23f169e728ee5b0522181e7"
+    },
+    "studio3d/sunlit_receive_rig/near_arm.png": {
+      "bytes": 49517,
+      "sha256": "9502e712507a936336ff88db154dc6fb9a11d5f8e304d6e8b57dc92b6bc93b27"
+    },
+    "studio3d/sunlit_receive_rig/near_cuff_lip.png": {
+      "bytes": 2954,
+      "sha256": "07b0e2ad5476afe5556b37a0b213ffc1ea3787bec2e8bd07ffd1cc03840c97a6"
+    },
+    "studio3d/sunlit_receive_rig/r_shin.png": {
+      "bytes": 20165,
+      "sha256": "d355f19f474287779c7f3099587d1eb0896957888cac94543b46a0ffa29cc572"
+    },
+    "studio3d/sunlit_receive_rig/r_thigh.png": {
+      "bytes": 11822,
+      "sha256": "e68f5b8ecc5880fee06e522d481c0f7913f400875c3949af41f5d2ef4dec62b1"
+    },
+    "studio3d/sunlit_receive_rig/tail_base.png": {
+      "bytes": 13541,
+      "sha256": "97ae4e99af58de781f4c06af38917e723ab0473c39f4e1fcb5f43c80aa3226e2"
+    },
+    "studio3d/sunlit_receive_rig/torso.png": {
+      "bytes": 50484,
+      "sha256": "1b292c40c143ab6b89317fb7b642139fa4648fcee4d17c43fc71c56803131646"
+    },
+    "studio3d/sunlit_receive_rig/torso_flip.png": {
+      "bytes": 50534,
+      "sha256": "cbe821d3d5e3e1069cff7c31d7ab3435e14e8e7b80dc38d057c3f11fc5f3af55"
+    },
+    "studio3d/sunlit_receive_scene.png": {
+      "bytes": 1332904,
+      "sha256": "e25ace241c1a81dd169aea1df367b7a77e92fee95606f71de3c0f710f36b795f"
+    },
+    "studio3d/sunlit_scene.png": {
+      "bytes": 1140094,
+      "sha256": "7c6408c0587aa05c64c8cae7d267785037b3aa613aef2550d97779052b026956"
+    },
+    "studio3d/sunlit_serve_net.png": {
+      "bytes": 1520363,
+      "sha256": "33c46f413f99b20d5a5482977f9f9b630fbc9a6edc586b444dcf57e081e74332"
+    },
+    "studio3d/sunlit_serve_rig/head.png": {
+      "bytes": 23282,
+      "sha256": "34977090721f81676d27c21e25d2d01a701add06d470d0cc1f61ab906272a220"
+    },
+    "studio3d/sunlit_serve_rig/l_forearm.png": {
+      "bytes": 11866,
+      "sha256": "cd49cfa8dd8e5253527806db91c40b3017c56379c4a6600715e929abfc7c8e40"
+    },
+    "studio3d/sunlit_serve_rig/l_shin.png": {
+      "bytes": 22454,
+      "sha256": "0437b11be6c00a59638783b2a8c63cf8517c8b3c5864acecbfcc219355a3155b"
+    },
+    "studio3d/sunlit_serve_rig/l_thigh.png": {
+      "bytes": 8563,
+      "sha256": "7f3f453ec48ee34ca23df42cbd78db662500f024e27a90929b9719a10e0390c9"
+    },
+    "studio3d/sunlit_serve_rig/l_upper.png": {
+      "bytes": 13414,
+      "sha256": "306897f1e6efa62dceeda3ed09bafcadd2cf9eaa0232029f684a91f6105d967a"
+    },
+    "studio3d/sunlit_serve_rig/r_forearm.png": {
+      "bytes": 14429,
+      "sha256": "e345b6cb33f7ba109c7f2869585365431e13067fd171614d66b8707f1722f68a"
+    },
+    "studio3d/sunlit_serve_rig/r_shin.png": {
+      "bytes": 19616,
+      "sha256": "b5cc4302837486d23d19e7af1c42f9823f5eac094086c7724c14252264b05a05"
+    },
+    "studio3d/sunlit_serve_rig/r_thigh.png": {
+      "bytes": 10630,
+      "sha256": "e5da8da0bade4f0fad4789809b82e493ddd113cb283de2e9cfe3a95045a36bb0"
+    },
+    "studio3d/sunlit_serve_rig/r_upper.png": {
+      "bytes": 7661,
+      "sha256": "ada84cff96e9f917e3b925c9a2e78631e7b5c947d3a48f538e805dd3c8ecb253"
+    },
+    "studio3d/sunlit_serve_rig/torso.png": {
+      "bytes": 55903,
+      "sha256": "6c95f7d6c01d77e0753cd6e05b7d5999e4ce1c072a80713c4861a511a17c5dba"
+    },
+    "studio3d/sunlit_serve_rig/torso_flip.png": {
+      "bytes": 55317,
+      "sha256": "f103aecac522ad9d68e0f93e15a621beddc5ee7990544ea773029e63e6225362"
+    },
+    "studio3d/sunlit_serve_scene.png": {
+      "bytes": 1340860,
+      "sha256": "250de31d7ef0ec955fd3745a7a66320fa5a2e7ac59443a7a48049335cc98ddef"
+    },
+    "studio3d/sunlit_set_net.png": {
+      "bytes": 1489495,
+      "sha256": "bd770c87931b719efc5a410cf97cd92c3c71c9f1d8743e3639d1bd75afe82770"
+    },
+    "studio3d/sunlit_set_rig/head.png": {
+      "bytes": 30493,
+      "sha256": "d86aef4cb96ecf5a7de1ac4184a17c98cf9c0553b8501bf51a3e3c89f99bdac5"
+    },
+    "studio3d/sunlit_set_rig/l_forearm.png": {
+      "bytes": 12666,
+      "sha256": "f20f428c70503b98c6316423c1eaee78153fe693c3baf9094c788746087415b4"
+    },
+    "studio3d/sunlit_set_rig/l_shin.png": {
+      "bytes": 17670,
+      "sha256": "6c9815cd924c70229bd414098836576e0e9d5b39a00a1ccefdff0f9109077aeb"
+    },
+    "studio3d/sunlit_set_rig/l_thigh.png": {
+      "bytes": 10353,
+      "sha256": "76874cbbac412f762c1928322498186516c08a9fc5099d34df75105b6854362e"
+    },
+    "studio3d/sunlit_set_rig/l_upper.png": {
+      "bytes": 10392,
+      "sha256": "4af38932a6f3febba597b4d01b6fe2392f70efadce4d609cbdbe22f70cd5284e"
+    },
+    "studio3d/sunlit_set_rig/r_forearm.png": {
+      "bytes": 15195,
+      "sha256": "33d91c14933e55759f56c0eb0ff1ecc4dcab6ce678c002d4ba5fb6ff064c4aba"
+    },
+    "studio3d/sunlit_set_rig/r_shin.png": {
+      "bytes": 20944,
+      "sha256": "6ba4ef47862d974e5491a5a500174c249fb844a93286d40f69aea99aefe0e075"
+    },
+    "studio3d/sunlit_set_rig/r_thigh.png": {
+      "bytes": 11134,
+      "sha256": "d8da676a65ec87a7df147907087255e7e72be415f9c3ca7c728930c1be16a64f"
+    },
+    "studio3d/sunlit_set_rig/r_upper.png": {
+      "bytes": 7919,
+      "sha256": "1503ea0fccacb0235ca04d194d014f5024a39047b1aefbb69380d79aaaf728fa"
+    },
+    "studio3d/sunlit_set_rig/torso.png": {
+      "bytes": 34839,
+      "sha256": "fcfb9c2d97d3a5345738099d194f449d3aee3273fcf88aad9c3c21d78dc749fd"
+    },
+    "studio3d/sunlit_set_rig/torso_flip.png": {
+      "bytes": 34831,
+      "sha256": "7c6fa0eea92d7acb7938f7bfecc982509900d470b97bf7d0530c3933a3f2ee32"
+    },
+    "studio3d/sunlit_set_scene.png": {
+      "bytes": 1305937,
+      "sha256": "e0d91c79a0d96dafd652d05fb79a7914f66bcd4e1f68ed30ed7f651047048d67"
+    },
+    "studio3d/sunlit_slide_net.png": {
+      "bytes": 1451852,
+      "sha256": "449f337138d06815f5246683ceb98d046476816741041bdf22bca7801d71d6e0"
+    },
+    "studio3d/sunlit_slide_scene.png": {
+      "bytes": 1243139,
+      "sha256": "4635ad6248dee9ee086fbe9cb3219f93f0a040f72f56f178fd518fa48125a6b1"
+    },
+    "studio3d/sunlit_spike_net.png": {
+      "bytes": 1313472,
+      "sha256": "38ecf59565ab16c632516a3f36f37edfcfe68009497758ebe0c28715ff2e6e15"
+    },
+    "studio3d/sunlit_spike_rig/head.png": {
+      "bytes": 19602,
+      "sha256": "ec7ec028cc90abef93c08085046370b76a066b676f7c5a470cb8c8e5a6e54911"
+    },
+    "studio3d/sunlit_spike_rig/l_forearm.png": {
+      "bytes": 10121,
+      "sha256": "a22483ab58f0b7b6fc97b23fb1a34958db101c1fea8d43092019d40566bbfb31"
+    },
+    "studio3d/sunlit_spike_rig/l_shin.png": {
+      "bytes": 20740,
+      "sha256": "e7f3fa8613ca61044b08534b0ee324ec3e90b106bcd44e13a85fa3e4febcaa16"
+    },
+    "studio3d/sunlit_spike_rig/l_thigh.png": {
+      "bytes": 14120,
+      "sha256": "be5c558c7c3868926f54654aa04790875e8c71d4b9ba0b6487159760aa3ebd70"
+    },
+    "studio3d/sunlit_spike_rig/l_upper.png": {
+      "bytes": 10845,
+      "sha256": "bfe26480d5ee43450234b59acd9eb68a5371fa79fee8eff421aeb4fba135836b"
+    },
+    "studio3d/sunlit_spike_rig/r_forearm.png": {
+      "bytes": 15231,
+      "sha256": "e66f1b5b4e95ca37468c5b225dfd6a4863ce1f5ca54f404981f1d9b8868e1ce2"
+    },
+    "studio3d/sunlit_spike_rig/r_shin.png": {
+      "bytes": 21449,
+      "sha256": "1a7e82de8ed2e4f1aa79709e6fc14227e9bb9b8fa2af30573561ca7afc9b8d3d"
+    },
+    "studio3d/sunlit_spike_rig/r_thigh.png": {
+      "bytes": 15013,
+      "sha256": "3e27ce31276fd196cde9a247d103581ac95ed782b814274180cbd7f2a623184b"
+    },
+    "studio3d/sunlit_spike_rig/r_upper.png": {
+      "bytes": 10379,
+      "sha256": "b98ba671a28a74cafdd56d9c5e27ab45db5ad46c7b331857412906f48543e65f"
+    },
+    "studio3d/sunlit_spike_rig/tail_base.png": {
+      "bytes": 7315,
+      "sha256": "e33f3d797a68c42e003b4f3c2e888f71a778729f9477795eb8031de3a3e25ee5"
+    },
+    "studio3d/sunlit_spike_rig/tail_tip.png": {
+      "bytes": 8131,
+      "sha256": "88246c3b6501b9594e55736221aa7b4892f0b7dda08c0a88f3e1a017db6480f5"
+    },
+    "studio3d/sunlit_spike_rig/torso.png": {
+      "bytes": 40358,
+      "sha256": "a16cd6dccf4510da52b6d9936e9c2ef8ac71c984f2e9f8823377981a419c47a1"
+    },
+    "studio3d/sunlit_tip_net.png": {
+      "bytes": 1515818,
+      "sha256": "399e8c9f27baf0c93f3bb9eaf780c399dc1762b787f9e1f817c8d76e1e0bd4d9"
+    },
+    "studio3d/sunlit_tip_rig/head.png": {
+      "bytes": 16852,
+      "sha256": "36ef0ef535a78f5dd37f02a6d6d06bcc800e58d5a7b4a7bf56fcbaeeffdd1063"
+    },
+    "studio3d/sunlit_tip_rig/l_forearm.png": {
+      "bytes": 8309,
+      "sha256": "18d3ba0ef813f3168b4a26e55e781c3883945c7f954f151193f4d6a1a1a0a2c4"
+    },
+    "studio3d/sunlit_tip_rig/l_shin.png": {
+      "bytes": 14610,
+      "sha256": "ccc52a66d189f674f8dad2bf0d4a08fab498ff132f03767bb35b76a2ff8ab025"
+    },
+    "studio3d/sunlit_tip_rig/l_thigh.png": {
+      "bytes": 9113,
+      "sha256": "b3969066e2340afbb0798809e9cd06efc0ae6408a84877304a731412a5f7dd14"
+    },
+    "studio3d/sunlit_tip_rig/l_upper.png": {
+      "bytes": 7477,
+      "sha256": "a6722292c1cebb83b5f806d045821e2fbae80eb5103dcb2dcd95d699bbbc9bbc"
+    },
+    "studio3d/sunlit_tip_rig/r_forearm.png": {
+      "bytes": 7279,
+      "sha256": "5473001a631e6261c29fb82f92f7e9890d522e9a8a857eca8ec583095ee9711e"
+    },
+    "studio3d/sunlit_tip_rig/r_shin.png": {
+      "bytes": 19110,
+      "sha256": "3e4aadd0486a8705031fd0d7062cf3e76d1695e0d3d9e876abfaadfa1aa11ebf"
+    },
+    "studio3d/sunlit_tip_rig/r_thigh.png": {
+      "bytes": 11172,
+      "sha256": "2ebcf2baa9ef7c95b3f00af3dc3b6dce5bc41d56d3d6fcabfdd2e1d8c2215956"
+    },
+    "studio3d/sunlit_tip_rig/r_upper.png": {
+      "bytes": 8625,
+      "sha256": "7d2d7e0fc7b9ef177d6f664919e578de9d08b7a9f4f245d18678a0a0a29984b8"
+    },
+    "studio3d/sunlit_tip_rig/tail_base.png": {
+      "bytes": 7828,
+      "sha256": "43fa2484fda6dc90dca9c00538404b61dfe7915fe0147f969a9ebd4df2c01a45"
+    },
+    "studio3d/sunlit_tip_rig/torso.png": {
+      "bytes": 32859,
+      "sha256": "e642ed746b01684e5edc45a3376c9dfac6c20d1dbaa5e40264562f046481d5cc"
+    },
+    "studio3d/sunlit_tip_rig/torso_flip.png": {
+      "bytes": 32577,
+      "sha256": "fc3952affc37865e855601aa4e8bb6db7334fe3cf5f5531fdb2ce1426d191f4d"
+    },
+    "studio3d/sunlit_tip_scene.png": {
+      "bytes": 1284110,
+      "sha256": "36b8c41bf0b2120dd96e65dcafe38c52fbc05f0386755675b220dd4479a99429"
+    },
+    "studio3d/sunlit_wait_set_rig/head.png": {
+      "bytes": 27666,
+      "sha256": "64da96fe95f42f2e24e22aa6418225fcb88e469825b0fa0b9860c2d5a879f9a9"
+    },
+    "studio3d/sunlit_wait_set_rig/l_forearm.png": {
+      "bytes": 10890,
+      "sha256": "322c720fbba38225242ba7d66564b5ce2bf3d1c93be040357a54cc53a14d94f1"
+    },
+    "studio3d/sunlit_wait_set_rig/l_shin.png": {
+      "bytes": 19459,
+      "sha256": "1a64020b35bff50289df371390286eb39ce9a0b5691ad070b8a3109d7327a232"
+    },
+    "studio3d/sunlit_wait_set_rig/l_thigh.png": {
+      "bytes": 16738,
+      "sha256": "3446cd8bf3240a4e239b4d0e5bf54e78940266780410c30ad6c0c560457a4b16"
+    },
+    "studio3d/sunlit_wait_set_rig/l_upper.png": {
+      "bytes": 8302,
+      "sha256": "5e6b3d0feee965019db9b61874c32a999011aa46ad5d65e063bb6ec58bd6f251"
+    },
+    "studio3d/sunlit_wait_set_rig/r_forearm.png": {
+      "bytes": 16242,
+      "sha256": "1d6437334aaa063c30a0c3cdaed9094647deb4c9348525352f0c5e8ce07785c7"
+    },
+    "studio3d/sunlit_wait_set_rig/r_shin.png": {
+      "bytes": 21137,
+      "sha256": "5c6ca45f20ea309d1de867281cd0b6ece84558355651cb6c24449f54f42f549b"
+    },
+    "studio3d/sunlit_wait_set_rig/r_thigh.png": {
+      "bytes": 17557,
+      "sha256": "a14a1cf4b8b57bebc780310bb115e77ddd597a3d8161f37651b7810ba6380239"
+    },
+    "studio3d/sunlit_wait_set_rig/r_upper.png": {
+      "bytes": 12186,
+      "sha256": "df646ae546da96e890bd539d6e6b64c669b002e622ddbc7272692a92fc68440b"
+    },
+    "studio3d/sunlit_wait_set_rig/torso.png": {
+      "bytes": 51305,
+      "sha256": "292d8b6b148d46b581920c5e5d99ff7ee6635d86754d29e7e86508b8f61fdf2a"
     },
     "transitions/film.png": {
       "bytes": 2247546,

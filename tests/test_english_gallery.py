@@ -27,8 +27,8 @@ class EnglishGalleryTests(unittest.TestCase):
             decoded=module.decode(path,normalize=True)
             self.assertEqual(decoded.shape,(2,1280,720,3))
 
-    def test_all_five_suites_have_english_type_and_labels(self):
-        self.assertEqual(len(SUITES),5)
+    def test_all_seven_suites_have_english_type_and_labels(self):
+        self.assertEqual(len(SUITES),7)
         keys=('teaser','teaser_sub','teaser_bottom','replay','first','last','next','footer','caption')
         for s in SUITES:
             art,title,transition=resolve_design(s.name,'en')

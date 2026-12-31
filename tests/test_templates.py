@@ -27,7 +27,8 @@ class TemplateTests(unittest.TestCase):
     def test_builtin_templates_use_valid_runtime_choices_without_binding_top_k(self):
         from volleymole.design_suites import resolve_design
         from volleymole.replay_stage import validate_arguments
-        self.assertEqual(len(list(BUILTINS.glob('*.json'))), 5)
+        self.assertEqual({path.stem for path in BUILTINS.glob('*.json')},
+                         {'matchday','atelier','sumi','aurora','archive','sunlit','kinetic','side-out'})
         for path in BUILTINS.glob('*.json'):
             parser = argument_parser()
             args = parser.parse_args(['--video', 'match.mp4', '--template', path.stem])

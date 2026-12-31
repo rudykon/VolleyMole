@@ -15,7 +15,11 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+from volleymole.common import save_json
+from volleymole.model_catalog import (CATALOG, PANNS_BASELINE, PANNS_EXPORT_PREFIX, installed_model_id,
+                                     original_model_directory)
 
+BASELINE_ID = PANNS_BASELINE
 CHECKPOINT_NAME = 'Cnn14_DecisionLevelMax_mAP=0.385.pth'
 CHECKPOINT_URL = ('https://zenodo.org/records/3987831/files/'
                   'Cnn14_DecisionLevelMax_mAP%3D0.385.pth?download=1')
@@ -55,19 +59,24 @@ def download_verified(url, path, sha256, no_proxy=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory', type=Path, default=ROOT / 'models/audio')
+    parser.add_argument('--directory', type=Path, help='原版 PANNs 导出目录，默认使用原版模型目录下的基线模型 ID')
     parser.add_argument('--checkpoint', type=Path, help='Use an existing exact published checkpoint (still hash checked)')
     parser.add_argument('--checkpoint-source', help='Record the retrieval URL when an existing checkpoint came from a mirror')
     parser.add_argument('--labels-csv', type=Path, help='Use an existing exact official AudioSet CSV (still hash checked)')
     parser.add_argument('--no-proxy', action='store_true', help='Use direct network access when the configured proxy is unavailable')
     parser.add_argument('--verify-audio', type=Path, help='Verify variable-length export on a real local audio recording')
     args = parser.parse_args()
-    args.directory.mkdir(parents=True, exist_ok=True)
-    checkpoint = args.checkpoint or download_verified(CHECKPOINT_URL, args.directory / CHECKPOINT_NAME,
+    # Retain the original download cache; named exports live in their own directory.
+    original = original_model_directory(ROOT)
+    source_dir = args.directory or original / 'audio'
+    output_dir = args.directory or (original / CATALOG[BASELINE_ID]['path']).parent
+    source_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint = args.checkpoint or download_verified(CHECKPOINT_URL, source_dir / CHECKPOINT_NAME,
                                                       CHECKPOINT_SHA256, args.no_proxy)
     if digest(checkpoint) != CHECKPOINT_SHA256 or digest(checkpoint, 'md5') != CHECKPOINT_MD5:
         raise ValueError('Checkpoint differs from the published PANNs Cnn14_DecisionLevelMax weights')
-    csv_path = args.labels_csv or download_verified(LABELS_URL, args.directory / 'class_labels_indices.csv',
+    csv_path = args.labels_csv or download_verified(LABELS_URL, source_dir / 'class_labels_indices.csv',
                                                    LABELS_SHA256, args.no_proxy)
     if digest(csv_path) != LABELS_SHA256:
         raise ValueError('AudioSet class order CSV differs from the pinned official file')
@@ -84,9 +93,9 @@ def main():
     model = PannsCnn14Sed().eval()
     model.load_state_dict(state['model'], strict=True)
     scripted = torch.jit.script(model)
-    stem = args.directory / 'panns_cnn14_sed'
+    stem = output_dir / BASELINE_ID
     label_path = stem.with_suffix('.labels.json')
-    label_path.write_text(json.dumps(labels, ensure_ascii=False, indent=2) + '\n')
+    save_json(label_path, labels)
     provenance = {
         'model': 'PANNs Cnn14_DecisionLevelMax', 'checkpoint_url': CHECKPOINT_URL,
         'retrieved_from': args.checkpoint_source or (str(checkpoint) if args.checkpoint else CHECKPOINT_URL),
@@ -109,16 +118,24 @@ def main():
         'installed_at_utc': datetime.now(timezone.utc).isoformat(),
     }
     model_path = stem.with_suffix('.pt')
-    temp_model = model_path.with_suffix('.pt.tmp')
-    torch.jit.save(scripted, str(temp_model), _extra_files={'provenance.json': json.dumps(provenance)})
-    provenance['export_sha256'] = digest(temp_model)
+    # Re-exporting changes the embedded timestamp and would detach existing calibrated thresholds.
+    current_id = installed_model_id('crowd-reaction', model_path, digest(model_path)) if model_path.is_file() else None
+    if current_id == BASELINE_ID or (current_id and current_id.startswith(PANNS_EXPORT_PREFIX)):
+        export = model_path
+    else:
+        export = model_path.with_suffix('.pt.tmp')
+        torch.jit.save(scripted, str(export), _extra_files={'provenance.json': json.dumps(provenance)})
+    provenance['export_sha256'] = digest(export)
+    export_id = (BASELINE_ID if provenance['export_sha256'] == CATALOG[BASELINE_ID]['sha256']
+                 else PANNS_EXPORT_PREFIX + provenance['export_sha256'][:12])
+    provenance['model_id'] = export_id
     if args.verify_audio:
         import numpy as np
         from volleymole.audio_events import decode_audio, LocalSoundDetector
         audio = decode_audio({'has_audio': True, 'path': str(args.verify_audio)})
         if audio is None or len(audio) < 32000:
             raise ValueError('Verification requires at least one second of real audio')
-        detector = LocalSoundDetector(temp_model, labels)
+        detector = LocalSoundDetector(export, labels)
         checks = []
         for seconds in (0.08, 0.32, 1.25, 2.73, 5.0, len(audio) / 32000):
             sample = audio[:min(round(seconds * 32000), len(audio))]
@@ -135,11 +152,12 @@ def main():
                            'script_eager_max_abs_error': error})
         provenance['real_audio_verification'] = {'path': str(args.verify_audio),
             'sha256': digest(args.verify_audio), 'purpose': 'export and timing protocol only; not accuracy', 'checks': checks}
-    stem.with_suffix('.manifest.json').write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + '\n')
+    save_json(stem.with_suffix('.manifest.json'), provenance)
     # Publish the model last so automatic discovery never observes an export
     # while its requested real-audio verification is still pending.
-    temp_model.replace(model_path)
-    print(json.dumps({'model': str(model_path), 'labels': str(label_path),
+    if export != model_path:
+        export.replace(model_path)
+    print(json.dumps({'model_id': export_id, 'model': str(model_path), 'labels': str(label_path),
                       'manifest': str(stem.with_suffix('.manifest.json')), 'sha256': provenance['export_sha256']}, indent=2))
 
 

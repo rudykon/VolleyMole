@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
 from volleymole.action_spotting import CLASSES, FEATURE_DIM, LocalActionSpotter, file_hash, proposals
 from volleymole.common import probe, save_json
+from volleymole.model_catalog import model_id_for_hash, optional_model_path
+from volleymole.models import ModelRegistry
 from volleymole.video import decode
 
 
@@ -39,16 +41,24 @@ def export(args):
     source = probe(args.video)
     source_hash = file_hash(args.video)
     checkpoint_hash = file_hash(args.checkpoint)
-    model_manifest_path = args.checkpoint.with_suffix('.manifest.json')
-    model_manifest = json.loads(model_manifest_path.read_text())
-    if model_manifest['checkpoint_sha256'] != checkpoint_hash:
-        raise ValueError('Frozen action checkpoint changed')
+    bundle = getattr(args, 'bundle_registry', None)
+    if bundle:
+        entry = bundle.verify(['rally_sequence'])['rally_sequence']
+        if Path(entry['path']) != args.checkpoint or entry['sha256'] != checkpoint_hash:
+            raise ValueError('Four-model action expert changed')
+        model_info = {'id':entry['model_id'], 'manifest_sha256':file_hash(bundle.directory/'manifest.json')}
+    else:
+        model_manifest_path = args.checkpoint.with_suffix('.manifest.json')
+        model_manifest = json.loads(model_manifest_path.read_text())
+        if model_manifest['checkpoint_sha256'] != checkpoint_hash:
+            raise ValueError('Frozen action checkpoint changed')
+        model_info = {'id':model_id_for_hash('action-spotting',checkpoint_hash),
+                      'manifest_sha256':file_hash(model_manifest_path),'backbone_sha256':model_manifest['backbone_sha256']}
     result = {'schema_version':1,
         'source':{'sha256':source_hash, 'duration_sec':source['duration_sec'],
                   'container_start_sec':source['start_sec'], 'time_basis':'source_relative_to_container_start',
                   'nominal_fps':source['nominal_fps'], 'average_fps':source['average_fps']},
-        'model':{'sha256':checkpoint_hash, 'manifest_sha256':file_hash(model_manifest_path),
-                 'backbone_sha256':model_manifest['backbone_sha256']},
+        'model':{'role':'action-spotting', 'sha256':checkpoint_hash, **model_info},
         'status':'partial', 'events':[], 'covered_start_sec':None, 'covered_end_sec':None,
         'processed_frames':0, 'finalized_frames':0, 'sampling_fps':25,
         'uncertainty':'Local visual predictions are hypotheses, not confirmed contacts, successes or points.',
@@ -65,10 +75,17 @@ def export(args):
         return finish('unsupported', 'The trained action model requires verified 25 FPS source video.')
     if time.monotonic() >= deadline:
         return finish('partial', 'Time budget exhausted during source verification.')
-    adapter = LocalActionSpotter(args.checkpoint, args.backbone, args.device)
-    result['model']['feature_compute_policy'] = adapter.backbone.compute_policy
-    window, stride = adapter.config['window'], adapter.config['stride']
-    if not 0 < stride <= window or adapter.config['fps'] != 25:
+    if bundle:
+        from volleymole.rally_experts import RallyExperts
+        experts = RallyExperts.from_checkpoint(args.checkpoint, args.device)
+        encoder, head, config = experts.event_encoder, experts.event_head, experts.inference
+        result['model']['backbone_sha256'] = encoder.sha256
+    else:
+        adapter = LocalActionSpotter(args.checkpoint, args.backbone, args.device)
+        encoder, head, config = adapter.backbone, adapter.head, adapter.config
+    result['model']['feature_compute_policy'] = encoder.compute_policy
+    window, stride = config['window'], config['stride']
+    if not 0 < stride <= window or config['fps'] != 25:
         raise ValueError('Unsupported frozen temporal inference configuration')
     # Per-frame storage: float16 features, float64 time, int64 PTS, two int32
     # time-base values, float32 six-class logit sum, uint16 overlap count.
@@ -98,7 +115,7 @@ def export(args):
         def score_window(start, end):
             nonlocal next_start, last_end
             tensor = torch.as_tensor(np.asarray(features[start:end], dtype=np.float32), device=args.device)[None]
-            values = adapter.head(tensor).squeeze(0).cpu().numpy()
+            values = head(tensor).squeeze(0).cpu().numpy()
             sums[start:end] += values; counts[start:end] += 1
             next_start = start+stride; last_end = end
 
@@ -109,7 +126,7 @@ def export(args):
             if time.monotonic() >= deadline:
                 stopped = 'Time budget exhausted before the next CNN batch.'
                 return
-            values = adapter.backbone.encode(pending, args.feature_batch)
+            values = encoder.encode(pending, args.feature_batch)
             end = encoded+len(values)
             features[encoded:end] = values
             for i, clock in enumerate(pending_clocks, encoded):
@@ -170,7 +187,7 @@ def export(args):
         if finalized and np.all(counts[:finalized] > 0):
             logits = np.asarray(sums[:finalized], dtype=np.float64)/np.asarray(counts[:finalized])[:, None]
             probabilities = (1/(1+np.exp(-np.clip(logits, -50, 50)))).astype(np.float32)
-            rows = proposals(probabilities, times[:finalized], adapter.config['threshold'], adapter.config['nms_sec'])
+            rows = proposals(probabilities, times[:finalized], config['threshold'], config['nms_sec'])
             result['events'] = [{**row, 'observation_status':'candidate',
                 'source_time_sec':row['time_sec'], 'source_frame_index':row['frame_index'],
                 'source_pts':int(pts[row['frame_index']]), 'source_time_base':bases[row['frame_index']].tolist(),
@@ -186,8 +203,9 @@ def export(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('video', type=Path)
-    parser.add_argument('--checkpoint', type=Path, default=Path('models/actions/vnl_resnet18_gru.pt'))
-    parser.add_argument('--backbone', type=Path, default=Path('models/actions/resnet18-f37072fd.pth'))
+    parser.add_argument('--models', type=Path, help='模型目录，默认使用本工作区当前版本')
+    parser.add_argument('--checkpoint', type=Path, help='显式选用独立的动作时间定位权重')
+    parser.add_argument('--backbone', type=Path, help='独立动作权重对应的冻结 ImageNet ResNet18')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--cache', type=Path, default=Path('runs/action_accuracy/export_cache'))
     parser.add_argument('--device', default='cuda:3')
@@ -195,6 +213,18 @@ def main():
     parser.add_argument('--max-cache-mib', type=float, default=2048)
     parser.add_argument('--feature-batch', type=int, default=64)
     args = parser.parse_args()
+    args.bundle_registry = None
+    if args.checkpoint is None:
+        registry = ModelRegistry(args.models)
+        if registry.consolidated:
+            from volleymole.rally_experts import MODEL_ID
+            if registry.entries['rally_sequence']['model_id'] != MODEL_ID or args.backbone:
+                parser.error('独立动作导出需要四模型的 ResNet18 时序专家，底座包含在时序权重中')
+            args.bundle_registry = registry
+            args.checkpoint = registry.target('rally_sequence')
+        else:
+            args.checkpoint = optional_model_path(registry.directory, 'action-spotting')
+    args.backbone = args.backbone or args.checkpoint.with_name('resnet18-f37072fd.pth')
     if (any(not math.isfinite(v) or v <= 0 for v in (args.total_timeout, args.max_cache_mib))
             or not 1 <= args.feature_batch <= 128):
         parser.error('Finite positive budgets and a bounded feature batch are required')

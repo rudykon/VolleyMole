@@ -38,6 +38,55 @@ def frame_at(video,seconds,width=720):
     return pixels
 
 
+def check_venue_media(report, decision):
+    """Compare decoded plates and glyphs in both the segment and the assembled film."""
+    from . import side_out
+    side_out.validate_plan(report, decision)
+    width, height = report_dimensions(report)
+    sources = side_out.checked_sources(report['segments'])
+    results, inserts = [], []
+    for seg in report['segments']:
+        if seg['kind'] not in ('transition','intro','stinger'):
+            continue
+        is_card = seg['kind'] == 'transition'
+        motion = side_out.title_motion(seg, width, height) if is_card else None
+        frames = (16, 46, 75) if is_card else tuple(round(seg['output_frames'] * t) for t in (.17,.52,.85))
+        samples = []
+        for frame in frames:
+            # Seek inside the interval just before this one-based presentation timestamp.
+            relative = (frame-1.25)/30
+            expected = frame_at(sources[seg['plate']], relative)
+            if motion:
+                layer = np.asarray(motion.frame(side_out.title_frame(frame)))
+                scaled = cv2.resize(layer, (720,round(motion.height*720/width)), interpolation=cv2.INTER_AREA)
+                top = (1280-len(scaled))//2
+                region = expected[top:top+len(scaled)]
+                alpha = scaled[:,:,3:4].astype('f')/255
+                region[:] = scaled[:,:,2::-1]*alpha + region*(1-alpha)
+                solid = cv2.erode((scaled[:,:,3]>=250).astype('uint8'), np.ones((3,3),'uint8')).astype(bool)
+                # Require a visible title in addition to the separate yellow rank badge.
+                solid[:round(1280*.413)-top] = False
+                if solid.sum() < 64:
+                    raise ValueError('场馆排名卡的可读文字区域不足')
+            errors, glyphs = {}, {}
+            for name, path, offset in (('individual',seg['path'],0), ('compilation',report['output'],seg['timeline_start_sec'])):
+                pixels = frame_at(path, offset+relative)
+                delta = cv2.absdiff(pixels, expected)
+                errors[name] = float(delta.mean())
+                if motion:
+                    glyphs[name] = float(delta[top:top+len(scaled)][solid].mean())
+            if max(errors.values())>5 or max(glyphs.values(), default=0)>18:
+                raise ValueError(f'场馆片段或动态标题与原始镜头不符 {seg["index"]} / {frame} {errors} {glyphs}')
+            samples.append({'frame':frame,'pixel_mean_absolute_error':errors,'title_mean_absolute_error':glyphs})
+        row = {'kind':seg['kind'], 'plate':seg['plate'], 'duration_sec':seg['duration_sec'], 'samples':samples}
+        if is_card:
+            results.append({**row,'rank':seg['next_rank'],'rank_label':seg['rank_label'],
+                            'display_title':seg['display_title'],'title_hold_sec':seg['title_hold_sec']})
+        else:
+            inserts.append(row)
+    return results, inserts
+
+
 def check(directory):
     report=read_json(directory/'render_report_lively.json')
     output_width,_=report_dimensions(report)
@@ -46,12 +95,12 @@ def check(directory):
     design_suite=report.get('design_suite','custom')
     decision=read_json(directory/'edit_decision.json')
     from .font_support import validate_render_fonts
-    font_validation=validate_render_fonts(decision,report['font_path'],'lively',title_template)
+    font_validation=validate_render_fonts(decision,report['font_path'],'lively',title_template,design_suite)
     manifest=read_json(directory/'match_manifest.json')
     by_rank={item['rank']:item for item in decision['selected']}
     top_k=len(by_rank)
-    results=[]
-    for segment in report['segments']:
+    results, inserts = check_venue_media(report,decision) if design_suite=='side-out' else ([], [])
+    for segment in (() if design_suite=='side-out' else report['segments']):
         if segment['kind']!='transition':continue
         label=rank_label(segment['next_rank'],top_k,title_template,decision.get('collection','highlights'))
         if segment['rank_label']!=label:raise ValueError('转场名次标识不正确')
@@ -155,6 +204,7 @@ def check(directory):
     save_json(directory/'title_card_readability.json',{'status':'passed','font_validation':font_validation,'art_theme':art_theme,'title_template':title_template,'design_suite':design_suite,
         'method':'Compare cards, opaque title glyphs, rank templates, and transparent title regions against original source camera crops',
         'results':results,'header_results':header_results,'replay_overlay_checks':replay_overlay_checks,
+        **({'venue_inserts':inserts} if inserts else {}),
         'live_background_results':live_background_results})
     print('转场、名次和回放提示检查通过；正常回合与回放顶部显示真实比赛画面，无黑底标题栏')
 

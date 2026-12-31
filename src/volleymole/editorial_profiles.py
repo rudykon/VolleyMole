@@ -12,7 +12,7 @@ SUMI_TYPOGRAPHY = {
 
 NARRATION_DEFAULTS = {
     'enabled': True, 'profile': 'passionate_humorous', 'backend': 'qwen3_local',
-    'speaker': 'Dylan', 'language': 'Chinese', 'rms_db': -18.5,
+    'speaker': 'Vivian', 'delivery': 'courtside', 'language': 'Chinese', 'rms_db': -18.5,
     'action_rms_db': -17.5, 'duck_db': -10, 'max_tempo': 1.08, 'gap_sec': .12,
 }
 PHASES = ('intro', 'title', 'setup', 'action', 'replay')
@@ -31,6 +31,29 @@ PERFORMANCE = {
         'action': '诙谐生动的球场解说，前半句跟着动作走，转折处惊讶，最后抖包袱，带笑意。',
         'replay': '像朋友之间善意打趣，铺垫自然，包袱前停半拍，最后有会心一笑的感觉。',
     },
+}
+
+COURTSIDE = {
+    'highlights': {
+        'intro': '开场就把观众带到球场，明亮有冲劲，语速偏快，句尾上扬。',
+        'title': '快速报出排名，短暂停顿，抬高音调重读球名，收尾干脆。',
+        'setup': '中音起句，跟着来球快速连读，尾音轻轻上挑，给下一句蓄势。',
+        'action': '语速快，一口气紧跟球路，激情澎湃，动作瞬间惊喜地拔高音调，重音短促有力。',
+        'replay': '语速稍收，带着兴奋和笑意回味，重读刚才最不可思议的细节，句尾自然落下。',
+    },
+    'bloopers': {
+        'intro': '带笑开场，语速轻快，音调跳跃，像招呼球友来看热闹。',
+        'title': '轻快报出排名，停一拍，再带着笑意揭晓球名。',
+        'setup': '先一本正经地快速跟球，后半句轻轻扬起，带点憋笑的期待。',
+        'action': '活泼诙谐，快速跟上动作，意外发生时突然扬起音调，包袱前停半拍，笑着落下最后几个字。',
+        'replay': '放松一点，像在跟球友开玩笑，包袱前停半拍，带着笑意轻巧收尾。',
+    },
+}
+
+# A small pitch-preserving adjustment, applied once together with window fitting.
+COURTSIDE_TEMPO = {
+    'highlights': {'intro': 1.04, 'title': 1.04, 'setup': 1.03, 'action': 1.07},
+    'bloopers': {'intro': 1.04, 'title': 1.03, 'setup': 1.03, 'action': 1.04},
 }
 
 
@@ -57,6 +80,8 @@ def validate_narration(value):
         raise ValueError('narration.enabled 必须为布尔值')
     if 'speaker' in value and value['speaker'] not in ('Dylan', 'Uncle_Fu', 'Vivian', 'Serena', 'Eric'):
         raise ValueError('narration.speaker 不是支持的中文预置音色')
+    if 'delivery' in value and value['delivery'] not in ('courtside', 'standard'):
+        raise ValueError('narration.delivery 只支持 courtside 或 standard')
     for key,low,high in (('rms_db',-36,-14),('action_rms_db',-36,-14),
                          ('duck_db',-12,0),('max_tempo',1,1.08),('gap_sec',.08,1)):
         if key in value and (type(value[key]) not in (int,float)
@@ -69,9 +94,15 @@ def narration_settings(value=None):
     return {**NARRATION_DEFAULTS, **validate_narration({} if value is None else value)}
 
 
-def performance_direction(collection, phase, extra=''):
+def performance_direction(collection, phase, extra='', *, delivery='courtside'):
     if collection not in PERFORMANCE or phase not in PHASES:
         raise ValueError('未知榜单或解说环节')
+    if delivery == 'courtside':
+        return ('普通话体育直播，' + COURTSIDE[collection][phase]
+                + extra + '吐字清晰，停顿短，不拖音。只读文案。')
+    if delivery != 'standard':
+        raise ValueError('未知解说节奏')
+    # Keep the original directions byte-for-byte for reviewed plans and cached audio.
     return ('用清晰自然的普通话，像现场解说和熟悉的球友一起看比赛。'
             + PERFORMANCE[collection][phase] + extra
             + '语速适中、吐字完整。只朗读文案，不额外加词；有强弱和停顿，不全程喊叫。')

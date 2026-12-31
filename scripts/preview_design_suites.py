@@ -1,4 +1,4 @@
-"""Five complete identities, bilingual galleries and real presentation samples."""
+"""Seven animated identities, bilingual galleries and real presentation samples."""
 import argparse
 from html import escape
 from pathlib import Path
@@ -27,7 +27,7 @@ def select_gallery_language(page,language):
     page=page.replace(f'<article data-language="{language}" hidden>',f'<article data-language="{language}">')
     if language=='en':
         page=page.replace('让好球，<br>被好好看见。','Every rally.<br>Worth another look.')
-        page=page.replace('每套包含中文和英文版本。','本页展示五套英文版本，含英文标题、名次、角标与回放提示。')
+        page=page.replace('每套包含中文和英文版本。','本页展示全部英文版本，含英文标题、名次、角标与回放提示。')
         for suite in SUITES:page=page.replace(f'<h2>{escape(suite.label)}</h2>',f'<h2>{escape(suite.collection)}</h2>')
     return page
 
@@ -39,8 +39,10 @@ def main(argv=None):
     parser.add_argument('--quality',choices=QUALITY_IDS,default=DEFAULT_QUALITY,help='样片画质，默认 1080p')
     parser.add_argument('--reference-run',type=Path,help='可选：已有完整运行目录，复用其证据制作九秒样片')
     parser.add_argument('--source',type=Path,help='原片移动后的路径；必须与记录 SHA-256 一致')
-    parser.add_argument('--refresh-web-previews',action='store_true',help='同时更新应用内的五张风格预览')
+    parser.add_argument('--suites',nargs='+',choices=[s.name for s in SUITES],help='可选：只渲染指定的设计套装，默认全部渲染')
+    parser.add_argument('--refresh-web-previews',action='store_true',help='同时更新应用内的风格预览')
     args=parser.parse_args(argv)
+    selected_suites=[s for s in SUITES if not args.suites or s.name in args.suites]
     q=get_quality(args.quality)
     languages=('zh','en') if args.language=='both' else (args.language,)
     if args.source and not args.reference_run:parser.error('--source 需要 --reference-run')
@@ -67,7 +69,7 @@ def main(argv=None):
         item['clip_end_sec']=min(item['clip_end_sec'],start+2)
         if item['clip_end_sec']-item['clip_start_sec']<1:raise ValueError('预览至少需要一秒源素材')
     rows=[];sections=[]
-    for s in SUITES:
+    for s in selected_suites:
         cards=[]
         for language in languages:
             started=time.perf_counter()
@@ -147,13 +149,16 @@ def main(argv=None):
             print(row,flush=True)
         swatches=''.join(f'<i style="background:rgb{color}"></i>' for color in (s.ink,s.paper,s.accent,s.secondary))
         notes=SUITE_NOTES[s.name]
-        sections.append(f'<section id="{s.name}"><div class="info"><span class="index">0{len(sections)+1} / {escape(s.collection)}</span><h2>{escape(s.label)}</h2><p class="lead">{notes[0]}</p><div class="swatches">{swatches}</div><p>{notes[1]}</p><div class="tags"><span>{notes[2]}</span><span>中 / EN</span><span>{q.width} × {q.height}</span></div><code>--design-suite {s.name}</code></div><div class="visual">'+''.join(cards)+'</div></section>')
+        sections.append(f'<section id="{s.name}"><div class="info"><span class="index">{len(sections)+1:02d} / {escape(s.collection)}</span><h2>{escape(s.label)}</h2><p class="lead">{notes[0]}</p><div class="swatches">{swatches}</div><p>{notes[1]}</p><div class="tags"><span>{notes[2]}</span><span>中 / EN</span><span>{q.width} × {q.height}</span></div><code>--design-suite {s.name}</code></div><div class="visual">'+''.join(cards)+'</div></section>')
     # Contact sheet and application thumbnails come from the actual renderer.
     from PIL import Image
-    overview=Image.new('RGB',(1500,548),(235,235,237))
-    for index,s in enumerate(SUITES):
+    cols=min(5,len(selected_suites))
+    rows_count=(len(selected_suites)+cols-1)//cols
+    overview=Image.new('RGB',(cols*300,rows_count*548),(235,235,237))
+    for index,s in enumerate(selected_suites):
+        r_idx,c_idx=divmod(index,cols)
         with Image.open(args.output/f'{s.name}-{languages[0]}/card.png') as card:
-            overview.paste(card.resize((288,512),Image.Resampling.LANCZOS),(index*300+6,18))
+            overview.paste(card.resize((288,512),Image.Resampling.LANCZOS),(c_idx*300+6,r_idx*548+18))
         if args.refresh_web_previews:
             preview_item={'rank':1,'title':'长回合起跳对抗与防守站位'}
             image=SuiteCard(preview_item,lively_title(preview_item,s.template()),5,s.name).image()

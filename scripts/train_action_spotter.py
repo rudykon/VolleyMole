@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
 from volleymole.action_spotting import (BACKBONE_URL, CLASSES, FEATURE_DIM, FEATURE_VERSION,
     FrozenRGB, TemporalHead, dense_probabilities, file_hash, proposals, soft_targets)
+from volleymole.model_catalog import model_id_for_hash, optional_model_path, original_model_directory
 
 spec = importlib.util.spec_from_file_location('original_action_evaluator', ROOT/'scripts/evaluate_volleyball_actions.py')
 evaluator = importlib.util.module_from_spec(spec)
@@ -283,6 +284,7 @@ def evaluate(args):
         'complete':True, 'expected_clips':len(rows), 'completed_clips':len(rows), 'failures':[],
         'matches':split['original_matches'], 'manifest_sha256':split['manifest_sha256'],
         'original_annotation_sha256':split['original_split_sha256'], 'model_sha256':adapter.sha256,
+        'model_id':model_id_for_hash('action-spotting',adapter.sha256),
         'inference':adapter.config, 'configuration_frozen_at_utc':model_manifest['created_at_utc'],
         'new_annotations_created':False, 'test_labels_used_for_training_or_selection':False,
         'predictions':predictions, 'elapsed_sec':time.monotonic()-began,
@@ -291,17 +293,38 @@ def evaluate(args):
     print(json.dumps({'complete':True, 'metrics':scores, 'elapsed_sec':time.monotonic()-began}), flush=True)
 
 
+def resolve_standalone_weights(args):
+    filename = 'resnet18-f37072fd.pth'
+    if args.backbone is None and getattr(args, 'checkpoint', None) is not None:
+        companion = args.checkpoint.with_name(filename)
+        if companion.is_file():
+            args.backbone = companion
+    if args.backbone is not None and (args.command == 'train' or args.checkpoint is not None):
+        return
+    # A deployed shared-expert model does not have a standalone ResNet checkpoint beside it.
+    # Keep training/evaluation usable with the retained original, including older model directories.
+    installed = optional_model_path(None, 'action-spotting')
+    original = original_model_directory(ROOT)
+    retained = optional_model_path(original, 'action-spotting')
+    if args.command == 'evaluate' and args.checkpoint is None:
+        args.checkpoint = installed if installed.is_file() else retained
+    if args.backbone is None:
+        candidates = [installed.with_name(filename), retained.with_name(filename)]
+        candidates.append(original / 'actions' / filename)
+        args.backbone = next((path for path in candidates if path.is_file()), candidates[0])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', default='cuda:3')
-    parser.add_argument('--backbone', type=Path, default=Path('models/actions/resnet18-f37072fd.pth'))
+    parser.add_argument('--backbone', type=Path, help='Explicit standalone torchvision ImageNet ResNet18 weights.')
     parser.add_argument('--cache', type=Path, default=Path('runs/action_accuracy/features'))
     parser.add_argument('--feature-batch', type=int, default=64)
     commands = parser.add_subparsers(dest='command', required=True)
     train_parser = commands.add_parser('train')
     train_parser.add_argument('--train-manifest', type=Path, required=True)
     train_parser.add_argument('--val-manifest', type=Path, required=True)
-    train_parser.add_argument('--output', type=Path, default=Path('models/actions/vnl_resnet18_gru.pt'))
+    train_parser.add_argument('--output', type=Path, default=Path('runs/action_accuracy/training/action-spotting-resnet18-bigru.pt'))
     train_parser.add_argument('--report', type=Path, default=Path('runs/action_accuracy/local_training.json'))
     train_parser.add_argument('--epochs', type=int, default=60)
     train_parser.add_argument('--patience', type=int, default=12)
@@ -311,7 +334,7 @@ def main():
     eval_parser = commands.add_parser('evaluate')
     eval_parser.add_argument('--manifest', type=Path, required=True)
     eval_parser.add_argument('--split', choices=('val', 'test'), required=True)
-    eval_parser.add_argument('--checkpoint', type=Path, default=Path('models/actions/vnl_resnet18_gru.pt'))
+    eval_parser.add_argument('--checkpoint', type=Path, help='Explicit standalone BiGRU checkpoint.')
     eval_parser.add_argument('--report', type=Path, required=True)
     eval_parser.add_argument('--exclude-manifest', type=Path)
     args = parser.parse_args()
@@ -320,6 +343,7 @@ def main():
     if args.command == 'train' and (args.epochs <= 0 or args.patience <= 0 or args.batch_size <= 0
             or not math.isfinite(args.learning_rate) or args.learning_rate <= 0):
         parser.error('Training schedule must be finite and positive')
+    resolve_standalone_weights(args)
     torch.set_num_threads(4); cv2.setNumThreads(1)
     if args.device.startswith('cuda'):
         torch.cuda.set_device(args.device)

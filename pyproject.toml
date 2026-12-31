@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "volleymole"
-version = "0.3.0"
-description = "PTS-based, resumable volleyball top-five/top-ten editing"
+version = "0.4.0"
+description = "Local-first volleyball highlight editing with rally detection, ball tracking and replay graphics"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

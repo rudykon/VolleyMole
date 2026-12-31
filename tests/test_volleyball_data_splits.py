@@ -56,10 +56,32 @@ class VolleyballSplitTests(unittest.TestCase):
             expected = old.read_bytes()
             for split in ('train_adaptation', 'val_development', 'test_final_sealed'):
                 prepared = mod.prepare_layout(root, split)
-                self.assertEqual((prepared/'raw').resolve(), (root/'raw').resolve())
-                self.assertEqual((prepared/'videos').resolve(), (root/'videos').resolve())
+                for name in ('raw', 'videos'):
+                    self.assertTrue((prepared/name).is_dir())
+                    self.assertFalse((prepared/name).is_symlink())
+                    self.assertFalse((prepared/name).samefile(root/name))
             self.assertEqual(old.read_bytes(), expected)
             with self.assertRaises(ValueError): mod.prepare_layout(root, '../escape')
+
+    def test_prepared_split_contains_only_selected_regular_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prepared = mod.prepare_layout(root, 'train')
+            files = ['raw/labels.json', 'raw/frames/000000.jpg', 'videos/clip.mp4']
+            for name in files + ['raw/unselected/other.jpg']:
+                (root/name).parent.mkdir(exist_ok=True)
+                (root/name).write_bytes(name.encode())
+            manifest = {'original_annotation_files': [{'path': files[0]}],
+                        'samples': [{'frame_directory':'raw/frames', 'frames':1, 'derived_video':files[2]}]}
+            for _ in range(2):
+                mod.populate_layout(root, prepared, manifest)
+            for name in files:
+                self.assertEqual((prepared/name).read_bytes(), name.encode())
+            self.assertFalse(any(p.is_symlink() for p in prepared.rglob('*')))
+            self.assertFalse((prepared/'raw/unselected').exists())
+            manifest['samples'][0]['derived_video'] = 'videos/../raw/labels.json'
+            with self.assertRaises(ValueError):
+                mod.populate_layout(root, prepared, manifest)
 
     def test_encoding_cannot_upsample_drop_duplicate_frames_or_add_audio(self):
         source = {'streams': [{'codec_type': 'video', 'nb_frames': '50', 'r_frame_rate': '25/1',

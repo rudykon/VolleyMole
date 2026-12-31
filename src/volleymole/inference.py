@@ -6,12 +6,12 @@ import os
 from pathlib import Path
 import time
 
-from .common import identity, save_json
+from .common import digest, identity, save_json
 from .models import ModelRegistry
 from .video import chunks, decode
 from .detectors import Detector, resolve_device
 from .telemetry import UsageMonitor
-from .gpu_stages import parse_devices
+from .gpu_stages import DEVICES_HELP, parse_devices
 
 
 def analytics(args, registry, device):
@@ -75,7 +75,7 @@ def argument_parser():
     parser.add_argument('--models', type=Path)
     parser.add_argument('--device', default='auto')
     parser.add_argument('--devices', type=parse_devices,
-                        help='四卡共享推理：cuda:0,cuda:1,cuda:2,cuda:3（状态/动作/人物/球轨迹）')
+                        help=DEVICES_HELP)
     parser.add_argument('--max-frames', type=int, help='smoke test only; never accepted as a full-match cache')
     parser.add_argument('--event-frame-cache', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--event-frame-fps', type=float, default=8, help=argparse.SUPPRESS)
@@ -104,22 +104,49 @@ def main(argv=None):
     os.environ.setdefault('HF_HUB_OFFLINE','1')
     import torch
     torch.set_num_threads(4)
+    registry = ModelRegistry(args.models)
+    consolidated = getattr(registry, 'consolidated', None)
+    if consolidated:
+        from .consolidated_inference import check_shared_options
+        try:
+            check_shared_options(args.kind, args.devices, args.pipeline_depth, args.auxiliary_device, args.vball_engine, args.half)
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.devices:
         args.devices = [resolve_device(d) for d in args.devices]
     device = args.devices[0] if args.devices else resolve_device(args.device)
-    registry = ModelRegistry(args.models)
-    from .shared import shared_inference
     with UsageMonitor(args.devices or device) as usage:
-        models = {'analytics':analytics, 'tracking':tracking,
-                  'shared':shared_inference}[args.kind](args,registry,device)
+        if consolidated:
+            from .consolidated_inference import analyze, track_only
+            args.bundle = registry.directory
+            args.device = device
+            slots = ['court_perception'] if args.kind == 'tracking' else ['court_perception', 'rally_sequence']
+            verified = registry.verify(slots)
+            worker = track_only if args.kind == 'tracking' else analyze
+            worker(args, consolidated, args.output, verified)
+            implementation = f'consolidated-{args.kind}-pts-v2'
+        else:
+            from .shared import shared_inference
+            models = {'analytics':analytics, 'tracking':tracking,
+                      'shared':shared_inference}[args.kind](args,registry,device)
+            verified = registry.verify(models) if models else {}
+            implementation = 'independent-decode-phase1'
+            if args.kind == 'shared':
+                implementation = 'shared-pts90-four-gpu-v1' if args.devices else 'shared-pts90-v1'
     save_json(args.output/'telemetry.json', usage.report())
-    save_json(args.output/'provenance.json', {'project':'VolleyMole', 'mode':'package_fresh_inference',
-        'source':identity(args.video), 'models':registry.verify(models) if models else {},
+    artifacts = {}
+    if consolidated and args.kind != 'shared':
+        names = ['detections.jsonl','summary.json'] if args.kind == 'analytics' else ['ball.csv','source_pts.csv','summary.json']
+        artifacts['artifact_sha256'] = {name:digest(args.output/name) for name in names}
+        if args.kind == 'analytics':
+            artifacts['action_evidence_sha256'] = digest(args.output/'action-evidence.json')
+    save_json(args.output/'provenance.json', {'project':'VolleyMole', 'mode':f'consolidated_{args.kind}_models' if consolidated else 'package_fresh_inference',
+        'source':identity(args.video), 'models':verified,
         'parameters':{'device':device, 'devices':args.devices, 'half':args.half, 'max_frames':args.max_frames,
                       'pipeline_depth':args.pipeline_depth,'auxiliary_device':args.auxiliary_device,'vball_engine':args.vball_engine},
         'time_basis':'source PTS minus container start',
-        'implementation': ('shared-pts90-four-gpu-v1' if args.devices else 'shared-pts90-v1')
-                         if args.kind=='shared' else 'independent-decode-phase1'})
+        **({'manifest_sha256':digest(registry.directory/'manifest.json')} if consolidated else {}),
+        'implementation': implementation, **artifacts})
     print(f'{args.kind}: {usage.elapsed:.3f}s on {args.devices or device}', flush=True)
 
 

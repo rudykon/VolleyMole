@@ -13,6 +13,8 @@ import threading
 import time
 import uuid
 
+from ..assets import workspace_directory
+
 ACTIVE = {'queued', 'running', 'cancelling'}
 
 
@@ -125,8 +127,8 @@ class JobManager:
                     env['PYTHONUNBUFFERED']='1'
                     env['VOLLEYMOLE_WORKSPACE']=str(self.workspace)
                     env['VOLLEYMOLE_TEMPLATES']=str(self.workspace/'templates')
-                    if (self.workspace/'data/visual-assets').is_dir():
-                        env.setdefault('VOLLEYMOLE_ASSETS',str(self.workspace/'data/visual-assets'))
+                    if workspace_directory(self.workspace).is_dir():
+                        env.setdefault('VOLLEYMOLE_ASSETS',str(workspace_directory(self.workspace)))
                     env['PYTHONPATH']=str(Path(__file__).resolve().parents[2])+os.pathsep+env.get('PYTHONPATH','')
                     process=self.recovered.pop(job_id,None)
                     if process is None:

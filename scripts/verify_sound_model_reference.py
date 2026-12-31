@@ -14,6 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
+from volleymole.model_catalog import CATALOG, original_model_directory
 REFERENCE_FILES = {
     'models.py': '7f9af440395ace5160bbb51d654a0dc35fb887fbf5edecb12da61ff6efb306d9',
     'pytorch_utils.py': '1464fcfbfc0fe4c55f690f6b39e1c80eeed5de1e7fd1b7fd30334d304de7dbe9',
@@ -27,10 +28,14 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reference-dir', type=Path, default=ROOT/'models/audio/reference')
+    original = original_model_directory(ROOT)
+    baseline = original / CATALOG['crowd-reaction-panns-cnn14-decisionlevelmax']['path']
+    legacy = original / 'audio/panns_cnn14_sed.pt'
+    parser.add_argument('--reference-dir', type=Path, default=original / 'audio/reference')
     parser.add_argument('--dependency-dir', type=Path)
-    parser.add_argument('--checkpoint', type=Path, default=ROOT/'models/audio/Cnn14_DecisionLevelMax_mAP=0.385.pth')
-    parser.add_argument('--model', type=Path, default=ROOT/'models/audio/panns_cnn14_sed.pt')
+    parser.add_argument('--checkpoint', type=Path, default=original / 'audio/Cnn14_DecisionLevelMax_mAP=0.385.pth')
+    parser.add_argument('--model', type=Path, default=baseline if baseline.is_file() or not legacy.is_file() else legacy,
+                        help='PANNs 作者基线 TorchScript 导出，用于与原始作者实现对齐')
     parser.add_argument('--audio', type=Path, nargs='+', required=True)
     parser.add_argument('--output', type=Path, default=ROOT/'runs/public_benchmarks/panns_reference_parity.json')
     args = parser.parse_args()

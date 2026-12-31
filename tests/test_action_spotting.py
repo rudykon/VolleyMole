@@ -3,7 +3,9 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -16,6 +18,37 @@ train = importlib.util.module_from_spec(spec); spec.loader.exec_module(train)
 
 
 class LocalActionTests(unittest.TestCase):
+    def test_standalone_trainer_finds_retained_encoder_beneath_active_deployment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            active = root / 'current' / 'unused-checkpoint.pt'
+            original = root / 'models' / 'actions' / 'vnl_resnet18_gru.pt'
+            original.parent.mkdir(parents=True)
+            original.touch()
+            encoder = original.with_name('resnet18-f37072fd.pth')
+            encoder.touch()
+            args = SimpleNamespace(command='train', backbone=None)
+            with patch.object(train, 'ROOT', root), patch.object(train, 'optional_model_path', side_effect=[active, original]):
+                train.resolve_standalone_weights(args)
+            self.assertEqual(args.backbone, encoder)
+            evaluate = SimpleNamespace(command='evaluate', backbone=None, checkpoint=None)
+            with patch.object(train, 'ROOT', root), patch.object(train, 'optional_model_path', side_effect=[active, original]):
+                train.resolve_standalone_weights(evaluate)
+            self.assertEqual((evaluate.checkpoint, evaluate.backbone), (original, encoder))
+
+    def test_explicit_training_and_evaluation_weights_take_priority(self):
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / 'custom.pt'
+            encoder = checkpoint.with_name('resnet18-f37072fd.pth')
+            encoder.touch()
+            with patch.object(train, 'optional_model_path', side_effect=AssertionError('Unexpected default lookup')):
+                explicit = SimpleNamespace(command='train', backbone=Path('custom-encoder.pth'))
+                train.resolve_standalone_weights(explicit)
+                self.assertEqual(explicit.backbone, Path('custom-encoder.pth'))
+                evaluate = SimpleNamespace(command='evaluate', checkpoint=checkpoint, backbone=None)
+                train.resolve_standalone_weights(evaluate)
+                self.assertEqual((evaluate.checkpoint, evaluate.backbone), (checkpoint, encoder))
+
     def test_soft_targets_preserve_original_and_adjacent_classes(self):
         original = [{'label':'spike', 'frame':10}, {'label':'block', 'frame':11}]
         before = copy.deepcopy(original)

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "side-out",
+  "description": "Side Out · 场馆 4K · 自动匹配十佳球与五大囧，四款转场、动态排名和分榜配乐",
+  "options": {
+    "style": "lively",
+    "design_suite": "side-out",
+    "design_language": "zh",
+    "quality": "2160p",
+    "venue_intro": "auto",
+    "venue_transition": "cycle",
+    "venue_score": "auto",
+    "venue_card_score": "rotate",
+    "venue_mix": "match-game",
+    "venue_replay": "none",
+    "replay_review": "auto",
+    "replays": true,
+    "replay_speed": 0.5
+  },
+  "narration": {
+    "enabled": true,
+    "speaker": "Vivian",
+    "delivery": "courtside"
+  },
+  "audio": {
+    "enabled": false
+  }
+}

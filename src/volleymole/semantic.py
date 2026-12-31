@@ -64,6 +64,14 @@ def candidate_fields(rally, full_evidence=False):
     fields = {**{k:rally[k] for k in ('rally_id', 'start_sec', 'end_sec', 'safe_start_sec', 'safe_end_sec',
                                 'duration_sec', 'actions', 'ball_metrics', 'rule_score')},
             'uncertainty':rally.get('uncertainty',{'note':'No extra fusion audit in this historical candidate.'})}
+    if 'score_components' in rally:
+        fields['score_components'] = rally['score_components']
+    if 'action_events' in rally:
+        actions = rally['action_events']
+        # Prioritize spike hypotheses without sending an unbounded detection log.
+        shown = sorted(actions, key=lambda e: (e['action'] != 'spike', e['start_sec']))[:12]
+        fields['action_events'] = actions if full_evidence else sorted(shown, key=lambda e: e['start_sec'])
+        fields['action_event_count'] = len(actions)
     if 'source_id' in rally:
         fields.update(source_id=rally['source_id'],source_set=rally['source_set'],time_basis='seconds within this set, not whole-match time')
     if full_evidence or 'uncertainty' not in rally:

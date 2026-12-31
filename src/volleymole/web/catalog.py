@@ -15,11 +15,16 @@ COMMANDS = {
     'meme-audio': ('本地配音混音', 'meme_audio', 'argument_parser'),
     'meme-director': ('智能配音导演', 'meme_stage', 'argument_parser'),
     'narrate': ('激情幽默解说', 'narration', 'argument_parser'),
+    'broadcast': ('场馆片头与转场', 'broadcast', 'argument_parser'),
     'models': ('模型管理', 'models', 'argument_parser'),
     'assets': ('视觉素材管理', 'assets', 'argument_parser'),
     'templates': ('模板导入与导出', 'templates', 'argument_parser'),
 }
 LABELS = {
+    'venue_intro':'场馆片头', 'venue_transition':'排名转场', 'venue_score':'片头配乐',
+    'venue_card_score':'转场配乐', 'venue_mix':'片头与转场音量', 'venue_replay':'回放短转场',
+    'movie':'原始成片', 'intro':'固定片头', 'score':'基础配乐（片头）', 'card_score':'排名卡配乐', 'report':'排名卡报告', 'transition':'排名卡转场',
+    'mix_level':'片头与排名卡音量',
     'video':'源视频', 'output':'输出位置', 'input_dir':'多局录像目录', 'date':'比赛日期',
     'top_k':'入选数量', 'collection':'榜单', 'analysis_mode':'分析方式', 'ranker':'排名方式',
     'template':'成片模板', 'design_suite':'视觉套装', 'design_language':'文字语言', 'quality':'输出画质',
@@ -56,7 +61,8 @@ LABELS = {
     'model_path':'本地语音模型目录', 'tts_python':'语音运行环境', 'seed':'语音采样种子',
 }
 GROUPS = {
-    '基础设置': {'video','input_dir','date','top_k','collection','analysis_mode','ranker','output','template','run','kind','manifest','plan','list'},
+    'Side Out · 场馆 4K': {'venue_intro','venue_transition','venue_score','venue_card_score','venue_mix','venue_replay'},
+    '基础设置': {'video','input_dir','date','top_k','collection','analysis_mode','ranker','output','template','run','kind','manifest','plan','list','movie','intro','score','report','transition','card_score','mix_level'},
     '视觉与慢回放': {'style','art_theme','title_template','transition_style','design_suite','design_language','quality','format','font'},
     '计算与缓存': {'device','devices','models','inference_mode','analysis_cache_dir','no_analysis_cache','pipeline_depth','auxiliary_device','vball_engine','preview_scope','preview_workers','render_workers','analytics_cache','tracking_cache','evidence_cache','half','max_frames'},
     '事件与声音': {'analysis_timeout','review_budget_fraction','event_chunk_sec','event_overlap_sec','coarse_fps','review_fps','max_review_sec','semantic_modality','sound_model','sound_labels','sound_thresholds','no_sound_model','sound_device','action_evidence','action_evidence_dir'},
@@ -69,7 +75,9 @@ def parser_for(command):
     if command not in COMMANDS:
         raise ValueError('未知功能')
     _, module, factory = COMMANDS[command]
-    return getattr(importlib.import_module('volleymole.' + module), factory)()
+    make_parser = getattr(importlib.import_module('volleymole.' + module), factory)
+    # Resource jobs use the same operator-selected source and hash pins as the resource page.
+    return make_parser(include_manifest=False) if command == 'models' else make_parser()
 
 
 def branches(parser):

@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT/'src'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluate_sound_events import binary_metrics, sha256, load_manifest
 from prepare_sound_calibration import select_cohorts, TARGETS
-from volleymole.audio_events import LocalSoundDetector, decode_audio
+from volleymole.audio_events import LocalSoundDetector, decode_audio, sound_label_path
+from volleymole.model_catalog import installed_model_id, optional_model_path
 
 
 def select_f2_threshold(truth, scores):
@@ -130,7 +131,8 @@ def run(dataset, model, labels_path, output, sidecar_path, device='cuda:0', esc_
         raise ValueError('Model or labels changed during calibration')
     if sha256(ROOT/'src/volleymole/audio_events.py') != identity['adapter_code_sha256']:
         raise ValueError('Production audio adapter changed during calibration')
-    report = {'identity': identity, 'dataset': 'FSD50K original dev/train', 'unique_clips': len(rows),
+    report = {'identity': identity, 'model_id': installed_model_id('crowd-reaction', model, model_sha),
+              'dataset': 'FSD50K original dev/train', 'unique_clips': len(rows),
               'protocol': manifest['protocol'], 'thresholds': thresholds, 'development_metrics': metrics,
               'network_training': False, 'new_annotations': False,
               'elapsed_sec': time.monotonic()-started,
@@ -188,14 +190,19 @@ def run(dataset, model, labels_path, output, sidecar_path, device='cuda:0', esc_
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset', type=Path, default=Path('data/public_benchmarks/audio/fsd50k_dev_calibration'))
-    parser.add_argument('--model', type=Path, default=Path('models/audio/panns_cnn14_sed.pt'))
-    parser.add_argument('--labels', type=Path, default=Path('models/audio/panns_cnn14_sed.labels.json'))
+    installed = optional_model_path(None, 'crowd-reaction')
+    parser.add_argument('--model', type=Path, default=installed)
+    parser.add_argument('--labels', type=Path, help='按模型输出顺序排列的类别文件，默认使用权重旁的 .labels.json')
     parser.add_argument('--output', type=Path, default=Path('runs/public_benchmarks/fsd50k_threshold_calibration.json'))
-    parser.add_argument('--sidecar', type=Path, default=Path('models/audio/panns_cnn14_sed.thresholds.json'))
+    parser.add_argument('--sidecar', type=Path, help='输出与该权重绑定的阈值，默认写入同名 .thresholds.json')
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--esc-baseline', type=Path, default=Path('runs/public_benchmarks/esc50_panns.json'))
     parser.add_argument('--esc-dataset', type=Path, default=Path('data/public_benchmarks/audio/esc50'))
     args = parser.parse_args()
+    if args.labels is None:
+        args.labels = sound_label_path(args.model, installed)
+    if args.sidecar is None:
+        args.sidecar = args.model.with_suffix('.thresholds.json')
     run(args.dataset, args.model, args.labels, args.output, args.sidecar, args.device, args.esc_baseline, args.esc_dataset)
 
 

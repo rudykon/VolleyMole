@@ -64,6 +64,7 @@ def validate_decision(decision, manifest, directory, top_k):
 
 def validate_event_decision(decision, manifest, directory, top_k):
     """Independent setup/incident/reaction contract; rally validation stays strict."""
+    from .events import event_categories
     if decision.get('collection') != 'bloopers' or not isinstance(decision.get('title'), str) or not decision['title'].strip():
         raise ValueError('无效趣味事件剪辑单')
     selected = decision.get('selected')
@@ -77,6 +78,8 @@ def validate_event_decision(decision, manifest, directory, top_k):
         if type(item['rank']) is not int or item['rank'] != rank or not isinstance(rid, str) or rid not in known or rid in seen:
             raise ValueError('无效事件排名或重复事件')
         seen.add(rid); event = known[rid]
+        if event_categories(event)['serve_error']:
+            raise ValueError('五大囧不允许包含发球失误')
         if event.get('boundary_complete') is not True or event.get('injury_suspected') is not False:
             raise ValueError('事件边界不完整或无法排除受伤')
         for key in ('clip_start_sec', 'clip_end_sec', 'confidence'):

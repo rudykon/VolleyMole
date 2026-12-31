@@ -13,8 +13,8 @@ from volleymole.presentation import lively_title
 
 
 class DesignSuiteTests(unittest.TestCase):
-    def test_five_complete_identities_and_custom_compatibility(self):
-        self.assertEqual(len(SUITES),5)
+    def test_seven_complete_identities_and_custom_compatibility(self):
+        self.assertEqual(len(SUITES),7)
         self.assertEqual(resolve_design('custom','zh','ink','cinema-en','film'),('ink','cinema-en','film'))
         for s in SUITES:
             for lang in ('zh','en'):

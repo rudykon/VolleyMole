@@ -13,6 +13,7 @@ import numpy as np
 from volleymole.run_match import argument_parser, validate_event_arguments
 from volleymole.event_pipeline import Discovery
 from volleymole.common import digest
+from volleymole.model_catalog import CATALOG
 
 
 class SoundConfigurationTests(unittest.TestCase):
@@ -65,6 +66,18 @@ class SoundConfigurationTests(unittest.TestCase):
         with patch.dict(os.environ, {'VOLLEYMOLE_MODELS': str(self.root/'environment')}):
             args = self.arguments()
         self.assertEqual((args.sound_model, args.sound_labels), expected)
+
+    def test_named_retrained_model_uses_its_own_labels_and_thresholds(self):
+        directory = self.root/'models'
+        self.assets(directory)
+        weight = directory/CATALOG['crowd-reaction-panns-cnn14-context']['path']
+        weight.parent.mkdir()
+        weight.write_bytes(b'retrained fixture')
+        labels = weight.with_suffix('.labels.json')
+        labels.write_text('["Laughter"]')
+        sidecar = self.sidecar(weight, labels)
+        args = self.arguments()
+        self.assertEqual((args.sound_model, args.sound_labels, args.sound_thresholds), (weight, labels, sidecar))
 
     def test_disable_and_rules_mode_do_not_enable_installed_model(self):
         self.assets(self.root/'models')

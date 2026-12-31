@@ -1,14 +1,20 @@
 """Source-local event facts and deterministic, independently scored collections."""
 import copy
 import math
+import re
 
 WEIGHTS = {
-    'highlights': {'action_value': .35, 'attack_defense': .25, 'difficulty_change': .20,
-                   'motion_intensity': .10, 'related_reaction': .10},
+    'highlights': {'action_value': .40, 'attack_defense': .30, 'difficulty_change': .15,
+                   'motion_intensity': .05, 'related_reaction': .10},
     'bloopers': {'unexpected_contrast': .25, 'related_laughter': .40,
                  'narrative': .20, 'player_reaction': .15},
 }
 DIMENSIONS = tuple(k for group in WEIGHTS.values() for k in group)
+PREFERENCES = {
+    'highlights': {'spike_bonus': 12, 'long_rally_bonus': 10,
+                   'long_rally_start_sec': 12, 'long_rally_full_sec': 35},
+    'bloopers': {},
+}
 
 
 def number(value, low, high):
@@ -110,29 +116,85 @@ def merge_events(events):
     return merged
 
 
-def score_event(event, collection, weights=None):
+def selection_preferences(collection, overrides=None):
+    defaults = PREFERENCES[collection]
+    if overrides is not None and (not isinstance(overrides, dict) or set(overrides)-set(defaults)):
+        raise ValueError('未知事件选球偏好')
+    preferences = {**defaults, **(overrides or {})}
+    if any(not number(value, 0, 3600 if key.endswith('_sec') else 100)
+           for key, value in preferences.items()):
+        raise ValueError('事件选球偏好必须为范围内的有限数值')
+    if collection == 'highlights' and preferences['long_rally_full_sec'] <= preferences['long_rally_start_sec']:
+        raise ValueError('长回合满分时长必须大于起始时长')
+    return preferences
+
+
+def event_categories(event):
+    """Use event types and cited observations, never editorial titles or reactions."""
+    texts = [event.get('event_type', '')]
+    texts += [f['text'] for f in event.get('observations', []) if f.get('evidence_ids')]
+    spike = serve_error = False
+    for text in texts:
+        uncertain = re.search(r'疑似|可能|无法确认|未能确认|不确定|看不清|(?:^|[\s_])(?:possible|suspected|uncertain|unconfirmed)(?:[\s_]|$)', text, re.I)
+        normalized = text.lower().replace('-', '_').replace(' ', '_')
+        negated_spike = re.search(r'(?:未见|没有|并未|未发生|不是).{0,4}(?:扣球|扣杀|重扣|强攻)|(?:^|_)(?:no|not)_(?:a_)?(?:spike|smash)', normalized)
+        if not uncertain and not negated_spike:
+            spike |= bool(re.search(r'\b(?:spike|smash)\b|(?:^|_)(?:spike|smash)(?:_|$)|扣球|扣杀|重扣|强攻', normalized))
+        # A serve reception error is a receiving error, not a serving error.
+        if re.search(r'receiv|reception|接发|(?:不是|并非|没有)(?:发球失误)|(?:^|_)(?:no|not)_(?:a_)?(?:serve|service)', normalized):
+            continue
+        serve_error |= bool(re.search(
+            r'(?:serve|service)_(?:error|fault|miss|fail|out|into_net)|(?:failed|missed|faulty)_(?:serve|service)|发球(?:直接|结果|时|后|球)?(?:失误|失败|下网|出界|不过网|未过网|没过网|没有过网|打到队友|误伤)', normalized))
+    return {'spike': spike and not serve_error, 'serve_error': serve_error}
+
+
+def score_event(event, collection, weights=None, preferences=None):
     weights = WEIGHTS[collection] if weights is None else weights
     if not isinstance(weights, dict) or set(weights) != set(WEIGHTS[collection]) or any(not number(w, 0, 1) for w in weights.values()) or abs(sum(weights.values())-1) > 1e-6:
         raise ValueError('评分权重必须覆盖该榜维度且总和为 1')
     observed = {k: event['dimensions'][k]['value'] for k in weights if event['dimensions'][k]['value'] is not None}
     coverage = sum(weights[k] for k in observed)
-    return {'score': round(25*sum(weights[k]*v for k, v in observed.items())/coverage, 3) if coverage else None,
+    base = 25*sum(weights[k]*v for k, v in observed.items())/coverage if coverage else None
+    preferences = selection_preferences(collection, preferences)
+    categories = event_categories(event)
+    adjustments = {}
+    if collection == 'highlights':
+        action = observed.get('action_value', 0)
+        defense = observed.get('attack_defense', 0)
+        if categories['spike'] and action >= 3 and defense >= 2:
+            adjustments['exciting_spike'] = preferences['spike_bonus']*(action-2)/2
+        duration = event.get('end_sec', 0)-event.get('start_sec', 0)
+        # Rendering may expand a clip to a locally detected rally. That does
+        # not increase the duration actually observed by the semantic model.
+        duration = min(duration, event.get('ranking_duration_sec', duration))
+        if event.get('is_rally') is True and event.get('boundary_complete') is True and defense >= 2:
+            fraction = max(0., min(1., (duration-preferences['long_rally_start_sec'])/
+                (preferences['long_rally_full_sec']-preferences['long_rally_start_sec'])))
+            if fraction:
+                adjustments['long_rally'] = preferences['long_rally_bonus']*fraction*defense/4
+    return {'score': round(max(0., min(100., base+sum(adjustments.values()))), 3) if base is not None else None,
+        'base_score': round(base, 3) if base is not None else None,
+        'preference_adjustments': {k: round(v, 3) for k, v in adjustments.items()},
+        'categories': categories,
+        'exclusion_reasons': ['serve_error'] if collection == 'bloopers' and categories['serve_error'] else [],
         'observed_weight': round(coverage, 6), 'unknown_dimensions': [k for k in weights if k not in observed],
         'weights': weights, 'dimensions': {k: event['dimensions'][k] for k in weights}}
 
 
-def select_events(events, collection, count, weights=None, threshold=55.):
+def select_events(events, collection, count, weights=None, threshold=55., preferences=None):
     if type(count) is not int or count < 1 or not number(threshold, 0, 100): raise ValueError('无效入选数量或评分阈值')
+    preferences = selection_preferences(collection, preferences)
     pool = []
     for event in events:
-        result = score_event(event, collection, weights)
-        if result['score'] is None or result['observed_weight'] < .6 or result['score'] < threshold: continue
+        result = score_event(event, collection, weights, preferences)
+        if result['exclusion_reasons']: continue
+        if result['score'] is None or result['observed_weight'] < .6 or min(result['base_score'], result['score']) < threshold: continue
         if event['boundary_complete'] is not True: continue
         if collection == 'highlights' and event['is_rally'] is not True: continue
         if collection == 'bloopers':
             if event['injury_suspected'] is not False: continue
             if (event['dimensions']['narrative']['value'] or 0) < 2: continue
-            # An ordinary serve/attack error can be funny when the actual
+            # An attack/coordination error can be funny when the actual
             # audience reaction is linked to it. A sound peak alone is not that
             # link; preserve the visual-contrast path for quiet matches.
             linked_laughter=(event.get('laughter_linked') is True and
@@ -144,6 +206,6 @@ def select_events(events, collection, count, weights=None, threshold=55.):
     for event, result in pool:
         if any(event['source_id'] == s['source_id'] and max(event['clip_start_sec'], s['clip_start_sec']) <
                min(event['clip_end_sec'], s['clip_end_sec']) for s, _ in selected): continue
-        selected.append((event, result))
+        selected.append((event, {**result, 'selection_score': result['score']}))
         if len(selected) == count: break
     return selected

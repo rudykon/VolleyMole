@@ -1,0 +1,309 @@
+{
+  "ball-tracking-vballnetv1-seq9": {
+    "role": "ball-tracking",
+    "title": "排球球心追踪",
+    "backbone": "VballNetV1 Seq9",
+    "method": "用连续 9 帧灰度图预测逐帧球心热图。",
+    "variant": "baseline",
+    "path": "ball-tracking-vballnetv1-seq9/ball-tracking-vballnetv1-seq9.onnx",
+    "sha256": "2f36bd129c51a4d8afb9a23fd4816be578c65041d463d55a81d1667735070b76",
+    "bytes": 196713
+  },
+  "ball-tracking-vballnetv1-seq9-temporal": {
+    "role": "ball-tracking",
+    "title": "排球球心追踪",
+    "backbone": "VballNetV1 Seq9",
+    "method": "微调热图输出层，再用相邻帧的热图校准球心响应。",
+    "variant": "retrained",
+    "path": "ball-tracking-vballnetv1-seq9-temporal/ball-tracking-vballnetv1-seq9-temporal.onnx",
+    "sha256": "0fc9b43c39397ccd55bfdf232c7a77ea6288a20f26d1f64eea7fa73cd22d9d9c",
+    "bytes": 197692
+  },
+  "ball-fallback-yolov8n-seg": {
+    "role": "ball-fallback",
+    "title": "排球漏检补框",
+    "backbone": "YOLOv8n-seg",
+    "method": "用排球分割模型的检测分支提取球框。",
+    "variant": "baseline",
+    "path": "ball-fallback-yolov8n-seg/ball-fallback-yolov8n-seg.pt",
+    "sha256": "3dffdc1dfe5e652cb3a217c0dde4b68f76b8f96e5897e7ab926c563df68a40ec",
+    "bytes": 6836131
+  },
+  "ball-fallback-yolov8n-seg-calibrated": {
+    "role": "ball-fallback",
+    "title": "排球漏检补框",
+    "backbone": "YOLOv8n-seg",
+    "method": "用球框和可见球心训练检测分支，再校准置信度。保留掩膜分支。",
+    "variant": "retrained",
+    "path": "ball-fallback-yolov8n-seg-calibrated/ball-fallback-yolov8n-seg-calibrated.pt",
+    "sha256": "9834ec6f55868f0468d1945c4084e40f057e2e5545b80db358a2148c5f46d86e",
+    "bytes": 6859569
+  },
+  "player-action-detection-yolov8n": {
+    "role": "player-action-detection",
+    "title": "球员逐帧动作检测",
+    "backbone": "YOLOv8n Detect",
+    "method": "逐帧定位五类排球动作和球。",
+    "variant": "baseline",
+    "path": "player-action-detection-yolov8n/player-action-detection-yolov8n.pt",
+    "sha256": "bfd7f2354ff15c91839cbe987a069d5f04b2311d296989487c87fb04bddef109",
+    "bytes": 6290265
+  },
+  "player-action-detection-yolov8n-partial-label": {
+    "role": "player-action-detection",
+    "title": "球员逐帧动作检测",
+    "backbone": "YOLOv8n Detect",
+    "method": "按标注来源屏蔽缺标类别的负样本损失，校准扣球和拦网的分数。",
+    "variant": "retrained",
+    "path": "player-action-detection-yolov8n-partial-label/player-action-detection-yolov8n-partial-label.pt",
+    "sha256": "852c7b317c328f86fd3101997e6ca20b99dd4b4e0432994ee99a654f95b4d88f",
+    "bytes": 6239281
+  },
+  "player-pose-yolo11l": {
+    "role": "player-pose",
+    "title": "球员人体姿态估计",
+    "backbone": "YOLO11l-Pose",
+    "method": "预测人体框和 COCO 17 个关键点。",
+    "variant": "baseline",
+    "path": "player-pose-yolo11l/player-pose-yolo11l.pt",
+    "sha256": "61921abe1f2ed930bf28328a16b3162278cdb239a1e8280b6ac827119f13cee0",
+    "bytes": 53164402
+  },
+  "player-pose-yolo26x-oks": {
+    "role": "player-pose",
+    "title": "球员人体姿态估计",
+    "backbone": "YOLO26x-Pose",
+    "method": "用关键点相似度（OKS）监督末层校正，输出人体框和 17 个关键点。",
+    "variant": "retrained",
+    "path": "player-pose-yolo26x-oks/player-pose-yolo26x-oks.pt",
+    "sha256": "9101a5febe2b836845090f24fb7680eaac74a743d4cccdcfeb360020693bb4f6",
+    "bytes": 126306788
+  },
+  "rally-state-videomae-base": {
+    "role": "rally-state",
+    "title": "比赛状态分类",
+    "backbone": "VideoMAE Base/16",
+    "method": "在 16 帧上区分比赛中、非比赛和发球。",
+    "variant": "baseline",
+    "path": "rally-state-videomae-base/model.safetensors",
+    "sha256": "801b8d1fba0f139c2f2c2e64732831b8b642b4e382c496502142bef1fec8f7dc",
+    "bytes": 344940412,
+    "companions": {
+      "config.json": {
+        "bytes": 988,
+        "sha256": "1b6bb6dfa69cfa7c57f23666c4df35289b2825aa3943fe9fb1640a0f3e0e4971"
+      },
+      "preprocessor_config.json": {
+        "bytes": 471,
+        "sha256": "2dad1f26b7123d6a7c5071a6098f63b43de668a5475b07ee9c7fa9071133f59f"
+      }
+    }
+  },
+  "rally-state-videomae-base-ridge": {
+    "role": "rally-state",
+    "title": "比赛状态分类",
+    "backbone": "VideoMAE Base/16",
+    "method": "冻结视频编码器，按比赛与类别加权，用岭回归拟合三分类头。",
+    "variant": "retrained",
+    "path": "rally-state-videomae-base-ridge/model.safetensors",
+    "sha256": "c0bccff57770a179b3693bd81b44e2809a6bd486db2dd047d53a700dab8baedf",
+    "bytes": 344940412,
+    "companions": {
+      "config.json": {
+        "bytes": 919,
+        "sha256": "185566cc7a4ef25adb27cd1015b2b75c272897792316e233d8bb8e952f00985c"
+      },
+      "preprocessor_config.json": {
+        "bytes": 415,
+        "sha256": "4bc9b255ff212041bc28127d4fa0ae1630abca52bb2d882f3e4c0b9e5b763f06"
+      }
+    }
+  },
+  "action-spotting-resnet18-bigru": {
+    "role": "action-spotting",
+    "title": "回合动作时间点定位",
+    "backbone": "ImageNet ResNet-18 + 双层 BiGRU",
+    "method": "用冻结的视觉编码器和双向循环网络，在 25 FPS 视频中定位六类事件。",
+    "variant": "baseline",
+    "path": "action-spotting-resnet18-bigru/action-spotting-resnet18-bigru.pt",
+    "sha256": "0b358063ac09e01a33d7b9b1da16577deecd4fc7c733c937c71d10e29ac13ec6",
+    "bytes": 4132547,
+    "companions": {
+      "{stem}.manifest.json": {
+        "bytes": 6721,
+        "sha256": "24d74c9f1cc9eff61de05d7e4c502c38a3edda5b1f66f2d2bf321aaff8314c60"
+      },
+      "resnet18-f37072fd.pth": {
+        "bytes": 46830571,
+        "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+      }
+    }
+  },
+  "action-spotting-resnet18-bigru-soft-targets": {
+    "role": "action-spotting",
+    "title": "回合动作时间点定位",
+    "backbone": "ImageNet ResNet-18 + 双层 BiGRU",
+    "method": "用时间软标签微调时序网络，校准每类动作的阈值与重复事件抑制间隔。",
+    "variant": "retrained",
+    "path": "action-spotting-resnet18-bigru-soft-targets/action-spotting-resnet18-bigru-soft-targets.pt",
+    "sha256": "37f93d43e917bfa84fb4c5d68263406d8a111a264939242d78ba237902b0bea7",
+    "bytes": 4129225,
+    "companions": {
+      "{stem}.manifest.json": {
+        "bytes": 13306,
+        "sha256": "2c733efe87977d03ffcccf117a1055809987a08dc740c5d50aa5635e51a12fa8"
+      },
+      "resnet18-f37072fd.pth": {
+        "bytes": 46830571,
+        "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+      }
+    }
+  },
+  "crowd-reaction-panns-cnn14-decisionlevelmax": {
+    "upstream_checkpoint_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142",
+    "exporter_architecture_sha256": "0eb4b3b397f4599841c7163bf9f099cf383433d53d17e3f7c32b5f1555ac6273",
+    "role": "crowd-reaction",
+    "title": "现场笑声、掌声与欢呼检测",
+    "backbone": "PANNs Cnn14_DecisionLevelMax",
+    "method": "对音轨逐帧打分，读取三类现场反应。",
+    "variant": "baseline",
+    "path": "crowd-reaction-panns-cnn14-decisionlevelmax/crowd-reaction-panns-cnn14-decisionlevelmax.pt",
+    "sha256": "abff8248ddf67fd846b1230f7a502717e83c407dbd64a2acc9a810a86a1776e7",
+    "bytes": 327496504,
+    "companions": {
+      "{stem}.labels.json": {
+        "bytes": 8975,
+        "sha256": "b89006c73acbd350ce10fb8d73e18f71a04a36c9a47c207ca01318da8a444524"
+      },
+      "{stem}.thresholds.json": {
+        "bytes": 1053,
+        "sha256": "401b0956d6fdf750b205162d5e003e40ada1930b693bfa29ca88d50bc2854355",
+        "optional": true
+      }
+    }
+  },
+  "crowd-reaction-panns-cnn14-context": {
+    "role": "crowd-reaction",
+    "title": "现场笑声、掌声与欢呼检测",
+    "backbone": "PANNs Cnn14_DecisionLevelMax",
+    "method": "在三类反应上训练短时上下文残差头，并校准阈值。保留原始 527 类输出接口。",
+    "variant": "retrained",
+    "path": "crowd-reaction-panns-cnn14-context/crowd-reaction-panns-cnn14-context.pt",
+    "sha256": "85ad8fe8d0f7bd8ad35d3af4747390ce0fe72c45f46071f6507b23cb65784b8f",
+    "bytes": 327521549,
+    "companions": {
+      "{stem}.labels.json": {
+        "bytes": 8975,
+        "sha256": "b89006c73acbd350ce10fb8d73e18f71a04a36c9a47c207ca01318da8a444524"
+      },
+      "{stem}.thresholds.json": {
+        "bytes": 333,
+        "sha256": "08d5cb0f005916cd79ad469e0fde665e8f810dc2aff6558356fe5c0ecba858fd"
+      }
+    }
+  },
+  "narration-asr-whisper-base": {
+    "role": "narration-asr",
+    "title": "中文解说转写质检",
+    "backbone": "Whisper Base",
+    "method": "转写合成解说，与配音原稿核对。",
+    "variant": "baseline",
+    "path": "narration-asr-whisper-base/model.safetensors",
+    "sha256": "07cadb9f25677c8d50df603e66a98fbd842cce45047139baeb16e6219a1e807b",
+    "bytes": 290403936,
+    "companions": {
+      "added_tokens.json": {
+        "bytes": 34604,
+        "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+      },
+      "config.json": {
+        "bytes": 1983,
+        "sha256": "a153c53883a6799b6f056b4a8d1a515c9926d03994682ba88a7616618d7da0c1"
+      },
+      "generation_config.json": {
+        "bytes": 3807,
+        "sha256": "444b3f636d2fff89dd9ecf549e2a085b61f7ff0fa0246d4628bac6a3b8cc9ba4"
+      },
+      "merges.txt": {
+        "bytes": 493869,
+        "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+      },
+      "normalizer.json": {
+        "bytes": 52666,
+        "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+      },
+      "preprocessor_config.json": {
+        "bytes": 184990,
+        "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+      },
+      "special_tokens_map.json": {
+        "bytes": 2194,
+        "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+      },
+      "tokenizer.json": {
+        "bytes": 2480466,
+        "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+      },
+      "tokenizer_config.json": {
+        "bytes": 282683,
+        "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+      },
+      "vocab.json": {
+        "bytes": 835550,
+        "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+      }
+    }
+  },
+  "narration-asr-whisper-small-decoder-ft": {
+    "role": "narration-asr",
+    "title": "中文解说转写质检",
+    "backbone": "Whisper Small",
+    "method": "用项目配音和脚本微调解码器末两层及最终层归一化。",
+    "variant": "retrained",
+    "path": "narration-asr-whisper-small-decoder-ft/model.safetensors",
+    "sha256": "086509c6c0e32155353b57f3039ff12f8c8fb638cdc55415319eeb18f06844aa",
+    "bytes": 483525200,
+    "companions": {
+      "added_tokens.json": {
+        "bytes": 34604,
+        "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+      },
+      "config.json": {
+        "bytes": 1326,
+        "sha256": "3e42cd486ac78ecc0eeefc8ea23584a966b4e48d970d4f6fdcad5fb657300dcb"
+      },
+      "generation_config.json": {
+        "bytes": 3841,
+        "sha256": "bf619a40ae65e028b089124d04b294b0e8aabfbc0f9f8c5b93b584652d15ec5e"
+      },
+      "merges.txt": {
+        "bytes": 493869,
+        "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+      },
+      "normalizer.json": {
+        "bytes": 52666,
+        "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+      },
+      "preprocessor_config.json": {
+        "bytes": 356,
+        "sha256": "994838f1fa6462c8b9b3c90edada831f11f3dd8b4664634e18f4694d005c9dbf"
+      },
+      "special_tokens_map.json": {
+        "bytes": 2194,
+        "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+      },
+      "tokenizer.json": {
+        "bytes": 3931230,
+        "sha256": "1ba9405696b23b94e02472b22f0348926c4e5cd8cd811bf220ce595ce492d637"
+      },
+      "tokenizer_config.json": {
+        "bytes": 282713,
+        "sha256": "21a4fc0483c14b87f4e0bbc177a9a357479bfa7c95aaf21ad53d71e9c5afafb9"
+      },
+      "vocab.json": {
+        "bytes": 835550,
+        "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+      }
+    }
+  }
+}

@@ -22,7 +22,9 @@ def option_schema():
     from .transitions import STYLE_IDS
     from .design_suites import SUITE_IDS
     from .quality import QUALITY_IDS
+    from .side_out import FIELDS
     return {
+        **{key: (str, choices) for key, (_, choices, _) in FIELDS.items()},
         'top_k': (int, (5, 10)),
         'collection': (str, ('highlights', 'bloopers', 'both')),
         'analysis_mode': (str, ('auto', 'rallies', 'events')),
@@ -69,6 +71,9 @@ def validate(document):
             raise ValueError(f'模板选项 {key} 类型错误，需要 {kind.__name__}')
         if choices is not None and value not in choices:
             raise ValueError(f'模板选项 {key} 无效；可选：{", ".join(map(str, choices))}')
+    from .side_out import FIELDS
+    if options.get('design_suite') != 'side-out' and FIELDS.keys() & options.keys():
+        raise ValueError('场馆片头与转场选项只适用于 side-out 套装')
     for key in ('replay_review_timeout', 'replay_scan_fps', 'replay_review_fps'):
         if key in options and options[key] <= 0:
             raise ValueError(f'{key} 必须为正有限数')
@@ -222,6 +227,14 @@ class TemplateArgumentParser(argparse.ArgumentParser):
                     else f'--{key.replace("_", "-")}={value}'
                     for key, value in document['options'].items()] + argv
         result = super().parse_args(argv, namespace)
+        # An explicit suite switch also clears settings inherited from Side Out.
+        from .side_out import FIELDS
+        if getattr(result, 'design_suite', None) != 'side-out':
+            for key in FIELDS:
+                if getattr(result, key, None) is not None:
+                    if not document or document['options'].get('design_suite') != 'side-out':
+                        self.error('场馆片头选项需要 --template side-out 或 --design-suite side-out')
+                    setattr(result, key, None)
         result.template_snapshot = None if document is None else {
             **document,
             'options': {key: getattr(result, key) for key in option_schema()

@@ -22,12 +22,15 @@ from .media import MediaCache
 from .library import collections as media_collections
 from .progress import summary as task_summary
 from . import films
+from .. import broadcast, venues
+from ..assets import workspace_directory
 
 STATIC=Path(__file__).with_name('static')
 MEDIA={'.mp4','.mov','.mkv','.avi','.webm','.m4v','.mts','.m2ts','.wav','.mp3','.m4a','.aac','.flac','.ogg'}
 VIDEO={'.mp4','.mov','.mkv','.avi','.webm','.m4v','.mts','.m2ts'}
 DOWNLOAD=MEDIA|{'.json','.jsonl','.csv','.txt','.log','.png','.jpg','.jpeg','.webp','.zip','.md','.pdf'}
-PROTECTED={'src','scripts','tests','docs','build','dist','refer','venv','__pycache__'}
+# Also protect pre-migration copies of the venue workspace and their private links.
+PROTECTED={'src','scripts','tests','docs','build','dist','refer','venv','__pycache__','馆内余温'}
 SECRET=re.compile(r'(^\.|api.*\.json$|token|secret|credential|password|\.pem$|\.key$)',re.I)
 MAX_JSON=2*1024*1024
 
@@ -57,6 +60,9 @@ class Workspace:
         path=(self.root/path).resolve() if not path.is_absolute() else path.resolve()
         if not path.is_relative_to(self.root): raise ValueError('只能访问当前工作区内的文件')
         parts=path.relative_to(self.root).parts
+        if any(path.is_relative_to(self.root / area) for area in
+               (venues.PRODUCTION, venues.DELIVERY.parent, venues.HISTORY.parent)):
+            raise ValueError('场馆工程和档案仅限本地访问，请从场馆页打开已发布内容')
         if any(SECRET.search(p) for p in parts if p!='.analysis-cache') or (parts and parts[0] in PROTECTED):
             # The one credential file is accepted as an argument, never served.
             raise ValueError('此路径属于程序或私密文件，不能通过文件工作台访问')
@@ -109,16 +115,17 @@ class Workspace:
 
     def resources(self):
         from ..models import ModelRegistry
+        from ..model_catalog import selected_model_directory
         from ..assets import asset_root,load_manifest
-        registry=ModelRegistry()
+        registry=ModelRegistry(selected_model_directory(root=self.root))
         models=[{'name':name,'bytes':e['bytes'],'present':registry.target(name).is_file(),
                  'size_matches':registry.target(name).is_file() and registry.target(name).stat().st_size==e['bytes']}
                 for name,e in registry.entries.items()]
         manifest=load_manifest();root=asset_root()
-        if not os.environ.get('VOLLEYMOLE_ASSETS') and (self.root/'data/visual-assets').is_dir():
-            root=self.root/'data/visual-assets'
+        if not os.environ.get('VOLLEYMOLE_ASSETS') and workspace_directory(self.root).is_dir():
+            root=workspace_directory(self.root)
         present=sum((root/name).is_file() for name in manifest['files'])
-        return {'models':models,'model_directory':str(registry.directory),
+        return {'models':models,'model_inventory':registry.inventory(),'model_directory':str(registry.directory),
                 'assets':{'directory':str(root),'present':present,'total':len(manifest['files']),'version':manifest['version']},
                 'ffmpeg':bool(shutil.which('ffmpeg')),'ffprobe':bool(shutil.which('ffprobe')),
                 'python':sys.version.split()[0],'disk_free':shutil.disk_usage(self.root).free}
@@ -127,6 +134,8 @@ class Workspace:
         rows=[]
         for base in ('runs','outputs'):
             for root,dirs,files in os.walk(self.root/base,followlinks=False):
+                if Path(root) == self.root / base and 'venues' in dirs:
+                    dirs.remove('venues')
                 dirs[:]=[d for d in dirs if not d.startswith('.') and d not in {'analytics','tracking','previews','profiles','frames','segments','semantic_cache','media_cache','verification','verification_lively'}]
                 if not {'run_config.json','state.json','edit_decision.json','render_report_lively.json','render_report.json','matches_report.json'}.intersection(files): continue
                 p=Path(root)
@@ -290,7 +299,17 @@ class Handler(BaseHTTPRequestHandler):
             url=urlsplit(self.path);q=parse_qs(url.query);get=lambda k,d='':q.get(k,[d])[0]
             if url.path=='/api/bootstrap':
                 return self.send_json({'token':self.app.token,'workspace':str(self.app.root),'commands':catalog(),
+                                       'has_venue':(self.app.root / venues.DELIVERY / 'SHA256SUMS').is_file(),
+                                       'has_side_out':broadcast.installed(self.app.root),
+                                       'has_broadcast':broadcast.has_library(self.app.root),
                                        'templates':self.app.templates(),'resources':self.app.resources()})
+            if url.path=='/api/venues': return self.send_json(venues.catalog(self.app))
+            if url.path.startswith(broadcast.URL):
+                path=broadcast.public_file(self.app.root,unquote(url.path[len(broadcast.URL):]))
+                return self.serve_file(path,download=bool(get('download')))
+            if url.path.startswith(venues.URL):
+                path=venues.public_file(self.app.root,unquote(url.path[len(venues.URL):]))
+                return self.serve_file(path,venue=True)
             if url.path=='/api/files': return self.send_json(self.app.files(get('path','.'),max(0,int(get('offset','0')))))
             if url.path=='/api/jobs': return self.send_json(self.app.jobs.list())
             if url.path.startswith('/api/jobs/'):
@@ -355,7 +374,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command!='HEAD': self.wfile.write(data)
 
-    def serve_file(self,path,download=False):
+    def serve_file(self,path,download=False,*,venue=False):
         if not path.is_file(): raise FileNotFoundError(path)
         size=path.stat().st_size;start=0;end=size-1;status=200
         value=self.headers.get('Range')
@@ -376,7 +395,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Length',str(max(0,end-start+1)))
             self.send_header('Accept-Ranges','bytes');self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Cache-Control','no-cache')
-            if path.suffix=='.html':
+            if venue and path.suffix=='.html':
+                # Self-contained viewers need inline code but must never share the workspace origin.
+                self.send_header('Content-Security-Policy',"sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+                self.send_header('Referrer-Policy','no-referrer')
+            elif path.suffix=='.html':
                 self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'")
             if status==206: self.send_header('Content-Range',f'bytes {start}-{end}/{size}')
             if download: self.send_header('Content-Disposition',"attachment; filename*=UTF-8''"+quote(path.name))
@@ -407,11 +430,19 @@ class Handler(BaseHTTPRequestHandler):
             if url.path=='/api/resume': return self.send_json(self.app.resume(body.get('path')))
             if url.path=='/api/jobs':
                 command=body.get('command');sub=body.get('subcommand');values=body.get('values',{}).copy()
+                if command=='broadcast':
+                    if not broadcast.installed(self.app.root):
+                        raise ValueError('当前工作区尚未安装片头与转场交付包')
+                    if sub=='assemble' and not values.get('output'):
+                        values['output']='runs/broadcast/'+time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:6]+'/side-out.mp4'
                 if command in ('run','match','infer') and not values.get('output'):
                     values['output']='runs/web/'+time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:6]
                 # Web resource installation stays in this workspace by default.
-                if command=='models' and not values.get('directory'): values['directory']='models'
-                if command=='assets' and sub!='verify' and not values.get('directory'): values['directory']='data/visual-assets'
+                if command=='models' and not values.get('directory'):
+                    from ..model_catalog import selected_model_directory
+                    if not os.environ.get('VOLLEYMOLE_MODELS') or sub not in ('verify','list'):
+                        values['directory']=str(selected_model_directory(root=self.app.root))
+                if command=='assets' and sub!='verify' and not values.get('directory'): values['directory']=str(workspace_directory(self.app.root))
                 argv,clean=build_argv(command,sub,values,self.app.argument_path)
                 return self.send_json(self.app.jobs.submit(command,sub,argv,clean,body.get('title','')),201)
             if url.path.startswith('/api/cancel/'):
@@ -496,7 +527,6 @@ def main(argv=None):
     if not root.is_dir(): parser.error('工作区目录不存在')
     os.chdir(root);os.environ['VOLLEYMOLE_WORKSPACE']=str(root)
     os.environ['VOLLEYMOLE_TEMPLATES']=str(root/'templates')
-    if (root/'data/visual-assets').is_dir(): os.environ.setdefault('VOLLEYMOLE_ASSETS',str(root/'data/visual-assets'))
     app=Workspace(root)
     servers=[]
     background=[]

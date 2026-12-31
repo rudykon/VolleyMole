@@ -15,6 +15,7 @@ def regular_font(language='zh', *, template=None):
     if template is not None and get_template(template).style == 'sumi':
         return get_template(template).font
     candidates = ((FONTS/'NotoSansCJKsc-Regular.otf',
+                   FONTS/'NotoSansCJK-Regular.ttc',
                    Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'),
                    FONTS/'NotoSansCJKsc-Bold.otf') if language == 'zh' else
                   (FONTS/'NotoSans-Regular.ttf',
@@ -131,9 +132,15 @@ class SuiteTransitionRenderer:
         y, x = np.mgrid[0:h, 0:w].astype(np.float32)
         x /= max(1, w-1)
         y /= max(1, h-1)
-        fields = {'matchday': .82*x+.18*y, 'atelier': x,
-                  'sumi': .15*x+.85*y, 'aurora': np.hypot(x-.5, (y-.58)*.6),
-                  'archive': .3*x+.7*y}
+        fields = {
+            'matchday': .82*x+.18*y,
+            'atelier': x,
+            'sumi': .15*x+.85*y,
+            'aurora': np.hypot(x-.5, (y-.58)*.6),
+            'archive': .3*x+.7*y,
+            'sunlit': .65*x+.35*y+.08*np.sin((.7*x-.5*y)*6*math.pi),
+            'kinetic': np.hypot(x-.5, (y-.62)*1.35),
+        }
         field = fields[suite.name]
         self.field = ((field-field.min())/max(float(np.ptp(field)), 1e-6))[..., None]
 
@@ -145,11 +152,25 @@ class SuiteTransitionRenderer:
             return new.copy()
         p = smooth(progress)
         field = 1-self.field if reverse else self.field
-        spread = {'matchday': .45, 'atelier': .75, 'sumi': .95,
-                  'aurora': .85, 'archive': 1.35}[self.suite.name]
+        spread = {
+            'matchday': .45, 'atelier': .75, 'sumi': .95,
+            'aurora': .85, 'archive': 1.35,
+            'sunlit': .55, 'kinetic': .22,
+        }[self.suite.name]
         mask = np.clip((p*(1+spread)-field)/spread, 0, 1)
         mask = mask*mask*(3-2*mask)
         pixels = old.astype(np.float32)*(1-mask)+new.astype(np.float32)*mask
+        # Sleek luminous leading-edge accent highlight for Studio 3D suites;
+        # vanishes identically at progress==0 and progress==1, no geometric distortion.
+        edge_gain = {'sunlit': .24, 'kinetic': .22}.get(self.suite.name, 0.0)
+        if edge_gain:
+            # Concentrated frontier gleam peaking strictly along the moving reveal boundary
+            frontier = np.power(4.0 * mask * (1.0 - mask), 2.2) * (1.0 - abs(2.0 * p - 1.0) ** 3)
+            accent_bgr = np.array(self.suite.accent[::-1], dtype=np.float32)[None, None, :]
+            if self.suite.dark:
+                pixels = pixels + frontier * accent_bgr * edge_gain
+            else:
+                pixels = pixels * (1.0 - frontier * edge_gain * .35) + accent_bgr * (frontier * edge_gain * .55)
         return np.clip(np.rint(pixels), 0, 255).astype('uint8')
 
     def frame(self, index):

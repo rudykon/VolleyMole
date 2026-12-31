@@ -19,6 +19,16 @@ outputs/
 reports/
 .local/
 .playwright-mcp/
+# Local Blender production, including reference frames and private share links.
+/volleyball-hall/
+# Keep pre-migration workspaces private as well.
+/馆内余温/
+*.blend
+*.blend[0-9]*
+# Annual film experiments use private production inputs and are developed separately.
+/scripts/annual_buluo/
+/scripts/annual_buluo_frozen.py
+/scripts/freeze_annual_buluo_template.py
 # Unified template library: publish built-ins and the guide, keep user data local.
 /templates/*
 !/templates/builtin/
@@ -80,6 +90,7 @@ build/
 
 # Documentation reuses the application's published previews.
 !src/volleymole/web/static/previews/*.png
+!docs/media/workbench.png
 
 # Editor / OS files
 .DS_Store

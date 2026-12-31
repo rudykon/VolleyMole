@@ -23,7 +23,7 @@ def build(source, output, version, manifest):
             continue
         name = path.relative_to(source).as_posix()
         if (name != 'README.md' and name.split('/')[0] not in
-                ('fonts', 'branding', 'illustrated', 'transitions', 'design_suites')):
+                ('fonts', 'branding', 'illustrated', 'transitions', 'design_suites', 'studio3d')):
             raise ValueError(f'Not a presentation asset: {name}')
         if path.suffix.lower() not in ('.png', '.svg', '.ttf', '.otf', '.ttc', '.json', '.txt', '.md'):
             raise ValueError(f'Unexpected asset type: {name}')
@@ -31,6 +31,21 @@ def build(source, output, version, manifest):
         files[name] = {'bytes': len(blob), 'sha256': hashlib.sha256(blob).hexdigest()}
     if not files:
         raise ValueError('Empty asset source')
+    if version == 'assets-v3':
+        # The rig inventory pins every layer, including ones used by rare actions.
+        index = 'studio3d/manifest.json'
+        if index not in files:
+            raise ValueError('Missing Studio 3D manifest')
+        studio = json.loads((source/index).read_text(encoding='utf-8'))
+        actual = {name.removeprefix('studio3d/'): entry['sha256']
+                  for name, entry in files.items() if name.startswith('studio3d/') and name != index}
+        if (studio['file_count'] != len(actual) or actual != studio['files']
+                or 'rigs.json' not in actual):
+            raise ValueError('Studio 3D files do not match their manifest')
+        for font in json.loads((source/'fonts/MaShanZheng.source.json').read_text())['files']:
+            if font['file'] in ('MaShanZheng-Regular.ttf', 'OFL-MaShanZheng.txt'):
+                if files['fonts/'+font['file']]['sha256'] != font['sha256']:
+                    raise ValueError('Brush font or license differs from pinned source')
     output.mkdir(parents=True, exist_ok=True)
     name = f'volleymole-{version}.zip'
     packed = output/name
@@ -62,7 +77,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=ROOT/'src/volleymole/assets')
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--version', default='assets-v2')
+    parser.add_argument('--version', default='assets-v3')
     parser.add_argument('--manifest', type=Path, default=ROOT/'src/volleymole/asset_manifest.json')
     args = parser.parse_args()
     build(args.source, args.output, args.version, args.manifest)

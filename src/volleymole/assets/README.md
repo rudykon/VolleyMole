@@ -1,6 +1,10 @@
 # 插画与标题字体
 
-完整二进制素材通过 [assets-v2 Release](https://github.com/rudykon/VolleyMole/releases/tag/assets-v2) 分发。运行 `volleymole assets fetch` 安装、`volleymole assets verify` 校验；默认存放于用户缓存目录，模型与比赛录像不包含在素材包中。字体许可及生成来源记录随素材包保留。
+完整二进制素材通过 [assets-v3 Release](https://github.com/rudykon/VolleyMole/releases/tag/assets-v3) 分发。运行 `volleymole assets fetch` 安装、`volleymole assets verify` 校验；默认存放于用户缓存目录，模型与比赛录像不包含在素材包中。字体许可及生成来源记录随素材包保留。
+
+## 晴空木场与潮玩波普
+
+`studio3d/` 包含 24 个动作场景的背景、前景球网和 36 组分层角色。场景分层、角色骨架与各图层的相对路径记录在 [rigs.json](studio3d/rigs.json) 和 [文件清单](studio3d/manifest.json)。渲染代码按动作选择镜头、计算关节位置与排球轨迹。插画只用于标题卡。素材包也包含水墨扩展图、Ma Shan Zheng 字体和许可。Side Out 实景片头独立分发。
 
 ## Codex 内置生图素材
 
@@ -8,7 +12,7 @@
 
 生成模式为内置工具，不使用 CLI/API 回退。使用统一的海军蓝、奶油白、橙黄、薄荷绿和珊瑚粉色系，采用手绘运动编辑插画风格。原始透明 PNG 保留 alpha 通道并复制到本目录，运行时不依赖 Codex 私有生成目录。
 
-最终提示词全文及文件路径见 [prompts.json](illustrated/prompts.json)。视频标题单独排版，不要求生图模型生成数字名次或中文标题。
+最终提示词全文及文件名见 [prompts.json](illustrated/prompts.json)。视频标题单独排版，不要求生图模型生成数字名次或中文标题。
 
 本次新增 名次横幅（`illustrated/rank_ribbon.png`）、飞扑救球（`illustrated/volley_dive.png`）、低位接球（`illustrated/volley_receive.png`）、跃起扣球（`illustrated/volley_spike.png`），同样使用 Codex 内置生图、保留原始透明通道。新增素材的完整提示词见 [prompts-ranked.json](illustrated/prompts-ranked.json)。横幅中心由程序使用站酷快乐体叠加准确的“五佳球 · 第几球／十佳球 · 第几球”，确保所有名次正确、清晰，而非让模型猜文字。
 
@@ -46,4 +50,4 @@ aurora-ball.png（`design_suites/aurora-ball.png`） 为极光棱镜套装新增
 
 字体与许可证下载自 [Google Fonts 的 ZCOOL KuaiLe 目录](https://github.com/google/fonts/tree/main/ofl/zcoolkuaile)。版权为 The ZCOOL KuaiLe Project Authors；随字体保留原始 [SIL OFL 1.1 许可证](https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/OFL.txt)，本地文件为 `fonts/OFL-ZCOOLKuaiLe.txt`。
 
-水墨中文标题使用完整 `fonts/ukai.ttc` 集合中的 AR PL UKai CN（第 0 个字面），原文件逐字节复制，未修改或裁剪。字体随 assets-v2 分发；完整 ARPHIC PUBLIC LICENSE 见 `fonts/ARPHICPL.TXT`，来源见 `fonts/NOTICE-UKai.txt`。
+水墨中文标题使用完整 `fonts/ukai.ttc` 集合中的 AR PL UKai CN（第 0 个字面），原文件逐字节复制，未修改或裁剪。字体随 assets-v3 分发；完整 ARPHIC PUBLIC LICENSE 见 `fonts/ARPHICPL.TXT`，来源见 `fonts/NOTICE-UKai.txt`。

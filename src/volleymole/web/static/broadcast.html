@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a111e">
+  <title>片头与转场 · VolleyMole</title>
+  <link rel="stylesheet" href="broadcast.css">
+  <script defer src="broadcast.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <div class="brand">
+      <img src="/static/volleymole.svg" alt="VolleyMole" width="2048" height="558">
+    </div>
+    <a href="/#venues" id="back">返回场馆漫游</a>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div><p class="eyebrow">SIDE OUT</p><h1>片头与转场</h1></div>
+      <div class="switch" aria-label="素材画幅" role="group">
+        <button type="button" id="portrait" aria-pressed="true"><i></i>竖屏 9∶16</button>
+        <button type="button" id="landscape" aria-pressed="false"><i></i>横屏 16∶9</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section aria-labelledby="current">
+        <div class="screen">
+          <video id="player" controls preload="metadata" playsinline aria-label="素材预览"></video>
+        </div>
+        <div class="steps">
+          <button id="prev" type="button" aria-label="上一帧">‹</button>
+          <output id="frame" for="scrub">1 / 840</output>
+          <button id="next" type="button" aria-label="下一帧">›</button>
+          <input id="scrub" type="range" min="1" max="840" step="1" value="1" aria-label="逐帧查看">
+          <select id="quality" aria-label="播放清晰度" hidden>
+            <option value="preview">720p</option>
+            <option value="4k">4K</option>
+          </select>
+          <button id="repeat" type="button" aria-pressed="false">循环</button>
+        </div>
+        <section id="mixer" aria-labelledby="mix-title">
+          <div class="mix-row">
+            <div class="mix-caption">
+              <h2 id="mix-title">配乐</h2>
+              <span id="song" aria-live="polite"></span>
+            </div>
+            <button id="audition" type="button" aria-pressed="false">连听五版 · 20 秒</button>
+          </div>
+          <div id="cue-style" role="group" aria-label="转场和排名卡配乐" hidden>
+            <button id="regular" type="button" aria-pressed="true">常规版</button>
+            <button id="comic" type="button" aria-pressed="false">五大囧</button>
+          </div>
+          <div id="scores" role="group" aria-label="切换配乐"></div>
+        </section>
+        <div class="info">
+          <div><h2 id="current" aria-live="polite">全片预览</h2><p id="spec"></p></div>
+          <a id="download" class="primary" download>下载 4K</a>
+        </div>
+        <p class="note" id="note"></p>
+        <p class="notice" id="error" hidden>当前浏览器无法播放这个视频。请下载 MP4，在本地播放器中查看。</p>
+      </section>
+      <aside aria-label="选择片段">
+        <div id="clips"></div>
+      </aside>
+    </div>
+    <section class="assets" aria-labelledby="assets-title">
+      <h2 id="assets-title">剪辑文件</h2>
+      <div class="links" id="links"></div>
+      <p class="notice" id="use"></p>
+    </section>
+    <section class="stems" aria-labelledby="sound-title">
+      <h2 id="sound-title">独立音轨</h2>
+      <div id="tracks"></div>
+      <p class="notice">《五大囧》有四组喜剧配乐。每组分别为片头、一秒转场和三秒排名卡编写。选「场馆声」可单独听场馆回响和动作音效。独立音轨均为 48 kHz、24 位立体声 WAV。</p>
+    </section>
+    <footer><span>VolleyMole &nbsp; / &nbsp; Blender · Cycles</span></footer>
+  </main>
+</body>
+</html>

@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from .common import APP, digest, read_json, save_json
+from . import side_out
 from .events import windows, merge_events, select_events, score_event, WEIGHTS
 from .semantic import bounded_map, understand_context
 
@@ -181,7 +182,13 @@ class Discovery:
         jobs.extend(j for j in local_jobs if j['end']-j['start']<=self.args.max_review_sec)
         # Review likely selections first; every candidate may get one review,
         # never an agent loop or another final ranking API request.
-        potential = {e['event_id']: max((e['dimensions'][k]['value'] or 0) for k in e['dimensions']) for e in events}
+        collections = ('highlights', 'bloopers') if self.args.collection == 'both' else (self.args.collection,)
+        def priority(event):
+            scores = [score_event(event, c, manifest['config'].get('event_weights', WEIGHTS)[c],
+                manifest['config'].get('event_preferences', {}).get(c))
+                for c in collections if c != 'highlights' or event['is_rally'] is True]
+            return max((s['score'] or 0 for s in scores if not s['exclusion_reasons']), default=0)
+        potential = {e['event_id']: priority(e) for e in events}
         jobs.sort(key=lambda j: (-potential.get(j['id'], 0), j['start']))
         records = None
         analytics = self.directory/'analytics/detections.jsonl'
@@ -212,7 +219,8 @@ class Discovery:
         timeline = merge_events(timeline)
         for event in timeline:
             event['scores'] = {c: score_event(event, c,
-                manifest['config'].get('event_weights', WEIGHTS)[c]) for c in WEIGHTS}
+                manifest['config'].get('event_weights', WEIGHTS)[c],
+                manifest['config'].get('event_preferences', {}).get(c)) for c in WEIGHTS}
         failed_ids = {f['job'] for f in failures}
         failures += [{'job': j['id'], 'status': 'unreviewed', 'error': 'deadline_or_disabled'} for j in jobs
                      if j['id'] not in reviewed_ids|failed_ids]
@@ -278,13 +286,15 @@ def collection_artifacts(manifest, timeline, directory, collection, top_k):
     # expansion occurs before selection so disjointness is checked afterwards.
     if collection == 'highlights':
         for e in candidates:
+            e['ranking_duration_sec'] = e['end_sec']-e['start_sec']
             for r in manifest['rallies']:
                 if e['source_id'] == r.get('source_id', 'single') and max(e['start_sec'], r['start_sec']) < min(e['end_sec'], r['end_sec']):
                     e['start_sec'] = min(e['start_sec'], r['start_sec']); e['end_sec'] = max(e['end_sec'], r['end_sec'])
                     e['clip_start_sec'] = min(e['clip_start_sec'], r['safe_start_sec'])
                     e['clip_end_sec'] = max(e['clip_end_sec'], r['safe_end_sec'])
     selected = select_events(candidates, collection, 5 if collection == 'bloopers' else top_k,
-        manifest['config'].get('event_weights', WEIGHTS)[collection], manifest['config'].get('event_score_threshold', 55))
+        manifest['config'].get('event_weights', WEIGHTS)[collection], manifest['config'].get('event_score_threshold', 55),
+        manifest['config'].get('event_preferences', {}).get(collection))
     requested = 5 if collection == 'bloopers' else top_k
     analysis = analysis_summary(timeline)
     shortage = f'符合证据和完整性要求的素材只有 {len(selected)} 段，未凑数。' if len(selected) < requested else None
@@ -370,6 +380,7 @@ def complete_collections(args, manifest, timeline, directory):
                 rendered = read_json(target/f'render_report{suffix}.json')
                 return rendered['output'], [rendered['output'], target/f'render_report{suffix}.json']+[s['path'] for s in rendered.get('segments', rendered['clips'])]
             signature = {'decision': digest(target/'edit_decision.json'), 'manifest': digest(target/'match_manifest.json'),
+                **side_out.config_from(args),
                 'replay_review':digest(target/'replay_reviews.json'),
                 'replays':getattr(args,'replays',True),'replay_speed':getattr(args,'replay_speed',2/3),
                 'code': {p.name: digest(p) for p in APP.glob('*.py')}, 'fonts': font_fingerprint(args.font),

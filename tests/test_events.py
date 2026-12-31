@@ -93,11 +93,17 @@ class EventTests(unittest.TestCase):
         self.assertEqual(score_event(e,'highlights'),before)
         self.assertEqual(score_event(e,'bloopers')['score'],85.)
 
-    def test_linked_laughter_can_qualify_an_ordinary_serve_error(self):
+    def test_serve_error_is_excluded_even_with_maximum_humor_and_laughter(self):
         e=timeline_event(event_type='serve_error',laughter_linked=True)
         e['dimensions']['unexpected_contrast']['value']=1
         e['dimensions']['related_laughter']['value']=3
-        self.assertEqual(len(select_events([e],'bloopers',5)),1)
+        self.assertEqual(select_events([e],'bloopers',5),[])
+        e['dimensions']['related_laughter']['value']=4
+        e['dimensions']['narrative']['value']=4
+        e['dimensions']['player_reaction']['value']=4
+        e['dimensions']['unexpected_contrast']['value']=4
+        self.assertEqual(score_event(e,'bloopers')['exclusion_reasons'],['serve_error'])
+        self.assertEqual(select_events([e],'bloopers',5),[])
         e['laughter_linked']=False
         self.assertEqual(select_events([e],'bloopers',5),[])
         e['laughter_linked']=None

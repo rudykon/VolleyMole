@@ -11,6 +11,7 @@ from unittest.mock import patch
 import numpy as np
 
 from volleymole.common import APP, save_json
+from volleymole.model_catalog import CATALOG
 from volleymole.models import ModelRegistry
 from volleymole.video import FramePacket, chunks
 from volleymole.state_model import uniform_indices
@@ -47,6 +48,104 @@ class RegistryTests(unittest.TestCase):
         self.registry.entries['test']['path'] = '../escape.onnx'
         with self.assertRaises(ValueError):
             self.registry.target('test')
+
+    def test_local_training_manifest_is_explicit_and_hash_checked(self):
+        with patch.dict('os.environ', {'VOLLEYMOLE_MODELS': str(self.registry.directory),
+                                      'VOLLEYMOLE_MODEL_MANIFEST': str(self.spec)}):
+            registry = ModelRegistry()
+            self.assertEqual(registry.entries, self.registry.entries)
+            registry.install('test', io.BytesIO(self.data))
+            self.assertIn('test', registry.verify())
+            registry.target('test').write_bytes(b'x' * len(self.data))
+            with self.assertRaises(ValueError):
+                registry.verify()
+            with self.assertRaisesRegex(ValueError, '本地权重'):
+                registry.fetch()
+            self.assertIn('vball', ModelRegistry(manifest=APP/'model_manifest.json').entries)
+
+    def test_model_id_and_slot_share_a_verified_file_in_both_layouts(self):
+        model_id = 'ball-tracking-vballnetv1-seq9'
+        sha = hashlib.sha256(self.data).hexdigest()
+        model = {**CATALOG[model_id], 'sha256': sha}
+        entry = {'path':'tracker/tracker.onnx','legacy_path':'vball.onnx','bytes':len(self.data),'sha256':sha}
+        save_json(self.spec, {'models':{'vball':entry},'downloads':{}})
+        with patch.dict(CATALOG, {model_id:model}):
+            registry = ModelRegistry(self.root, self.spec)
+            legacy = self.root/'vball.onnx'
+            legacy.write_bytes(self.data)
+            self.assertEqual(registry.target(model_id), legacy)
+            self.assertEqual(registry.verify(['vball']), registry.verify([model_id]))
+            self.assertEqual(registry.verify()['vball']['model_id'], model_id)
+            registry.install(model_id, io.BytesIO(self.data))
+            canonical = self.root/'tracker/tracker.onnx'
+            self.assertEqual(registry.target('vball'), canonical)
+            canonical.write_bytes(b'x'*len(self.data))
+            with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+                registry.verify([model_id])
+
+    def test_state_id_verifies_all_parts_and_chooses_one_layout(self):
+        model_id = 'rally-state-videomae-base'
+        files = {'state_processor':'preprocessor_config.json','state_config':'config.json',
+                 'state_weights':'model.safetensors'}
+        sha = hashlib.sha256(self.data).hexdigest()
+        entries = {slot:{'path':f'named/{path}','legacy_path':f'state/{path}','sha256':sha,'bytes':len(self.data)}
+                   for slot,path in files.items()}
+        save_json(self.spec, {'models':entries,'downloads':{}})
+        model = {**CATALOG[model_id], 'sha256':sha,
+                 'companions':{path:{'bytes':len(self.data),'sha256':sha}
+                               for slot,path in files.items() if slot != 'state_weights'}}
+        (self.root/'state').mkdir()
+        for name in files.values():
+            (self.root/'state'/name).write_bytes(self.data)
+        with patch.dict(CATALOG, {model_id:model}):
+            registry = ModelRegistry(self.root, self.spec)
+            self.assertEqual(set(registry.verify([model_id])), set(files))
+            self.assertEqual([r['id'] for r in registry.inventory() if r['managed']], [model_id])
+            (self.root/'named').mkdir()
+            (self.root/'named/model.safetensors').write_bytes(self.data)
+            with self.assertRaisesRegex(FileNotFoundError, 'state_config'):
+                registry.verify([model_id])
+            for slot in ('state_processor','state_config'):
+                registry.install(slot, io.BytesIO(self.data))
+            self.assertEqual(set(registry.fetch([model_id])), set(files))
+            # A full fetch also repairs an old directory with one missing component.
+            missing_root = self.root/'incomplete'
+            (missing_root/'state').mkdir(parents=True)
+            archive = io.BytesIO()
+            with zipfile.ZipFile(archive, 'w') as bundle:
+                for slot, filename in files.items():
+                    bundle.writestr(filename, self.data)
+                    entries[slot].update(download='state-zip', member=filename)
+                    if slot != 'state_processor':
+                        (missing_root/'state'/filename).write_bytes(self.data)
+            save_json(self.spec, {'models':entries, 'downloads':{'state-zip':{
+                'url':'https://example.invalid/state.zip','format':'zip','max_bytes':4096}}})
+            incomplete = ModelRegistry(missing_root, self.spec)
+            with patch('volleymole.models.shutil.which', return_value=None), \
+                    patch('volleymole.models.urlopen', return_value=io.BytesIO(archive.getvalue())):
+                recovered = incomplete.fetch([model_id])
+            self.assertEqual(set(recovered), set(files))
+            self.assertEqual({Path(row['path']).parent for row in recovered.values()}, {missing_root/'named'})
+            entries['state_config']['sha256'] = '0'*64
+            save_json(self.spec, {'models':entries, 'downloads':{}})
+            with self.assertRaisesRegex(ValueError, 'state_config'):
+                ModelRegistry(self.root, self.spec)
+
+    def test_custom_weight_cannot_claim_registered_identity(self):
+        model_id = 'rally-state-videomae-base'
+        known = CATALOG[model_id]['sha256']
+        entry = {'path':'other.safetensors','bytes':len(self.data),'sha256':hashlib.sha256(self.data).hexdigest()}
+        # An old manifest may reuse a known sidecar or specify only the short slot names.
+        entries = {'state_weights':entry, 'state_config':{'path':'config.json', 'bytes':3, 'sha256':known}}
+        save_json(self.spec, {'models':entries,'downloads':{}})
+        registry = ModelRegistry(self.root, self.spec)
+        row = next(r for r in registry.inventory() if r['managed'])
+        self.assertEqual(row['variant'], 'custom')
+        self.assertNotEqual(row['id'], model_id)
+        entries['state_config']['model_id'] = model_id
+        save_json(self.spec, {'models':entries,'downloads':{}})
+        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            ModelRegistry(self.root, self.spec)
 
     def test_zip_fetch_reads_only_pinned_member_without_extractall(self):
         data = io.BytesIO()

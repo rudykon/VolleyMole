@@ -8,6 +8,12 @@ import time
 import numpy as np
 
 
+def sound_label_path(model, installed_model):
+    """Use custom weights' own labels when present, otherwise the installed class order."""
+    sibling = model.with_suffix('.labels.json')
+    return sibling if sibling.is_file() else installed_model.with_suffix('.labels.json')
+
+
 def cached_audio(source, cache, deadline, fresh=False):
     """Share decoded PCM and match-background measurements across top-k outputs."""
     from .common import APP, digest, read_json, save_json

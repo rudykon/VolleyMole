@@ -176,17 +176,23 @@ def font_fingerprint(*preferred):
             'assets': [identity(p) for p in font_assets(*preferred)]}
 
 
-def validate_render_fonts(decision, font_path, style='classic', title_template='legacy'):
+def validate_render_fonts(decision, font_path, style='classic', title_template='legacy', design_suite='custom'):
     """Preflight every displayed title before starting any video encoders."""
     from .title_templates import get_template, format_title
-    from .presentation import lively_title
+    from .presentation import edit_title
     from .illustrated import TITLE_FONT
     primary = Path(font_path) if style=='classic' else (
         TITLE_FONT if title_template=='legacy' else get_template(title_template).font)
     rows = []
     display_rows = []
     for item in decision['selected']:
-        text = item['title'] if style=='classic' or decision.get('collection')=='bloopers' else lively_title(item, title_template)
+        text = item['title'] if style=='classic' else edit_title(item,decision.get('collection'),title_template,design_suite)
+        if design_suite=='side-out':
+            from .broadcast_type import FONT
+            if missing_glyphs(text, FONT):
+                raise ValueError(f'场馆动态标题字体不支持第 {item["rank"]} 条标题中的部分字符')
+            display_rows.append({'rank':item['rank'],'text':text,
+                                 'requested_font':str(FONT),'resolved_font':str(FONT)})
         key = _resolve_key(text, primary)
         rows.append({'rank': item['rank'], 'text': text, 'requested_font': str(primary),
             'resolved_font': key[0], 'face_index': _face_index(key),

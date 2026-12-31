@@ -22,6 +22,10 @@ TRANSITION_RAMP_FRAMES=12
 def asset_paths(art_theme='default',title_template='legacy',transition_style='fade',design_suite='custom'):
     from .transitions import transition_assets
     from .design_suites import suite_assets
+    if design_suite=='side-out':
+        from .side_out import assets
+        return list(dict.fromkeys([*assets(), LOGO_SOURCE, LOGO_PNG, APP/'art_themes.py',
+                                   *template_assets(title_template), *suite_assets(design_suite)]))
     root=get_theme(art_theme).root
     return [*font_assets(TITLE_FONT),LOGO_SOURCE,LOGO_PNG,APP/'rasterize_logo.py',APP/'art_themes.py']+[root/f'{name}.png' for name in ART_NAMES]+template_assets(title_template)+transition_assets(transition_style)+suite_assets(design_suite)
 

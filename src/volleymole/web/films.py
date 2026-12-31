@@ -97,7 +97,7 @@ def entries(workspace):
         rows.append({'id': data['id'], 'film_id': data['id'], 'name': data['title'] + '.mp4',
                      'title': data['title'], 'path': str(SHELF / data['id'] / 'video.mp4'),
                      'size': data['video']['bytes'], 'modified': data['created_at'],
-                     'category': 'outputs', 'kind': 'video'})
+                     'category': 'outputs', 'kind': 'video', 'collection': data['collection']})
     return sorted(rows, key=lambda r: (-r['modified'], r['id']))
 
 
@@ -146,8 +146,14 @@ def verification(workspace, run, source, source_hash):
 
 
 def publish(workspace, source, *, title, run=None, inherited=None, cancelled=None):
-    """Build a complete package in staging; atomically expose it after all checks."""
     source = workspace.path(str(source), exist=True)
+    return publish_file(workspace, source, title=title, run=run, inherited=inherited, cancelled=cancelled)
+
+
+def publish_file(workspace, source, *, title, run=None, inherited=None, cancelled=None, verified_sha256=None):
+    """Package a file already authorized by the caller. Bind any decode check to its exact bytes."""
+    if not source.is_relative_to(workspace.root) or source.resolve() != source:
+        raise ValueError('成片必须来自工作区内的实际文件')
     if source.suffix.lower() != '.mp4' or not source.is_file():
         raise ValueError('收录需要已完成的 MP4 成片')
     with LOCK:
@@ -155,6 +161,8 @@ def publish(workspace, source, *, title, run=None, inherited=None, cancelled=Non
             raise ValueError('已取消成片收录')
         original = (source.stat().st_size, source.stat().st_mtime_ns)
         source_hash = sha256(source)
+        if verified_sha256 is not None and verified_sha256 != source_hash:
+            raise ValueError('成片在校验后发生变化')
         film_id = source_hash[:24]
         destination = folder(workspace, film_id)
         if destination.exists():
@@ -186,7 +194,8 @@ def publish(workspace, source, *, title, run=None, inherited=None, cancelled=Non
                         'created_at': time.time(), 'match_date': delivery.get('day') or config.get('date') or inherited.get('match_date'),
                         'collection': decision.get('collection', inherited.get('collection', 'highlights')),
                         'design_suite': delivery.get('design_suite') or config.get('design_suite') or inherited.get('design_suite'),
-                        'verification': verification(workspace, run, source, source_hash) if run else 'unknown',
+                        'verification': ('passed' if verified_sha256 else
+                                         verification(workspace, run, source, source_hash) if run else 'unknown'),
                         'video': exported | {'file': 'video.mp4', 'bytes': video.stat().st_size,
                                             'sha256': sha256(video)},
                         'poster': {'file': 'poster.jpg', 'bytes': poster.stat().st_size},
@@ -243,6 +252,21 @@ def publish_job(root, job, log='', cancelled=None):
         return publish_run(workspace, values.get('output'), title=title,
                            started=job.get('started_at') or job.get('created_at', 0),
                            reused=bool(re.search(r'\[render(?:_lively)?\] 复用已验证结果', log)), cancelled=cancelled)
+    if job.get('command') == 'broadcast' and job.get('subcommand') == 'assemble':
+        source = workspace.path(values.get('movie'), exist=True)
+        output = workspace.path(values.get('output'), exist=True)
+        proof = read(workspace, output.with_suffix('.broadcast.json'))
+        if (not proof.get('sha256') or proof.get('complete_decode') != 'passed'
+                or proof.get('output') != output.name or proof.get('source') != source.name
+                or proof.get('source_sha256') != sha256(source)):
+            return []
+        if source.parent.parent == workspace.root / SHELF and source.name == 'video.mp4':
+            original = detail(workspace, source.parent.name)
+        else:
+            original = {'title': source.stem, 'collection': proof.get('collection', 'highlights'),
+                        'highlights': [{'rank': row['rank'], 'title': row['title']} for row in proof['cards']]}
+        return [publish_file(workspace, output, title=original['title'] + ' · 场馆版',
+                             inherited=original, cancelled=cancelled, verified_sha256=proof['sha256'])]
     if job.get('command') == 'meme-audio':
         source = workspace.path(values.get('video'), exist=True)
         if source.parent.parent != workspace.root / SHELF or source.name != 'video.mp4':

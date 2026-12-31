@@ -37,9 +37,10 @@ def rule_decision(candidates, top_k):
     titles=['多拍攻防','连续往返','防守与配合','耐心组织','攻防交锋']
     for rank,r in enumerate(selected,1):
         m=r['ball_metrics']
+        spikes=sum(e['action']=='spike' for e in r.get('action_events',[]))
         result.append({'rank':rank,'rally_id':r['rally_id'],'clip_start_sec':r['safe_start_sec'],'clip_end_sec':r['safe_end_sec'],
                        'title':titles[(rank-1)%len(titles)],
-                       'reason':f"持续 {r['duration_sec']:.1f} 秒，有效球轨迹 {m['visible_ratio']:.0%}，轨迹转折 {m['trajectory_changes']} 次；规则评分 {r['rule_score']:.1f}。动作与得分未经语义确认。",
+                       'reason':f"持续 {r['duration_sec']:.1f} 秒，有效球轨迹 {m['visible_ratio']:.0%}，轨迹转折 {m['trajectory_changes']} 次，扣球候选 {spikes} 次；规则评分 {r['rule_score']:.1f}。动作与得分未经语义确认。",
                        'confidence':round(min(.85,.4+.4*m['visible_ratio']),3)})
     return {'title':f'比赛{top_k}佳球','selected':result}
 

@@ -11,6 +11,7 @@ from .common import APP,ROOT,Stages,digest,read_json,save_json,run
 from .run_match import argument_parser,verify,validate_event_arguments,resolved_analysis_mode
 from .sources import source_for
 from .font_support import font_fingerprint
+from . import side_out
 
 VIDEO_EXTENSIONS={'.mp4','.mov','.mkv','.avi','.m4v','.webm','.mts','.m2ts'}
 NAME=re.compile(r'^(\d{4})\.(\d{1,2})\.(\d{1,2})\.(\d+)$')
@@ -144,6 +145,7 @@ def execute_match(args,day,sets):
         from .replay_stage import config_from as replay_config
         save_json(directory/'run_config.json',{'mode':'date_grouped_match','date':day,'top_k':args.top_k,
             'template':getattr(args,'template_snapshot',None),
+            **side_out.config_from(args),
             **replay_config(args),
             'collection':args.collection,'analysis_mode':args.analysis_mode,'analysis_timeout':args.analysis_timeout,
             'review_budget_fraction':args.review_budget_fraction,'budget_scope':'per_source',

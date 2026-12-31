@@ -1,4 +1,4 @@
-"""Synthetic regressions for the complete-rally policy from commit 4399475."""
+"""Synthetic regressions for complete rallies and evidence-based local preferences."""
 import unittest
 
 import numpy as np
@@ -62,7 +62,7 @@ class RallyRecoveryTests(unittest.TestCase):
             self.assertTrue(loose['eligible'])
             self.assertIn('有效球轨迹不足，需要事件复核', loose['discovery_warnings'])
 
-    def test_rally_components_and_sparse_player_penalty_equal_historical_formula(self):
+    def test_spike_preference_preserves_components_and_sparse_player_penalty(self):
         # Two players in rally one, six elsewhere: exercise the cubic quality
         # factor as well as duration, multiple turns, and three action groups.
         for record, time in zip(self.records, self.pts):
@@ -85,7 +85,8 @@ class RallyRecoveryTests(unittest.TestCase):
             # flight is above the historical cap.
             self.assertGreater(rally['ball_metrics']['flight_ratio'], .55)
             self.assertEqual(rally['ball_metrics']['low_ball_ratio'], 0)
-            features = {'duration': min(rally['duration_sec']/28, 1), 'flight': 1.,
+            features = {'duration': min(rally['duration_sec']/self.config['rally_duration_full_sec'], 1), 'flight': 1.,
+                'spike': min(sum(e['action']=='spike' for e in rally['action_events'])/2, 1),
                 'turns': min(rally['ball_metrics']['trajectory_changes']/12, 1),
                 'actions': min(len(rally['action_events'])/5, 1), 'coverage': coverage,
                 'participation': min(participating, 1)}
@@ -99,7 +100,8 @@ class RallyRecoveryTests(unittest.TestCase):
             if quality<1:
                 saw_sparse = True
                 self.assertEqual(len(rally['action_events']), 3)
-                self.assertEqual(rally['score_components']['actions'], 6.)
+                self.assertEqual(rally['score_components']['actions'], .6*self.config['weights']['actions'])
+                self.assertEqual(rally['score_components']['spike'], .5*self.config['weights']['spike'])
                 self.assertLess(rally['rule_score'], sum(expected.values()))
         self.assertTrue(saw_sparse)
 

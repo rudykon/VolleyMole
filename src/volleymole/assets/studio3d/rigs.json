@@ -1,0 +1,6186 @@
+{
+  "version": 9,
+  "sunlit_spike": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      299.6,
+      313.6
+    ],
+    "rest_foot_y": 517.44,
+    "rest_head_y": 82.88,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      215.04,
+      85.12
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "sunlit_spike_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          194,
+          116
+        ],
+        "size": [
+          59,
+          62
+        ],
+        "pivot": [
+          243.04,
+          125.44
+        ]
+      },
+      {
+        "name": "tail_tip",
+        "file": "sunlit_spike_rig/tail_tip.png",
+        "parent": "tail_base",
+        "offset": [
+          176,
+          150
+        ],
+        "size": [
+          58,
+          72
+        ],
+        "pivot": [
+          215.04,
+          161.28
+        ]
+      },
+      {
+        "name": "l_upper",
+        "file": "sunlit_spike_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          294,
+          125
+        ],
+        "size": [
+          119,
+          63
+        ],
+        "pivot": [
+          320.32,
+          166.88
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_spike_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          387,
+          64
+        ],
+        "size": [
+          100,
+          90
+        ],
+        "pivot": [
+          398.72,
+          138.88
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_spike_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          275,
+          301
+        ],
+        "size": [
+          76,
+          137
+        ],
+        "pivot": [
+          318.08,
+          333.2
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_spike_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          204,
+          411
+        ],
+        "size": [
+          124,
+          119
+        ],
+        "pivot": [
+          297.92,
+          423.36
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_spike_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          212,
+          294
+        ],
+        "size": [
+          93,
+          130
+        ],
+        "pivot": [
+          271.6,
+          325.92
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_spike_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          103,
+          348
+        ],
+        "size": [
+          157,
+          89
+        ],
+        "pivot": [
+          232.96,
+          404.32
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_spike_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          236,
+          80
+        ],
+        "size": [
+          86,
+          109
+        ],
+        "pivot": [
+          282.8,
+          165.76
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_spike_rig/torso.png",
+        "parent": null,
+        "offset": [
+          222,
+          157
+        ],
+        "size": [
+          134,
+          201
+        ],
+        "pivot": [
+          299.6,
+          313.6
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_spike_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          163,
+          152
+        ],
+        "size": [
+          96,
+          56
+        ],
+        "pivot": [
+          244.16,
+          182.56
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_spike_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          164,
+          57
+        ],
+        "size": [
+          77,
+          123
+        ],
+        "pivot": [
+          174.72,
+          165.76
+        ]
+      }
+    ]
+  },
+  "sunlit_block": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      286.72,
+      336.0
+    ],
+    "rest_foot_y": 525.28,
+    "rest_head_y": 107.52,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      237.44,
+      66.08
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_block_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          286,
+          127
+        ],
+        "size": [
+          85,
+          86
+        ],
+        "pivot": [
+          316.96,
+          184.8
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_block_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          343,
+          48
+        ],
+        "size": [
+          80,
+          108
+        ],
+        "pivot": [
+          356.16,
+          141.12
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_block_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          195,
+          131
+        ],
+        "size": [
+          80,
+          92
+        ],
+        "pivot": [
+          243.04,
+          193.76
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_block_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          195,
+          40
+        ],
+        "size": [
+          72,
+          119
+        ],
+        "pivot": [
+          206.08,
+          144.48
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_block_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          281,
+          341
+        ],
+        "size": [
+          58,
+          93
+        ],
+        "pivot": [
+          309.12,
+          374.08
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_block_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          238,
+          396
+        ],
+        "size": [
+          93,
+          133
+        ],
+        "pivot": [
+          303.52,
+          417.76
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_block_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          215,
+          332
+        ],
+        "size": [
+          65,
+          99
+        ],
+        "pivot": [
+          253.12,
+          364.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_block_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          170,
+          392
+        ],
+        "size": [
+          92,
+          141
+        ],
+        "pivot": [
+          234.08,
+          413.28
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_block_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          242,
+          108
+        ],
+        "size": [
+          63,
+          95
+        ],
+        "pivot": [
+          277.76,
+          182.56
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_block_rig/torso.png",
+        "parent": null,
+        "offset": [
+          231,
+          174
+        ],
+        "size": [
+          109,
+          215
+        ],
+        "pivot": [
+          286.72,
+          336.0
+        ]
+      }
+    ]
+  },
+  "sunlit_set": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      297.92,
+      336.0
+    ],
+    "rest_foot_y": 510.72,
+    "rest_head_y": 107.52,
+    "contact_bone": "l_forearm",
+    "contact_local": [
+      305.2,
+      82.88
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_set_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          303,
+          147
+        ],
+        "size": [
+          82,
+          77
+        ],
+        "pivot": [
+          333.76,
+          197.12
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_set_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          312,
+          64
+        ],
+        "size": [
+          73,
+          110
+        ],
+        "pivot": [
+          370.72,
+          160.16
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_set_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          193,
+          169
+        ],
+        "size": [
+          80,
+          62
+        ],
+        "pivot": [
+          248.64,
+          210.56
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_set_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          193,
+          72
+        ],
+        "size": [
+          69,
+          124
+        ],
+        "pivot": [
+          202.72,
+          182.56
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_set_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          288,
+          317
+        ],
+        "size": [
+          63,
+          121
+        ],
+        "pivot": [
+          319.2,
+          349.44
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_set_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          245,
+          400
+        ],
+        "size": [
+          98,
+          123
+        ],
+        "pivot": [
+          316.96,
+          420.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_set_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          228,
+          316
+        ],
+        "size": [
+          73,
+          117
+        ],
+        "pivot": [
+          269.92,
+          348.32
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_set_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          168,
+          398
+        ],
+        "size": [
+          110,
+          123
+        ],
+        "pivot": [
+          249.76,
+          415.52
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_set_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          222,
+          105
+        ],
+        "size": [
+          118,
+          128
+        ],
+        "pivot": [
+          290.08,
+          199.36
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_set_rig/torso.png",
+        "parent": null,
+        "offset": [
+          238,
+          183
+        ],
+        "size": [
+          113,
+          186
+        ],
+        "pivot": [
+          297.92,
+          336.0
+        ]
+      }
+    ]
+  },
+  "sunlit_serve": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      286.72,
+      333.76
+    ],
+    "rest_foot_y": 523.04,
+    "rest_head_y": 66.08,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      182.56,
+      115.36
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_serve_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          287,
+          115
+        ],
+        "size": [
+          125,
+          80
+        ],
+        "pivot": [
+          320.32,
+          170.24
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_serve_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          380,
+          54
+        ],
+        "size": [
+          106,
+          92
+        ],
+        "pivot": [
+          395.36,
+          129.92
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_serve_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          277,
+          349
+        ],
+        "size": [
+          65,
+          101
+        ],
+        "pivot": [
+          309.12,
+          380.8
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_serve_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          203,
+          411
+        ],
+        "size": [
+          128,
+          122
+        ],
+        "pivot": [
+          300.16,
+          431.2
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_serve_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          197,
+          332
+        ],
+        "size": [
+          86,
+          96
+        ],
+        "pivot": [
+          249.76,
+          364.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_serve_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          101,
+          367
+        ],
+        "size": [
+          140,
+          81
+        ],
+        "pivot": [
+          215.04,
+          409.92
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_serve_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          215,
+          64
+        ],
+        "size": [
+          89,
+          127
+        ],
+        "pivot": [
+          273.28,
+          164.64
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_serve_rig/torso.png",
+        "parent": null,
+        "offset": [
+          200,
+          156
+        ],
+        "size": [
+          147,
+          243
+        ],
+        "pivot": [
+          286.72,
+          333.76
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_serve_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          140,
+          177
+        ],
+        "size": [
+          99,
+          49
+        ],
+        "pivot": [
+          225.12,
+          194.88
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_serve_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          140,
+          86
+        ],
+        "size": [
+          76,
+          130
+        ],
+        "pivot": [
+          152.32,
+          199.36
+        ]
+      }
+    ]
+  },
+  "kinetic_dive": {
+    "canvas_size": [
+      645,
+      363
+    ],
+    "root_pivot": [
+      276.0,
+      218.4
+    ],
+    "rest_foot_y": 310.08,
+    "rest_head_y": 50.88,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      509.76,
+      213.12
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "kinetic_dive_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          305,
+          56
+        ],
+        "size": [
+          102,
+          72
+        ],
+        "pivot": [
+          380.16,
+          79.2
+        ]
+      },
+      {
+        "name": "tail_tip",
+        "file": "kinetic_dive_rig/tail_tip.png",
+        "parent": "tail_base",
+        "offset": [
+          282,
+          68
+        ],
+        "size": [
+          72,
+          60
+        ],
+        "pivot": [
+          335.04,
+          95.04
+        ]
+      },
+      {
+        "name": "far_arm",
+        "file": "kinetic_dive_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          426,
+          159
+        ],
+        "size": [
+          132,
+          77
+        ],
+        "pivot": [
+          450.24,
+          176.64
+        ],
+        "aim_target_bone": "near_arm",
+        "aim_target_local": [
+          533.76,
+          218.88
+        ]
+      },
+      {
+        "name": "bot_thigh",
+        "file": "kinetic_dive_rig/bot_thigh.png",
+        "parent": "torso",
+        "offset": [
+          203,
+          212
+        ],
+        "size": [
+          101,
+          99
+        ],
+        "pivot": [
+          268.8,
+          245.76
+        ]
+      },
+      {
+        "name": "bot_shin",
+        "file": "kinetic_dive_rig/bot_shin.png",
+        "parent": "bot_thigh",
+        "offset": [
+          98,
+          247
+        ],
+        "size": [
+          149,
+          76
+        ],
+        "pivot": [
+          230.4,
+          282.24
+        ]
+      },
+      {
+        "name": "top_thigh",
+        "file": "kinetic_dive_rig/top_thigh.png",
+        "parent": "torso",
+        "offset": [
+          157,
+          182
+        ],
+        "size": [
+          127,
+          69
+        ],
+        "pivot": [
+          249.6,
+          204.0
+        ]
+      },
+      {
+        "name": "top_shin",
+        "file": "kinetic_dive_rig/top_shin.png",
+        "parent": "top_thigh",
+        "offset": [
+          57,
+          143
+        ],
+        "size": [
+          145,
+          106
+        ],
+        "pivot": [
+          184.8,
+          220.8
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_dive_rig/torso.png",
+        "parent": null,
+        "offset": [
+          235,
+          115
+        ],
+        "size": [
+          240,
+          164
+        ],
+        "pivot": [
+          276.0,
+          218.4
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_dive_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          365,
+          49
+        ],
+        "size": [
+          106,
+          115
+        ],
+        "pivot": [
+          405.12,
+          147.84
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_dive_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          382,
+          170
+        ],
+        "size": [
+          192,
+          92
+        ],
+        "pivot": [
+          405.12,
+          189.12
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_dive_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          381,
+          168
+        ],
+        "size": [
+          39,
+          42
+        ],
+        "pivot": [
+          276.0,
+          218.4
+        ]
+      }
+    ]
+  },
+  "kinetic_spike": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      286.72,
+      348.32
+    ],
+    "rest_foot_y": 517.44,
+    "rest_head_y": 66.08,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      169.12,
+      143.36
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "kinetic_spike_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          316,
+          161
+        ],
+        "size": [
+          103,
+          73
+        ],
+        "pivot": [
+          348.32,
+          206.08
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "kinetic_spike_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          385,
+          121
+        ],
+        "size": [
+          95,
+          76
+        ],
+        "pivot": [
+          399.84,
+          175.84
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_spike_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          267,
+          355
+        ],
+        "size": [
+          71,
+          102
+        ],
+        "pivot": [
+          303.52,
+          389.76
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_spike_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          196,
+          409
+        ],
+        "size": [
+          130,
+          118
+        ],
+        "pivot": [
+          295.68,
+          428.96
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_spike_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          194,
+          337
+        ],
+        "size": [
+          93,
+          97
+        ],
+        "pivot": [
+          249.76,
+          372.96
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_spike_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          114,
+          344
+        ],
+        "size": [
+          140,
+          90
+        ],
+        "pivot": [
+          225.12,
+          404.32
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_spike_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          197,
+          62
+        ],
+        "size": [
+          128,
+          168
+        ],
+        "pivot": [
+          276.64,
+          204.96
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_spike_rig/torso.png",
+        "parent": null,
+        "offset": [
+          176,
+          187
+        ],
+        "size": [
+          189,
+          214
+        ],
+        "pivot": [
+          286.72,
+          348.32
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "kinetic_spike_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          152,
+          215
+        ],
+        "size": [
+          69,
+          42
+        ],
+        "pivot": [
+          203.84,
+          235.2
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "kinetic_spike_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          139,
+          119
+        ],
+        "size": [
+          59,
+          131
+        ],
+        "pivot": [
+          163.52,
+          236.32
+        ]
+      },
+      {
+        "name": "r_cuff_lip",
+        "file": "kinetic_spike_rig/r_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          195,
+          210
+        ],
+        "size": [
+          39,
+          52
+        ],
+        "pivot": [
+          286.72,
+          348.32
+        ]
+      }
+    ]
+  },
+  "kinetic_set": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      290.08,
+      341.6
+    ],
+    "rest_foot_y": 501.76,
+    "rest_head_y": 63.84,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      374.08,
+      143.36
+    ],
+    "bones": [
+      {
+        "name": "bun_left",
+        "file": "kinetic_set_rig/bun_left.png",
+        "parent": "head",
+        "offset": [
+          157,
+          84
+        ],
+        "size": [
+          79,
+          67
+        ],
+        "pivot": [
+          210.56,
+          119.84
+        ]
+      },
+      {
+        "name": "bun_right",
+        "file": "kinetic_set_rig/bun_right.png",
+        "parent": "head",
+        "offset": [
+          261,
+          63
+        ],
+        "size": [
+          73,
+          65
+        ],
+        "pivot": [
+          296.8,
+          90.72
+        ]
+      },
+      {
+        "name": "far_arm",
+        "file": "kinetic_set_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          301,
+          124
+        ],
+        "size": [
+          124,
+          132
+        ],
+        "pivot": [
+          333.76,
+          221.76
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_set_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          277,
+          328
+        ],
+        "size": [
+          68,
+          105
+        ],
+        "pivot": [
+          312.48,
+          362.88
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_set_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          254,
+          389
+        ],
+        "size": [
+          84,
+          122
+        ],
+        "pivot": [
+          310.24,
+          408.8
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_set_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          225,
+          331
+        ],
+        "size": [
+          68,
+          100
+        ],
+        "pivot": [
+          262.08,
+          361.76
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_set_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          185,
+          390
+        ],
+        "size": [
+          90,
+          116
+        ],
+        "pivot": [
+          248.64,
+          405.44
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_set_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          196,
+          70
+        ],
+        "size": [
+          143,
+          178
+        ],
+        "pivot": [
+          286.72,
+          215.04
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_set_rig/torso.png",
+        "parent": null,
+        "offset": [
+          242,
+          206
+        ],
+        "size": [
+          110,
+          173
+        ],
+        "pivot": [
+          290.08,
+          341.6
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_set_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          256,
+          139
+        ],
+        "size": [
+          125,
+          115
+        ],
+        "pivot": [
+          278.88,
+          236.32
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_set_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          257,
+          216
+        ],
+        "size": [
+          42,
+          49
+        ],
+        "pivot": [
+          290.08,
+          341.6
+        ]
+      }
+    ]
+  },
+  "kinetic_block": {
+    "canvas_size": [
+      573,
+      573
+    ],
+    "root_pivot": [
+      290.08,
+      344.96
+    ],
+    "rest_foot_y": 515.2,
+    "rest_head_y": 67.2,
+    "contact_bone": "l_forearm",
+    "contact_local": [
+      392.0,
+      97.44
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "kinetic_block_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          294,
+          157
+        ],
+        "size": [
+          92,
+          85
+        ],
+        "pivot": [
+          325.92,
+          215.04
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "kinetic_block_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          350,
+          63
+        ],
+        "size": [
+          85,
+          134
+        ],
+        "pivot": [
+          366.24,
+          176.96
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "kinetic_block_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          187,
+          168
+        ],
+        "size": [
+          94,
+          83
+        ],
+        "pivot": [
+          249.76,
+          222.88
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "kinetic_block_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          138,
+          64
+        ],
+        "size": [
+          85,
+          142
+        ],
+        "pivot": [
+          206.08,
+          188.16
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_block_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          277,
+          341
+        ],
+        "size": [
+          76,
+          109
+        ],
+        "pivot": [
+          314.72,
+          378.56
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_block_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          245,
+          400
+        ],
+        "size": [
+          101,
+          119
+        ],
+        "pivot": [
+          318.08,
+          422.24
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_block_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          212,
+          334
+        ],
+        "size": [
+          85,
+          109
+        ],
+        "pivot": [
+          257.6,
+          372.96
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_block_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          162,
+          393
+        ],
+        "size": [
+          104,
+          135
+        ],
+        "pivot": [
+          238.56,
+          415.52
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_block_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          207,
+          64
+        ],
+        "size": [
+          140,
+          173
+        ],
+        "pivot": [
+          286.72,
+          211.68
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_block_rig/torso.png",
+        "parent": null,
+        "offset": [
+          229,
+          204
+        ],
+        "size": [
+          124,
+          195
+        ],
+        "pivot": [
+          290.08,
+          344.96
+        ]
+      }
+    ]
+  },
+  "sunlit_ready": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      228.0,
+      253.0
+    ],
+    "rest_foot_y": 462.0,
+    "rest_head_y": 55.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      282.0,
+      304.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_ready_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          267,
+          141
+        ],
+        "size": [
+          59,
+          103
+        ],
+        "pivot": [
+          298.0,
+          172.0
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_ready_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          297,
+          221
+        ],
+        "size": [
+          96,
+          106
+        ],
+        "pivot": [
+          306.0,
+          232.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_ready_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          248,
+          253
+        ],
+        "size": [
+          96,
+          95
+        ],
+        "pivot": [
+          276.0,
+          270.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_ready_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          289,
+          303
+        ],
+        "size": [
+          81,
+          160
+        ],
+        "pivot": [
+          318.0,
+          329.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_ready_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          154,
+          242
+        ],
+        "size": [
+          69,
+          124
+        ],
+        "pivot": [
+          183.0,
+          281.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_ready_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          118,
+          321
+        ],
+        "size": [
+          105,
+          173
+        ],
+        "pivot": [
+          191.0,
+          347.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_ready_rig/torso.png",
+        "parent": null,
+        "offset": [
+          154,
+          114
+        ],
+        "size": [
+          159,
+          229
+        ],
+        "pivot": [
+          228.0,
+          253.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_ready_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          221,
+          34
+        ],
+        "size": [
+          120,
+          136
+        ],
+        "pivot": [
+          273.0,
+          146.0
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_ready_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          198,
+          140
+        ],
+        "size": [
+          48,
+          114
+        ],
+        "pivot": [
+          224.0,
+          168.0
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_ready_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          199,
+          224
+        ],
+        "size": [
+          103,
+          113
+        ],
+        "pivot": [
+          217.0,
+          237.0
+        ]
+      },
+      {
+        "name": "r_cuff_lip",
+        "file": "sunlit_ready_rig/r_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          209,
+          135
+        ],
+        "size": [
+          42,
+          58
+        ],
+        "pivot": [
+          228.0,
+          253.0
+        ]
+      }
+    ]
+  },
+  "sunlit_block2": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      239.0,
+      280.0
+    ],
+    "rest_foot_y": 463.0,
+    "rest_head_y": 105.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      216.0,
+      54.0
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "sunlit_block2_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          244,
+          111
+        ],
+        "size": [
+          98,
+          78
+        ],
+        "pivot": [
+          275.0,
+          130.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_block2_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          196,
+          280
+        ],
+        "size": [
+          44,
+          108
+        ],
+        "pivot": [
+          213.0,
+          308.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_block2_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          197,
+          354
+        ],
+        "size": [
+          79,
+          120
+        ],
+        "pivot": [
+          211.0,
+          371.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_block2_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          230,
+          278
+        ],
+        "size": [
+          61,
+          108
+        ],
+        "pivot": [
+          259.0,
+          307.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_block2_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          251,
+          352
+        ],
+        "size": [
+          91,
+          130
+        ],
+        "pivot": [
+          271.0,
+          369.0
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_block2_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          186,
+          110
+        ],
+        "size": [
+          61,
+          81
+        ],
+        "pivot": [
+          221.0,
+          168.0
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_block2_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          187,
+          36
+        ],
+        "size": [
+          51,
+          95
+        ],
+        "pivot": [
+          194.0,
+          120.0
+        ]
+      },
+      {
+        "name": "l_upper",
+        "file": "sunlit_block2_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          242,
+          112
+        ],
+        "size": [
+          69,
+          92
+        ],
+        "pivot": [
+          271.0,
+          174.0
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_block2_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          253,
+          34
+        ],
+        "size": [
+          56,
+          99
+        ],
+        "pivot": [
+          293.0,
+          122.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_block2_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          223,
+          101
+        ],
+        "size": [
+          64,
+          83
+        ],
+        "pivot": [
+          246.0,
+          157.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_block2_rig/torso.png",
+        "parent": null,
+        "offset": [
+          199,
+          155
+        ],
+        "size": [
+          87,
+          178
+        ],
+        "pivot": [
+          239.0,
+          280.0
+        ]
+      }
+    ]
+  },
+  "sunlit_guard": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      243.0,
+      267.5
+    ],
+    "rest_foot_y": 466.0,
+    "rest_head_y": 48.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      242.0,
+      247.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_guard_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          270,
+          134
+        ],
+        "size": [
+          59,
+          94
+        ],
+        "pivot": [
+          299.0,
+          163.0
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_guard_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          302,
+          202
+        ],
+        "size": [
+          101,
+          76
+        ],
+        "pivot": [
+          313.0,
+          214.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_guard_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          265,
+          271
+        ],
+        "size": [
+          79,
+          91
+        ],
+        "pivot": [
+          296.0,
+          307.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_guard_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          284,
+          321
+        ],
+        "size": [
+          84,
+          148
+        ],
+        "pivot": [
+          316.0,
+          343.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_guard_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          161,
+          284
+        ],
+        "size": [
+          67,
+          93
+        ],
+        "pivot": [
+          198.0,
+          319.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_guard_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          123,
+          335
+        ],
+        "size": [
+          98,
+          155
+        ],
+        "pivot": [
+          188.0,
+          356.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_guard_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          240,
+          34
+        ],
+        "size": [
+          87,
+          132
+        ],
+        "pivot": [
+          272.0,
+          136.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_guard_rig/torso.png",
+        "parent": null,
+        "offset": [
+          175,
+          122
+        ],
+        "size": [
+          151,
+          226
+        ],
+        "pivot": [
+          243.0,
+          267.5
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_guard_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          165,
+          129
+        ],
+        "size": [
+          75,
+          92
+        ],
+        "pivot": [
+          215.0,
+          153.0
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_guard_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          165,
+          192
+        ],
+        "size": [
+          97,
+          81
+        ],
+        "pivot": [
+          177.0,
+          206.0
+        ]
+      },
+      {
+        "name": "r_cuff_lip",
+        "file": "sunlit_guard_rig/r_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          213,
+          123
+        ],
+        "size": [
+          33,
+          60
+        ],
+        "pivot": [
+          243.0,
+          267.5
+        ]
+      }
+    ]
+  },
+  "kinetic_ready": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      240.0,
+      325.0
+    ],
+    "rest_foot_y": 455.0,
+    "rest_head_y": 70.0,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      286.0,
+      327.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "kinetic_ready_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          272,
+          242
+        ],
+        "size": [
+          100,
+          114
+        ],
+        "pivot": [
+          301.0,
+          271.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_ready_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          243,
+          305
+        ],
+        "size": [
+          86,
+          99
+        ],
+        "pivot": [
+          280.0,
+          342.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_ready_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          269,
+          351
+        ],
+        "size": [
+          77,
+          108
+        ],
+        "pivot": [
+          298.0,
+          371.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_ready_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          171,
+          307
+        ],
+        "size": [
+          73,
+          107
+        ],
+        "pivot": [
+          203.0,
+          347.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_ready_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          151,
+          361
+        ],
+        "size": [
+          79,
+          113
+        ],
+        "pivot": [
+          198.0,
+          381.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_ready_rig/torso.png",
+        "parent": null,
+        "offset": [
+          172,
+          194
+        ],
+        "size": [
+          151,
+          183
+        ],
+        "pivot": [
+          240.0,
+          325.0
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_ready_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          209,
+          249
+        ],
+        "size": [
+          106,
+          113
+        ],
+        "pivot": [
+          233.0,
+          280.0
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_ready_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          198,
+          237
+        ],
+        "size": [
+          58,
+          60
+        ],
+        "pivot": [
+          240.0,
+          325.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_ready_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          144,
+          49
+        ],
+        "size": [
+          212,
+          203
+        ],
+        "pivot": [
+          264.0,
+          234.0
+        ]
+      }
+    ]
+  },
+  "kinetic_ready_boy": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      246.0,
+      327.0
+    ],
+    "rest_foot_y": 456.0,
+    "rest_head_y": 71.0,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      262.0,
+      336.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "kinetic_ready_boy_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          277,
+          252
+        ],
+        "size": [
+          105,
+          103
+        ],
+        "pivot": [
+          306.0,
+          281.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_ready_boy_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          266,
+          312
+        ],
+        "size": [
+          72,
+          94
+        ],
+        "pivot": [
+          292.0,
+          344.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_ready_boy_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          280,
+          355
+        ],
+        "size": [
+          81,
+          108
+        ],
+        "pivot": [
+          308.0,
+          375.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_ready_boy_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          168,
+          315
+        ],
+        "size": [
+          70,
+          102
+        ],
+        "pivot": [
+          200.0,
+          352.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_ready_boy_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          148,
+          364
+        ],
+        "size": [
+          79,
+          112
+        ],
+        "pivot": [
+          194.0,
+          383.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_ready_boy_rig/torso.png",
+        "parent": null,
+        "offset": [
+          173,
+          203
+        ],
+        "size": [
+          151,
+          193
+        ],
+        "pivot": [
+          246.0,
+          327.0
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_ready_boy_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          195,
+          260
+        ],
+        "size": [
+          91,
+          109
+        ],
+        "pivot": [
+          218.0,
+          291.0
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_ready_boy_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          193,
+          246
+        ],
+        "size": [
+          51,
+          61
+        ],
+        "pivot": [
+          246.0,
+          327.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_ready_boy_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          153,
+          46
+        ],
+        "size": [
+          215,
+          215
+        ],
+        "pivot": [
+          267.0,
+          243.0
+        ]
+      }
+    ]
+  },
+  "sunlit_dive": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      268.0,
+      251.0
+    ],
+    "rest_foot_y": 381.0,
+    "rest_head_y": 112.0,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      421.0,
+      283.0
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "sunlit_dive_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          218,
+          118
+        ],
+        "size": [
+          115,
+          68
+        ],
+        "pivot": [
+          304.0,
+          136.0
+        ]
+      },
+      {
+        "name": "far_arm",
+        "file": "sunlit_dive_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          320,
+          188
+        ],
+        "size": [
+          145,
+          109
+        ],
+        "pivot": [
+          353.0,
+          206.0
+        ],
+        "aim_target_bone": "near_arm",
+        "aim_target_local": [
+          439.0,
+          289.0
+        ]
+      },
+      {
+        "name": "bot_thigh",
+        "file": "sunlit_dive_rig/bot_thigh.png",
+        "parent": "torso",
+        "offset": [
+          166,
+          286
+        ],
+        "size": [
+          96,
+          102
+        ],
+        "pivot": [
+          233.0,
+          314.0
+        ]
+      },
+      {
+        "name": "bot_shin",
+        "file": "sunlit_dive_rig/bot_shin.png",
+        "parent": "bot_thigh",
+        "offset": [
+          78,
+          340
+        ],
+        "size": [
+          125,
+          75
+        ],
+        "pivot": [
+          187.0,
+          360.0
+        ]
+      },
+      {
+        "name": "top_thigh",
+        "file": "sunlit_dive_rig/top_thigh.png",
+        "parent": "torso",
+        "offset": [
+          111,
+          260
+        ],
+        "size": [
+          115,
+          72
+        ],
+        "pivot": [
+          191.0,
+          283.0
+        ]
+      },
+      {
+        "name": "top_shin",
+        "file": "sunlit_dive_rig/top_shin.png",
+        "parent": "top_thigh",
+        "offset": [
+          36,
+          238
+        ],
+        "size": [
+          110,
+          96
+        ],
+        "pivot": [
+          127.0,
+          304.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_dive_rig/torso.png",
+        "parent": null,
+        "offset": [
+          181,
+          174
+        ],
+        "size": [
+          187,
+          182
+        ],
+        "pivot": [
+          268.0,
+          251.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_dive_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          288,
+          112
+        ],
+        "size": [
+          95,
+          111
+        ],
+        "pivot": [
+          323.0,
+          192.0
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "sunlit_dive_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          268,
+          190
+        ],
+        "size": [
+          203,
+          127
+        ],
+        "pivot": [
+          290.0,
+          212.0
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "sunlit_dive_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          259,
+          188
+        ],
+        "size": [
+          54,
+          51
+        ],
+        "pivot": [
+          268.0,
+          251.0
+        ]
+      }
+    ]
+  },
+  "sunlit_quick": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      254.0,
+      280.0
+    ],
+    "rest_foot_y": 460.0,
+    "rest_head_y": 76.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      192.0,
+      73.0
+    ],
+    "bones": [
+      {
+        "name": "r_thigh",
+        "file": "sunlit_quick_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          168,
+          314
+        ],
+        "size": [
+          81,
+          91
+        ],
+        "pivot": [
+          219.0,
+          348.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_quick_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          94,
+          324
+        ],
+        "size": [
+          117,
+          84
+        ],
+        "pivot": [
+          192.0,
+          381.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_quick_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          244,
+          323
+        ],
+        "size": [
+          65,
+          100
+        ],
+        "pivot": [
+          278.0,
+          360.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_quick_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          172,
+          380
+        ],
+        "size": [
+          128,
+          95
+        ],
+        "pivot": [
+          273.0,
+          401.0
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_quick_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          135,
+          133
+        ],
+        "size": [
+          114,
+          78
+        ],
+        "pivot": [
+          215.0,
+          176.0
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_quick_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          135,
+          44
+        ],
+        "size": [
+          83,
+          118
+        ],
+        "pivot": [
+          147.0,
+          147.0
+        ]
+      },
+      {
+        "name": "l_upper",
+        "file": "sunlit_quick_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          270,
+          167
+        ],
+        "size": [
+          84,
+          61
+        ],
+        "pivot": [
+          302.0,
+          186.0
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_quick_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          329,
+          203
+        ],
+        "size": [
+          119,
+          69
+        ],
+        "pivot": [
+          341.0,
+          215.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_quick_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          209,
+          74
+        ],
+        "size": [
+          74,
+          112
+        ],
+        "pivot": [
+          252.0,
+          158.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_quick_rig/torso.png",
+        "parent": null,
+        "offset": [
+          197,
+          159
+        ],
+        "size": [
+          113,
+          211
+        ],
+        "pivot": [
+          254.0,
+          280.0
+        ]
+      }
+    ]
+  },
+  "sunlit_pipe": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      253.0,
+      270.0
+    ],
+    "rest_foot_y": 462.0,
+    "rest_head_y": 70.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      178.0,
+      71.0
+    ],
+    "bones": [
+      {
+        "name": "r_thigh",
+        "file": "sunlit_pipe_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          159,
+          308
+        ],
+        "size": [
+          85,
+          83
+        ],
+        "pivot": [
+          213.0,
+          343.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_pipe_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          70,
+          313
+        ],
+        "size": [
+          132,
+          78
+        ],
+        "pivot": [
+          183.0,
+          369.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_pipe_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          240,
+          316
+        ],
+        "size": [
+          62,
+          95
+        ],
+        "pivot": [
+          272.0,
+          352.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_pipe_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          171,
+          373
+        ],
+        "size": [
+          123,
+          105
+        ],
+        "pivot": [
+          267.0,
+          388.0
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_pipe_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          130,
+          133
+        ],
+        "size": [
+          111,
+          66
+        ],
+        "pivot": [
+          207.0,
+          168.0
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_pipe_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          130,
+          45
+        ],
+        "size": [
+          72,
+          117
+        ],
+        "pivot": [
+          142.0,
+          147.0
+        ]
+      },
+      {
+        "name": "l_upper",
+        "file": "sunlit_pipe_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          265,
+          121
+        ],
+        "size": [
+          104,
+          53
+        ],
+        "pivot": [
+          296.0,
+          152.0
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_pipe_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          343,
+          78
+        ],
+        "size": [
+          104,
+          71
+        ],
+        "pivot": [
+          355.0,
+          133.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_pipe_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          198,
+          64
+        ],
+        "size": [
+          84,
+          109
+        ],
+        "pivot": [
+          248.0,
+          148.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_pipe_rig/torso.png",
+        "parent": null,
+        "offset": [
+          192,
+          139
+        ],
+        "size": [
+          114,
+          220
+        ],
+        "pivot": [
+          253.0,
+          270.0
+        ]
+      }
+    ]
+  },
+  "sunlit_tip": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      262.0,
+      260.0
+    ],
+    "rest_foot_y": 458.0,
+    "rest_head_y": 83.0,
+    "contact_bone": "l_forearm",
+    "contact_local": [
+      379.0,
+      63.0
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "sunlit_tip_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          154,
+          128
+        ],
+        "size": [
+          83,
+          62
+        ],
+        "pivot": [
+          223.0,
+          141.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_tip_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          186,
+          264
+        ],
+        "size": [
+          74,
+          117
+        ],
+        "pivot": [
+          233.0,
+          297.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_tip_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          137,
+          341
+        ],
+        "size": [
+          100,
+          131
+        ],
+        "pivot": [
+          211.0,
+          360.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_tip_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          251,
+          271
+        ],
+        "size": [
+          52,
+          113
+        ],
+        "pivot": [
+          277.0,
+          303.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_tip_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          208,
+          348
+        ],
+        "size": [
+          88,
+          115
+        ],
+        "pivot": [
+          273.0,
+          365.0
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_tip_rig/r_upper.png",
+        "parent": "torso",
+        "offset": [
+          174,
+          161
+        ],
+        "size": [
+          78,
+          65
+        ],
+        "pivot": [
+          223.0,
+          179.0
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_tip_rig/r_forearm.png",
+        "parent": "r_upper",
+        "offset": [
+          104,
+          204
+        ],
+        "size": [
+          91,
+          68
+        ],
+        "pivot": [
+          183.0,
+          212.0
+        ]
+      },
+      {
+        "name": "l_upper",
+        "file": "sunlit_tip_rig/l_upper.png",
+        "parent": "torso",
+        "offset": [
+          260,
+          112
+        ],
+        "size": [
+          84,
+          64
+        ],
+        "pivot": [
+          291.0,
+          153.0
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_tip_rig/l_forearm.png",
+        "parent": "l_upper",
+        "offset": [
+          321,
+          45
+        ],
+        "size": [
+          80,
+          91
+        ],
+        "pivot": [
+          331.0,
+          123.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_tip_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          209,
+          77
+        ],
+        "size": [
+          74,
+          104
+        ],
+        "pivot": [
+          251.0,
+          156.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_tip_rig/torso.png",
+        "parent": null,
+        "offset": [
+          218,
+          146
+        ],
+        "size": [
+          91,
+          198
+        ],
+        "pivot": [
+          262.0,
+          260.0
+        ]
+      }
+    ]
+  },
+  "sunlit_receive": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      221.0,
+      260.0
+    ],
+    "rest_foot_y": 462.0,
+    "rest_head_y": 58.0,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      342.0,
+      279.0
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "sunlit_receive_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          171,
+          75
+        ],
+        "size": [
+          78,
+          97
+        ],
+        "pivot": [
+          230.0,
+          107.0
+        ]
+      },
+      {
+        "name": "far_arm",
+        "file": "sunlit_receive_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          262,
+          149
+        ],
+        "size": [
+          118,
+          161
+        ],
+        "pivot": [
+          294.0,
+          172.0
+        ],
+        "aim_target_bone": "near_arm",
+        "aim_target_local": [
+          360.0,
+          287.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_receive_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          234,
+          249
+        ],
+        "size": [
+          105,
+          100
+        ],
+        "pivot": [
+          268.0,
+          283.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_receive_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          278,
+          307
+        ],
+        "size": [
+          90,
+          156
+        ],
+        "pivot": [
+          313.0,
+          330.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_receive_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          145,
+          254
+        ],
+        "size": [
+          67,
+          117
+        ],
+        "pivot": [
+          178.0,
+          291.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_receive_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          94,
+          331
+        ],
+        "size": [
+          113,
+          158
+        ],
+        "pivot": [
+          178.0,
+          352.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_receive_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          213,
+          50
+        ],
+        "size": [
+          112,
+          139
+        ],
+        "pivot": [
+          265.0,
+          152.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_receive_rig/torso.png",
+        "parent": null,
+        "offset": [
+          151,
+          138
+        ],
+        "size": [
+          175,
+          182
+        ],
+        "pivot": [
+          221.0,
+          260.0
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "sunlit_receive_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          199,
+          143
+        ],
+        "size": [
+          183,
+          171
+        ],
+        "pivot": [
+          226.0,
+          172.0
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "sunlit_receive_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          196,
+          141
+        ],
+        "size": [
+          55,
+          64
+        ],
+        "pivot": [
+          221.0,
+          260.0
+        ]
+      }
+    ]
+  },
+  "kinetic_serve": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      264.0,
+      308.0
+    ],
+    "rest_foot_y": 457.0,
+    "rest_head_y": 62.0,
+    "contact_bone": "r_arm",
+    "contact_local": [
+      138.0,
+      183.0
+    ],
+    "bones": [
+      {
+        "name": "r_thigh",
+        "file": "kinetic_serve_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          175,
+          330
+        ],
+        "size": [
+          82,
+          79
+        ],
+        "pivot": [
+          229.0,
+          359.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_serve_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          131,
+          344
+        ],
+        "size": [
+          105,
+          72
+        ],
+        "pivot": [
+          211.0,
+          380.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_serve_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          237,
+          331
+        ],
+        "size": [
+          80,
+          95
+        ],
+        "pivot": [
+          282.0,
+          371.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_serve_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          212,
+          373
+        ],
+        "size": [
+          91,
+          96
+        ],
+        "pivot": [
+          273.0,
+          394.0
+        ]
+      },
+      {
+        "name": "r_arm",
+        "file": "kinetic_serve_rig/r_arm.png",
+        "parent": "torso",
+        "offset": [
+          118,
+          165
+        ],
+        "size": [
+          100,
+          112
+        ],
+        "pivot": [
+          188.0,
+          252.0
+        ]
+      },
+      {
+        "name": "l_arm",
+        "file": "kinetic_serve_rig/l_arm.png",
+        "parent": "torso",
+        "offset": [
+          293,
+          176
+        ],
+        "size": [
+          135,
+          83
+        ],
+        "pivot": [
+          323.0,
+          232.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_serve_rig/torso.png",
+        "parent": null,
+        "offset": [
+          187,
+          190
+        ],
+        "size": [
+          149,
+          192
+        ],
+        "pivot": [
+          264.0,
+          308.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_serve_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          143,
+          50
+        ],
+        "size": [
+          183,
+          185
+        ],
+        "pivot": [
+          264.0,
+          221.0
+        ]
+      }
+    ]
+  },
+  "kinetic_quick": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      259.0,
+      311.0
+    ],
+    "rest_foot_y": 462.0,
+    "rest_head_y": 57.0,
+    "contact_bone": "r_arm",
+    "contact_local": [
+      137.0,
+      178.0
+    ],
+    "bones": [
+      {
+        "name": "r_thigh",
+        "file": "kinetic_quick_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          183,
+          339
+        ],
+        "size": [
+          73,
+          81
+        ],
+        "pivot": [
+          225.0,
+          369.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_quick_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          141,
+          367
+        ],
+        "size": [
+          97,
+          82
+        ],
+        "pivot": [
+          213.0,
+          390.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_quick_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          240,
+          334
+        ],
+        "size": [
+          79,
+          99
+        ],
+        "pivot": [
+          282.0,
+          374.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_quick_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          218,
+          377
+        ],
+        "size": [
+          88,
+          99
+        ],
+        "pivot": [
+          276.0,
+          398.0
+        ]
+      },
+      {
+        "name": "r_arm",
+        "file": "kinetic_quick_rig/r_arm.png",
+        "parent": "torso",
+        "offset": [
+          117,
+          150
+        ],
+        "size": [
+          97,
+          131
+        ],
+        "pivot": [
+          184.0,
+          253.0
+        ]
+      },
+      {
+        "name": "l_arm",
+        "file": "kinetic_quick_rig/l_arm.png",
+        "parent": "torso",
+        "offset": [
+          291,
+          242
+        ],
+        "size": [
+          130,
+          66
+        ],
+        "pivot": [
+          321.0,
+          267.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_quick_rig/torso.png",
+        "parent": null,
+        "offset": [
+          180,
+          189
+        ],
+        "size": [
+          157,
+          201
+        ],
+        "pivot": [
+          259.0,
+          311.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_quick_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          143,
+          44
+        ],
+        "size": [
+          192,
+          203
+        ],
+        "pivot": [
+          259.0,
+          229.0
+        ]
+      }
+    ]
+  },
+  "kinetic_tip": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      264.0,
+      289.0
+    ],
+    "rest_foot_y": 446.0,
+    "rest_head_y": 72.0,
+    "contact_bone": "l_arm",
+    "contact_local": [
+      377.0,
+      153.0
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "kinetic_tip_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          85,
+          97
+        ],
+        "size": [
+          115,
+          127
+        ],
+        "pivot": [
+          163.0,
+          133.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_tip_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          190,
+          313
+        ],
+        "size": [
+          71,
+          86
+        ],
+        "pivot": [
+          231.0,
+          342.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_tip_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          164,
+          346
+        ],
+        "size": [
+          81,
+          105
+        ],
+        "pivot": [
+          220.0,
+          369.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_tip_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          246,
+          313
+        ],
+        "size": [
+          70,
+          89
+        ],
+        "pivot": [
+          283.0,
+          345.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_tip_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          230,
+          354
+        ],
+        "size": [
+          78,
+          105
+        ],
+        "pivot": [
+          278.0,
+          374.0
+        ]
+      },
+      {
+        "name": "r_arm",
+        "file": "kinetic_tip_rig/r_arm.png",
+        "parent": "torso",
+        "offset": [
+          121,
+          232
+        ],
+        "size": [
+          112,
+          83
+        ],
+        "pivot": [
+          203.0,
+          252.0
+        ]
+      },
+      {
+        "name": "l_arm",
+        "file": "kinetic_tip_rig/l_arm.png",
+        "parent": "torso",
+        "offset": [
+          283,
+          133
+        ],
+        "size": [
+          121,
+          104
+        ],
+        "pivot": [
+          314.0,
+          212.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_tip_rig/torso.png",
+        "parent": null,
+        "offset": [
+          172,
+          180
+        ],
+        "size": [
+          160,
+          197
+        ],
+        "pivot": [
+          264.0,
+          289.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_tip_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          140,
+          63
+        ],
+        "size": [
+          187,
+          161
+        ],
+        "pivot": [
+          264.0,
+          210.0
+        ]
+      }
+    ]
+  },
+  "kinetic_receive": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      238.0,
+      323.0
+    ],
+    "rest_foot_y": 462.0,
+    "rest_head_y": 57.0,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      358.0,
+      318.0
+    ],
+    "bones": [
+      {
+        "name": "tail_base",
+        "file": "kinetic_receive_rig/tail_base.png",
+        "parent": "head",
+        "offset": [
+          107,
+          36
+        ],
+        "size": [
+          134,
+          198
+        ],
+        "pivot": [
+          204.0,
+          87.0
+        ]
+      },
+      {
+        "name": "far_arm",
+        "file": "kinetic_receive_rig/far_arm.png",
+        "parent": "torso",
+        "offset": [
+          282,
+          237
+        ],
+        "size": [
+          123,
+          112
+        ],
+        "pivot": [
+          311.0,
+          263.0
+        ],
+        "aim_target_bone": "near_arm",
+        "aim_target_local": [
+          378.0,
+          325.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_receive_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          250,
+          316
+        ],
+        "size": [
+          81,
+          96
+        ],
+        "pivot": [
+          284.0,
+          350.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_receive_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          268,
+          357
+        ],
+        "size": [
+          92,
+          112
+        ],
+        "pivot": [
+          300.0,
+          378.0
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_receive_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          160,
+          315
+        ],
+        "size": [
+          79,
+          106
+        ],
+        "pivot": [
+          198.0,
+          355.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_receive_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          129,
+          367
+        ],
+        "size": [
+          96,
+          117
+        ],
+        "pivot": [
+          192.0,
+          387.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_receive_rig/torso.png",
+        "parent": null,
+        "offset": [
+          164,
+          197
+        ],
+        "size": [
+          228,
+          190
+        ],
+        "pivot": [
+          238.0,
+          323.0
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_receive_rig/near_arm.png",
+        "parent": "torso",
+        "offset": [
+          229,
+          239
+        ],
+        "size": [
+          179,
+          120
+        ],
+        "pivot": [
+          262.0,
+          268.0
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_receive_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "offset": [
+          213,
+          231
+        ],
+        "size": [
+          71,
+          69
+        ],
+        "pivot": [
+          238.0,
+          323.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_receive_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          183,
+          49
+        ],
+        "size": [
+          188,
+          206
+        ],
+        "pivot": [
+          270.0,
+          237.0
+        ]
+      }
+    ]
+  },
+  "kinetic_pipe": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      264.0,
+      297.0
+    ],
+    "rest_foot_y": 463.0,
+    "rest_head_y": 57.0,
+    "contact_bone": "r_arm",
+    "contact_local": [
+      134.0,
+      183.0
+    ],
+    "bones": [
+      {
+        "name": "r_thigh",
+        "file": "kinetic_pipe_rig/r_thigh.png",
+        "parent": "torso",
+        "offset": [
+          169,
+          332
+        ],
+        "size": [
+          86,
+          76
+        ],
+        "pivot": [
+          224.0,
+          362.0
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_pipe_rig/r_shin.png",
+        "parent": "r_thigh",
+        "offset": [
+          124,
+          345
+        ],
+        "size": [
+          107,
+          73
+        ],
+        "pivot": [
+          206.0,
+          383.0
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_pipe_rig/l_thigh.png",
+        "parent": "torso",
+        "offset": [
+          239,
+          342
+        ],
+        "size": [
+          69,
+          82
+        ],
+        "pivot": [
+          278.0,
+          372.0
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_pipe_rig/l_shin.png",
+        "parent": "l_thigh",
+        "offset": [
+          211,
+          376
+        ],
+        "size": [
+          90,
+          100
+        ],
+        "pivot": [
+          271.0,
+          396.0
+        ]
+      },
+      {
+        "name": "r_arm",
+        "file": "kinetic_pipe_rig/r_arm.png",
+        "parent": "torso",
+        "offset": [
+          115,
+          156
+        ],
+        "size": [
+          101,
+          118
+        ],
+        "pivot": [
+          186.0,
+          247.0
+        ]
+      },
+      {
+        "name": "l_arm",
+        "file": "kinetic_pipe_rig/l_arm.png",
+        "parent": "torso",
+        "offset": [
+          295,
+          149
+        ],
+        "size": [
+          134,
+          96
+        ],
+        "pivot": [
+          325.0,
+          217.0
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_pipe_rig/torso.png",
+        "parent": null,
+        "offset": [
+          156,
+          173
+        ],
+        "size": [
+          184,
+          218
+        ],
+        "pivot": [
+          264.0,
+          297.0
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_pipe_rig/head.png",
+        "parent": "torso",
+        "offset": [
+          140,
+          42
+        ],
+        "size": [
+          183,
+          184
+        ],
+        "pivot": [
+          264.0,
+          210.0
+        ]
+      }
+    ]
+  },
+  "kinetic_block2": {
+    "root_pivot": [
+      238.0,
+      385.0
+    ],
+    "rest_foot_y": 564.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      130.0,
+      118.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "kinetic_block2_rig/l_upper.png",
+        "parent": "torso",
+        "pivot": [
+          274.0,
+          278.0
+        ],
+        "offset": [
+          238,
+          173
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "kinetic_block2_rig/l_forearm.png",
+        "parent": "l_upper",
+        "pivot": [
+          322.0,
+          204.0
+        ],
+        "offset": [
+          304,
+          90
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "kinetic_block2_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          202.0,
+          274.0
+        ],
+        "offset": [
+          137,
+          182
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "kinetic_block2_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          156.0,
+          204.0
+        ],
+        "offset": [
+          103,
+          92
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_block2_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          264.0,
+          412.0
+        ],
+        "offset": [
+          224,
+          372
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_block2_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          274.0,
+          468.0
+        ],
+        "offset": [
+          247,
+          444
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_block2_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          210.0,
+          412.0
+        ],
+        "offset": [
+          180,
+          372
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_block2_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          212.0,
+          468.0
+        ],
+        "offset": [
+          190,
+          444
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_block2_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          234.0,
+          260.0
+        ],
+        "offset": [
+          163,
+          78
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_block2_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          238.0,
+          385.0
+        ],
+        "offset": [
+          180,
+          252
+        ]
+      }
+    ]
+  },
+  "sunlit_approach": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      238.0,
+      286.0
+    ],
+    "rest_foot_y": 474.0,
+    "contact_bone": "head",
+    "contact_local": [
+      310.0,
+      110.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "sunlit_approach_rig/far_arm.png",
+        "parent": "torso",
+        "pivot": [
+          222.0,
+          204.0
+        ],
+        "offset": [
+          164,
+          186
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_approach_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          274.0,
+          304.0
+        ],
+        "offset": [
+          242,
+          272
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_approach_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          348.0,
+          348.0
+        ],
+        "offset": [
+          322,
+          326
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_approach_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          214.0,
+          306.0
+        ],
+        "offset": [
+          154,
+          274
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_approach_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          182.0,
+          378.0
+        ],
+        "offset": [
+          75,
+          356
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_approach_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          238.0,
+          286.0
+        ],
+        "offset": [
+          175,
+          128
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_approach_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          302.0,
+          156.0
+        ],
+        "offset": [
+          267,
+          58
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_approach_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          244.0,
+          170.0
+        ],
+        "offset": [
+          175,
+          146
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_approach_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          184.0,
+          186.0
+        ],
+        "offset": [
+          67,
+          167
+        ]
+      }
+    ]
+  },
+  "sunlit_wait_set": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      228.0,
+      266.0
+    ],
+    "rest_foot_y": 482.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      308.0,
+      204.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_wait_set_rig/l_upper.png",
+        "parent": "torso",
+        "pivot": [
+          304.0,
+          162.0
+        ],
+        "offset": [
+          283,
+          141
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_wait_set_rig/l_forearm.png",
+        "parent": "l_upper",
+        "pivot": [
+          322.0,
+          238.0
+        ],
+        "offset": [
+          306,
+          178
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_wait_set_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          264.0,
+          286.0
+        ],
+        "offset": [
+          232,
+          254
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_wait_set_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          334.0,
+          336.0
+        ],
+        "offset": [
+          289,
+          312
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_wait_set_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          200.0,
+          288.0
+        ],
+        "offset": [
+          154,
+          258
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_wait_set_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          206.0,
+          358.0
+        ],
+        "offset": [
+          118,
+          334
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_wait_set_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          228.0,
+          266.0
+        ],
+        "offset": [
+          155,
+          117
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_wait_set_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          274.0,
+          140.0
+        ],
+        "offset": [
+          229,
+          35
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_wait_set_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          236.0,
+          166.0
+        ],
+        "offset": [
+          202,
+          145
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_wait_set_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          232.0,
+          236.0
+        ],
+        "offset": [
+          212,
+          175
+        ]
+      }
+    ]
+  },
+  "sunlit_net_read": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      246.0,
+      278.0
+    ],
+    "rest_foot_y": 484.0,
+    "contact_bone": "r_forearm",
+    "contact_local": [
+      236.0,
+      132.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_net_read_rig/l_upper.png",
+        "parent": "torso",
+        "pivot": [
+          306.0,
+          156.0
+        ],
+        "offset": [
+          284,
+          134
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_net_read_rig/l_forearm.png",
+        "parent": "l_upper",
+        "pivot": [
+          344.0,
+          212.0
+        ],
+        "offset": [
+          319,
+          108
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_net_read_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          288.0,
+          304.0
+        ],
+        "offset": [
+          252,
+          272
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_net_read_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          328.0,
+          358.0
+        ],
+        "offset": [
+          289,
+          334
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_net_read_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          216.0,
+          304.0
+        ],
+        "offset": [
+          164,
+          272
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_net_read_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          194.0,
+          366.0
+        ],
+        "offset": [
+          123,
+          342
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_net_read_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          246.0,
+          278.0
+        ],
+        "offset": [
+          181,
+          115
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_net_read_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          280.0,
+          136.0
+        ],
+        "offset": [
+          244,
+          42
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_net_read_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          220.0,
+          152.0
+        ],
+        "offset": [
+          164,
+          132
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_net_read_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          182.0,
+          206.0
+        ],
+        "offset": [
+          165,
+          100
+        ]
+      }
+    ]
+  },
+  "kinetic_approach": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      246.0,
+      336.0
+    ],
+    "rest_foot_y": 476.0,
+    "contact_bone": "head",
+    "contact_local": [
+      290.0,
+      180.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "kinetic_approach_rig/far_arm.png",
+        "parent": "torso",
+        "pivot": [
+          240.0,
+          242.0
+        ],
+        "offset": [
+          157,
+          216
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_approach_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          290.0,
+          360.0
+        ],
+        "offset": [
+          253,
+          323
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_approach_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          320.0,
+          396.0
+        ],
+        "offset": [
+          280,
+          374
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_approach_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          214.0,
+          366.0
+        ],
+        "offset": [
+          170,
+          326
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_approach_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          204.0,
+          404.0
+        ],
+        "offset": [
+          148,
+          382
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_approach_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          246.0,
+          336.0
+        ],
+        "offset": [
+          176,
+          200
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_approach_rig/near_arm.png",
+        "parent": "torso",
+        "pivot": [
+          218.0,
+          264.0
+        ],
+        "offset": [
+          87,
+          241
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_approach_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          218.0,
+          264.0
+        ],
+        "offset": [
+          182,
+          238
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_approach_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          280.0,
+          240.0
+        ],
+        "offset": [
+          177,
+          48
+        ]
+      }
+    ]
+  },
+  "kinetic_wait_set": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      248.0,
+      326.0
+    ],
+    "rest_foot_y": 474.0,
+    "contact_bone": "near_arm",
+    "contact_local": [
+      296.0,
+      274.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "kinetic_wait_set_rig/far_arm.png",
+        "parent": "torso",
+        "pivot": [
+          306.0,
+          272.0
+        ],
+        "offset": [
+          279,
+          241
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_wait_set_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          284.0,
+          354.0
+        ],
+        "offset": [
+          248,
+          318
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_wait_set_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          310.0,
+          390.0
+        ],
+        "offset": [
+          274,
+          368
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_wait_set_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          214.0,
+          356.0
+        ],
+        "offset": [
+          172,
+          316
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_wait_set_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          212.0,
+          396.0
+        ],
+        "offset": [
+          151,
+          374
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_wait_set_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          248.0,
+          326.0
+        ],
+        "offset": [
+          173,
+          194
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_wait_set_rig/near_arm.png",
+        "parent": "torso",
+        "pivot": [
+          234.0,
+          272.0
+        ],
+        "offset": [
+          214,
+          247
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_wait_set_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          234.0,
+          272.0
+        ],
+        "offset": [
+          194,
+          231
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_wait_set_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          266.0,
+          234.0
+        ],
+        "offset": [
+          141,
+          50
+        ]
+      }
+    ]
+  },
+  "kinetic_net_read": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      248.0,
+      336.0
+    ],
+    "rest_foot_y": 476.0,
+    "contact_bone": "r_arm",
+    "contact_local": [
+      182.0,
+      244.0
+    ],
+    "bones": [
+      {
+        "name": "l_arm",
+        "file": "kinetic_net_read_rig/l_arm.png",
+        "parent": "torso",
+        "pivot": [
+          314.0,
+          274.0
+        ],
+        "offset": [
+          287,
+          220
+        ]
+      },
+      {
+        "name": "l_cuff_lip",
+        "file": "kinetic_net_read_rig/l_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          314.0,
+          274.0
+        ],
+        "offset": [
+          282,
+          247
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_net_read_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          288.0,
+          360.0
+        ],
+        "offset": [
+          250,
+          322
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_net_read_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          318.0,
+          396.0
+        ],
+        "offset": [
+          278,
+          374
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_net_read_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          208.0,
+          366.0
+        ],
+        "offset": [
+          165,
+          326
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_net_read_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          194.0,
+          404.0
+        ],
+        "offset": [
+          148,
+          382
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_net_read_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          248.0,
+          336.0
+        ],
+        "offset": [
+          173,
+          202
+        ]
+      },
+      {
+        "name": "r_arm",
+        "file": "kinetic_net_read_rig/r_arm.png",
+        "parent": "torso",
+        "pivot": [
+          214.0,
+          270.0
+        ],
+        "offset": [
+          156,
+          220
+        ]
+      },
+      {
+        "name": "r_cuff_lip",
+        "file": "kinetic_net_read_rig/r_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          214.0,
+          270.0
+        ],
+        "offset": [
+          193,
+          239
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_net_read_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          270.0,
+          242.0
+        ],
+        "offset": [
+          159,
+          50
+        ]
+      }
+    ]
+  },
+  "sunlit_cover_back": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      228.0,
+      274.0
+    ],
+    "rest_foot_y": 486.0,
+    "contact_bone": "head",
+    "contact_local": [
+      280.0,
+      96.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "sunlit_cover_back_rig/far_arm.png",
+        "parent": "torso",
+        "pivot": [
+          264.0,
+          252.0
+        ],
+        "offset": [
+          246,
+          234
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_cover_back_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          264.0,
+          296.0
+        ],
+        "offset": [
+          226,
+          264
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_cover_back_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          328.0,
+          344.0
+        ],
+        "offset": [
+          286,
+          320
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_cover_back_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          196.0,
+          300.0
+        ],
+        "offset": [
+          156,
+          268
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_cover_back_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          202.0,
+          348.0
+        ],
+        "offset": [
+          128,
+          326
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_cover_back_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          228.0,
+          274.0
+        ],
+        "offset": [
+          151,
+          105
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_cover_back_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          276.0,
+          136.0
+        ],
+        "offset": [
+          221,
+          36
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_cover_back_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          298.0,
+          166.0
+        ],
+        "offset": [
+          280,
+          146
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_cover_back_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          314.0,
+          240.0
+        ],
+        "offset": [
+          295,
+          222
+        ]
+      }
+    ]
+  },
+  "sunlit_guard_back": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      244.0,
+      282.0
+    ],
+    "rest_foot_y": 484.0,
+    "contact_bone": "head",
+    "contact_local": [
+      280.0,
+      88.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_guard_back_rig/l_upper.png",
+        "parent": "torso",
+        "pivot": [
+          212.0,
+          152.0
+        ],
+        "offset": [
+          171,
+          134
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_guard_back_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          276.0,
+          306.0
+        ],
+        "offset": [
+          244,
+          274
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_guard_back_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          324.0,
+          356.0
+        ],
+        "offset": [
+          288,
+          332
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_guard_back_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          206.0,
+          306.0
+        ],
+        "offset": [
+          166,
+          274
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_guard_back_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          194.0,
+          358.0
+        ],
+        "offset": [
+          128,
+          336
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_guard_back_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          244.0,
+          282.0
+        ],
+        "offset": [
+          177,
+          108
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_guard_back_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          278.0,
+          126.0
+        ],
+        "offset": [
+          239,
+          36
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_guard_back_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          298.0,
+          154.0
+        ],
+        "offset": [
+          280,
+          133
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_guard_back_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          320.0,
+          224.0
+        ],
+        "offset": [
+          302,
+          204
+        ]
+      }
+    ]
+  },
+  "sunlit_approach_back": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      244.0,
+      286.0
+    ],
+    "rest_foot_y": 476.0,
+    "contact_bone": "head",
+    "contact_local": [
+      312.0,
+      108.0
+    ],
+    "bones": [
+      {
+        "name": "l_upper",
+        "file": "sunlit_approach_back_rig/l_upper.png",
+        "parent": "torso",
+        "pivot": [
+          228.0,
+          164.0
+        ],
+        "offset": [
+          161,
+          147
+        ]
+      },
+      {
+        "name": "l_forearm",
+        "file": "sunlit_approach_back_rig/l_forearm.png",
+        "parent": "l_upper",
+        "pivot": [
+          178.0,
+          180.0
+        ],
+        "offset": [
+          66,
+          164
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "sunlit_approach_back_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          280.0,
+          304.0
+        ],
+        "offset": [
+          248,
+          272
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "sunlit_approach_back_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          348.0,
+          346.0
+        ],
+        "offset": [
+          322,
+          322
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "sunlit_approach_back_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          214.0,
+          306.0
+        ],
+        "offset": [
+          152,
+          274
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "sunlit_approach_back_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          182.0,
+          378.0
+        ],
+        "offset": [
+          69,
+          356
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "sunlit_approach_back_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          244.0,
+          286.0
+        ],
+        "offset": [
+          174,
+          122
+        ]
+      },
+      {
+        "name": "head",
+        "file": "sunlit_approach_back_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          304.0,
+          146.0
+        ],
+        "offset": [
+          272,
+          60
+        ]
+      },
+      {
+        "name": "r_upper",
+        "file": "sunlit_approach_back_rig/r_upper.png",
+        "parent": "torso",
+        "pivot": [
+          316.0,
+          168.0
+        ],
+        "offset": [
+          248,
+          151
+        ]
+      },
+      {
+        "name": "r_forearm",
+        "file": "sunlit_approach_back_rig/r_forearm.png",
+        "parent": "r_upper",
+        "pivot": [
+          266.0,
+          206.0
+        ],
+        "offset": [
+          193,
+          188
+        ]
+      }
+    ]
+  },
+  "kinetic_cover_back": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      240.0,
+      344.0
+    ],
+    "rest_foot_y": 486.0,
+    "contact_bone": "head",
+    "contact_local": [
+      256.0,
+      160.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "kinetic_cover_back_rig/far_arm.png",
+        "parent": "torso",
+        "pivot": [
+          280.0,
+          306.0
+        ],
+        "offset": [
+          244,
+          270
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_cover_back_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          276.0,
+          366.0
+        ],
+        "offset": [
+          240,
+          330
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_cover_back_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          304.0,
+          396.0
+        ],
+        "offset": [
+          264,
+          374
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_cover_back_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          206.0,
+          366.0
+        ],
+        "offset": [
+          168,
+          333
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_cover_back_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          198.0,
+          396.0
+        ],
+        "offset": [
+          156,
+          374
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_cover_back_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          240.0,
+          344.0
+        ],
+        "offset": [
+          172,
+          198
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_cover_back_rig/near_arm.png",
+        "parent": "torso",
+        "pivot": [
+          296.0,
+          286.0
+        ],
+        "offset": [
+          280,
+          270
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_cover_back_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          296.0,
+          286.0
+        ],
+        "offset": [
+          264,
+          240
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_cover_back_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          256.0,
+          238.0
+        ],
+        "offset": [
+          145,
+          50
+        ]
+      }
+    ]
+  },
+  "kinetic_guard_back": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      242.0,
+      348.0
+    ],
+    "rest_foot_y": 486.0,
+    "contact_bone": "head",
+    "contact_local": [
+      256.0,
+      160.0
+    ],
+    "bones": [
+      {
+        "name": "l_thigh",
+        "file": "kinetic_guard_back_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          276.0,
+          370.0
+        ],
+        "offset": [
+          237,
+          331
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_guard_back_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          308.0,
+          404.0
+        ],
+        "offset": [
+          272,
+          382
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_guard_back_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          204.0,
+          370.0
+        ],
+        "offset": [
+          167,
+          331
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_guard_back_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          190.0,
+          404.0
+        ],
+        "offset": [
+          156,
+          382
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_guard_back_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          242.0,
+          348.0
+        ],
+        "offset": [
+          178,
+          209
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_guard_back_rig/near_arm.png",
+        "parent": "torso",
+        "pivot": [
+          298.0,
+          286.0
+        ],
+        "offset": [
+          284,
+          272
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_guard_back_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          298.0,
+          286.0
+        ],
+        "offset": [
+          264,
+          246
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_guard_back_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          256.0,
+          242.0
+        ],
+        "offset": [
+          155,
+          49
+        ]
+      }
+    ]
+  },
+  "kinetic_approach_back": {
+    "canvas_size": [
+      512,
+      512
+    ],
+    "root_pivot": [
+      246.0,
+      344.0
+    ],
+    "rest_foot_y": 488.0,
+    "contact_bone": "head",
+    "contact_local": [
+      266.0,
+      160.0
+    ],
+    "bones": [
+      {
+        "name": "far_arm",
+        "file": "kinetic_approach_back_rig/far_arm.png",
+        "parent": "torso",
+        "pivot": [
+          202.0,
+          266.0
+        ],
+        "offset": [
+          91,
+          242
+        ]
+      },
+      {
+        "name": "far_cuff_lip",
+        "file": "kinetic_approach_back_rig/far_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          202.0,
+          266.0
+        ],
+        "offset": [
+          197,
+          238
+        ]
+      },
+      {
+        "name": "l_thigh",
+        "file": "kinetic_approach_back_rig/l_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          290.0,
+          368.0
+        ],
+        "offset": [
+          250,
+          332
+        ]
+      },
+      {
+        "name": "l_shin",
+        "file": "kinetic_approach_back_rig/l_shin.png",
+        "parent": "l_thigh",
+        "pivot": [
+          318.0,
+          400.0
+        ],
+        "offset": [
+          276,
+          378
+        ]
+      },
+      {
+        "name": "r_thigh",
+        "file": "kinetic_approach_back_rig/r_thigh.png",
+        "parent": "torso",
+        "pivot": [
+          210.0,
+          368.0
+        ],
+        "offset": [
+          169,
+          328
+        ]
+      },
+      {
+        "name": "r_shin",
+        "file": "kinetic_approach_back_rig/r_shin.png",
+        "parent": "r_thigh",
+        "pivot": [
+          196.0,
+          400.0
+        ],
+        "offset": [
+          156,
+          378
+        ]
+      },
+      {
+        "name": "torso",
+        "file": "kinetic_approach_back_rig/torso.png",
+        "parent": null,
+        "pivot": [
+          246.0,
+          344.0
+        ],
+        "offset": [
+          179,
+          200
+        ]
+      },
+      {
+        "name": "near_arm",
+        "file": "kinetic_approach_back_rig/near_arm.png",
+        "parent": "torso",
+        "pivot": [
+          286.0,
+          274.0
+        ],
+        "offset": [
+          219,
+          252
+        ]
+      },
+      {
+        "name": "near_cuff_lip",
+        "file": "kinetic_approach_back_rig/near_cuff_lip.png",
+        "parent": "torso",
+        "pivot": [
+          286.0,
+          274.0
+        ],
+        "offset": [
+          260,
+          246
+        ]
+      },
+      {
+        "name": "head",
+        "file": "kinetic_approach_back_rig/head.png",
+        "parent": "torso",
+        "pivot": [
+          266.0,
+          240.0
+        ],
+        "offset": [
+          179,
+          49
+        ]
+      }
+    ]
+  }
+}

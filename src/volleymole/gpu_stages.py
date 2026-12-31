@@ -11,6 +11,8 @@ import time
 
 
 ROLES = ('state', 'action', 'person', 'tracking')
+DEVICES_HELP = ('四张 CUDA 卡，按逗号分隔。四模型依次执行回合状态、时序动作、场地检测、球轨迹；'
+                '八模型依次执行状态、动作框、人物、球轨迹。')
 
 
 def parse_devices(value):

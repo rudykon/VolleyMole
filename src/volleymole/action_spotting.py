@@ -17,6 +17,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from torchvision.models import resnet18
+from .model_catalog import model_id_for_hash
 
 CLASSES = ('serve', 'receive', 'set', 'spike', 'block', 'score')
 BACKBONE_URL = 'https://download.pytorch.org/models/resnet18-f37072fd.pth'
@@ -169,6 +170,7 @@ class LocalActionSpotter:
         self.sha256 = file_hash(checkpoint)
         if self.sha256 != manifest['checkpoint_sha256']:
             raise ValueError('Action checkpoint hash changed')
+        self.model_id = model_id_for_hash('action-spotting', self.sha256)
         self.config = manifest['inference']
         if manifest['classes'] != list(CLASSES) or manifest['feature_version'] != FEATURE_VERSION:
             raise ValueError('Action model ontology or feature version mismatch')
@@ -187,7 +189,7 @@ class LocalActionSpotter:
         features = self.backbone.encode(frames_bgr)
         probabilities = dense_probabilities(self.head, features, self.config['window'], self.config['stride'])
         rows = proposals(probabilities, times, self.config['threshold'], self.config['nms_sec'])
-        return [{**row, 'source_time_sec':row['time_sec'], 'model_sha256':self.sha256,
+        return [{**row, 'source_time_sec':row['time_sec'], 'model_id':self.model_id, 'model_sha256':self.sha256,
                  'feature_compute_policy':self.backbone.compute_policy,
                  'evidence_kind':'local_action_model', 'observation_status':'candidate',
                  'uncertainty':'Uncalibrated visual proposal; contact, success and score require contextual verification.'}

@@ -1,4 +1,4 @@
-"""Five art-directed identities: typography, illustration, palette and motion.
+"""Ten art-directed identities: typography, illustration, 3D PBR stages and motion.
 
 Selection is immutable and explicit. Legacy mix-and-match designs are retained.
 """
@@ -10,6 +10,7 @@ from .assets import asset_root
 from .art_themes import ArtTheme, get_theme
 from .title_templates import FONTS, get_template, text_layer, words, format_title
 from .studio_graphics import mix, orbit, regular_font, smooth, studio_ball, wordmark
+from .studio_3d import SUITE_3D_NAMES, prepare_backdrop_hdr, render_3d_stage, select_3d_episode, studio_3d_asset_paths
 
 
 @dataclass(frozen=True)
@@ -46,14 +47,23 @@ SUITES = (
                 (13,17,26),(242,245,251),(152,198,238),(174,168,221),True),
     DesignSuite('archive','胶片纪事','COURT ARCHIVE','retro','cinema','film',
                 (53,45,39),(243,238,229),(150,98,61),(161,145,121)),
+    DesignSuite('sunlit','晴空木场','SUNLIT COURT','papercut','editorial','paper',
+                (26,44,72),(249,244,232),(230,158,34),(58,128,196)),
+    DesignSuite('kinetic','潮玩波普','POP RALLY','clay','pop','prism',
+                (44,30,58),(254,249,241),(246,108,86),(94,198,174)),
 )
-SUITE_IDS = ('custom',)+tuple(s.name for s in SUITES)
+# The filmed venue has its own moving plates and title renderer. Keep it out
+# of the illustrated SuiteCard gallery, but share the live graphics system.
+SIDE_OUT = DesignSuite('side-out','场馆 4K','SIDE OUT','manga','arena','fade',
+                       (7,19,38),(250,249,242),(255,198,39),(117,193,228),True)
+ALL_SUITES = (*SUITES, SIDE_OUT)
+SUITE_IDS = ('custom',)+tuple(s.name for s in ALL_SUITES)
 EXTRA_ART = asset_root()/'design_suites/aurora-ball.png'
 
 
 def get_suite(name='custom'):
     if name=='custom': return None
-    for suite in SUITES:
+    for suite in ALL_SUITES:
         if suite.name==name: return suite
     raise ValueError(f'未知设计套装：{name}')
 
@@ -75,19 +85,27 @@ def suite_assets(name='custom'):
     suite=get_suite(name)
     return list(dict.fromkeys([Path(__file__), APP/'studio_graphics.py',
                               regular_font('zh'), regular_font('en')]
+                             +([APP/'studio_3d.py', APP/'studio_3d_repertoire.py', APP/'studio_3d_uniforms.py', *studio_3d_asset_paths(suite.name)] if suite and suite.name in SUITE_3D_NAMES else [])
                              +([get_template(suite.template(language)).font for language in ('zh','en')] if suite else [])
                              +([EXTRA_ART] if suite and suite.name=='aurora' else [])))
 
 
 def design_manifest(name,language='zh'):
     suite=get_suite(name)
+    if suite is SIDE_OUT:
+        return {**asdict(suite), 'language':language, 'title_template':suite.template(language),
+                'identity':'side-out-v2', 'motion_revision':2, 'title_hold_sec':2,
+                'hero_motion':'Blender Cycles venue camera, animated type and glint',
+                'transition_motion':'90-frame venue plate, full rally retained'}
+    is_3d=name in SUITE_3D_NAMES
     return {} if suite is None else {**asdict(suite),'language':language,'title_template':suite.template(language),
-        'motion_revision':2,'title_static_hold_sec':2.2,
-        'identity':'studio-editorial-v2', 'safe_margin_px':56,
+        'motion_revision':9 if is_3d else 2,'title_static_hold_sec':2.2,
+        'identity':'studio-3d-v9' if is_3d else 'studio-editorial-v2', 'safe_margin_px':56,
         'type_roles':({'headline':'brush_calligraphy','supporting':'kai','metadata':'kai','wordmark':'kai'}
                       if name=='sumi' else {'headline':'display','supporting':'regular','metadata':'regular'}),
         'typography_revision':3 if name=='sumi' else 1,
-        'hero_motion':'bounded studio drift; decorative geometry, not tracking evidence',
+        'hero_motion':('12-episode tactical multi-athlete living 3D Pixar diorama repertoire (12 unique arenas, 1-5 role- & phase-calibrated C2-smooth FK skeletal teammates/opponents per scene & 12 technical volleyball actions with real foreground net depth occlusion) with interactive PBR ball, live reflections & depth lighting; decorative, not tracking evidence'
+                       if is_3d else 'bounded studio drift; decorative geometry, not tracking evidence'),
         'transition_motion':'soft directional reveal; no transform on match footage'}
 
 
@@ -95,6 +113,7 @@ def hero_path(item,name):
     from .illustrated import illustration_for
     suite=get_suite(name)
     if not suite: raise ValueError('需选择设计套装')
+    if name in SUITE_3D_NAMES:return APP/'studio_3d.py'
     if name in ('matchday','atelier'):return APP/'studio_graphics.py'
     return EXTRA_ART if name=='aurora' else illustration_for(item,suite.art)
 
@@ -130,6 +149,8 @@ class SuiteCard:
         self.language=language
         bg=s.ink if s.dark else s.paper
         fg=s.paper if s.dark else s.ink
+        self.bg_srgb=bg
+        self.is_3d=name in SUITE_3D_NAMES
         muted=mix(bg,fg,.57)
         hairline=mix(bg,fg,.16)
         self.background=Image.new('RGBA',(720,1280),bg+(255,))
@@ -137,7 +158,7 @@ class SuiteCard:
         y,x=np.mgrid[0:1280,0:720].astype(np.float32)
         light=np.exp(-(((x-390)/330)**2+((y-775)/320)**2))
         pixels=np.asarray(self.background).copy()
-        tint=(12,17,26) if name=='aurora' else (8,8,10) if s.dark else (-3,-3,-4)
+        tint=(12,17,26) if name=='aurora' else ((8,8,10) if s.dark else (-3,-3,-4))
         pixels[:,:,:3]=np.clip(pixels[:,:,:3].astype(float)+light[:,:,None]*np.array(tint),0,255).astype('uint8')
         self.background=Image.fromarray(pixels)
         draw=ImageDraw.Draw(self.background)
@@ -153,7 +174,7 @@ class SuiteCard:
         wordmark(self.foreground,(56,64),fg,self.template)
         self._text(self.foreground,s.collection,12,muted,664,68,align='right',tracking=1.8,latin=True)
         front.line((56,126,664,126),fill=hairline,width=1)
-        centered=name in ('sumi','aurora')
+        centered=name in ('sumi','aurora','kinetic')
         align='center' if centered else 'left'
         anchor=360 if centered else 48
         label=rank_label(item['rank'],top_k,self.template,item.get('collection','highlights'))
@@ -178,9 +199,9 @@ class SuiteCard:
             front.line((56,423,90,423),fill=s.accent,width=2)
 
         # The huge number is quiet enough to read as composition, not a headline.
-        if name in ('matchday','atelier','archive'):
+        if name in ('matchday','atelier','archive','sunlit'):
             self._text(self.background,f'{item["rank"]:02d}',268,
-                       mix(bg,fg,.075 if s.dark else .065),40,484,latin=True)
+                       mix(bg,fg,.085 if s.dark else .065),40,484,latin=True)
         if name=='atelier':
             draw.rounded_rectangle((85,522,635,1010),radius=22,outline=hairline,width=1)
             draw.line((113,552,148,552),fill=s.accent,width=2)
@@ -198,19 +219,26 @@ class SuiteCard:
         elif name=='aurora':
             draw.ellipse((104,534,616,1046),outline=mix(bg,s.accent,.14),width=1)
 
-        if name in ('matchday','atelier'):
+        if self.is_3d:
+            # Pre-invert the exact 720x580 card backdrop slice so 3D lighting & numerals composite seamlessly
+            crop_rgb=np.asarray(self.background.crop((0,480,720,1060)).convert('RGB'))
+            self.backdrop_hdr=prepare_backdrop_hdr(name,crop_rgb)
+            self.episode=select_3d_episode(name,item)
+            self.hero=None
+        elif name in ('matchday','atelier'):
             base=(54,57,62) if s.dark else (234,231,219)
             accent=(198,65,47) if s.dark else (142,155,137)
             self.hero=studio_ball(486,base,accent,s.dark).copy()
         else:
             self.hero=_fit_art(hero_path(item,name),{'sumi':(430,456),'aurora':(444,444),'archive':(416,424)}[name])
         self.center=(390 if name in ('matchday','atelier') else 360,782)
-        shadow=Image.new('RGBA',(720,580))
-        sd=ImageDraw.Draw(shadow)
-        opacity=65 if s.dark else 20
-        sd.ellipse((207,488,557,511),fill=(0,0,0,opacity))
-        shadow=shadow.filter(ImageFilter.GaussianBlur(19))
-        self.background.alpha_composite(shadow,(0,480))
+        if not self.is_3d:
+            shadow=Image.new('RGBA',(720,580))
+            sd=ImageDraw.Draw(shadow)
+            opacity=65 if s.dark else 20
+            sd.ellipse((207,488,557,511),fill=(0,0,0,opacity))
+            shadow=shadow.filter(ImageFilter.GaussianBlur(19))
+            self.background.alpha_composite(shadow,(0,480))
         self._text(self.foreground,'回合精选' if language=='zh' else 'SELECTED RALLIES',
                    15,muted,48,1085,tracking=.8)
         self._text(self.foreground,f'{item["rank"]:02d} / {top_k:02d}',20,fg,664,1080,
@@ -237,22 +265,26 @@ class SuiteCard:
         from PIL import Image
         if not 0<=index<90:raise ValueError('标题动画帧索引越界')
         settle=(1-min(1.,index/11))**3
-        t=(index-45)/30
-        amplitude={'matchday':2.5,'atelier':2.,'sumi':1.7,'aurora':4.,'archive':1.4}[self.name]
-        dy=16*settle+amplitude*math.sin(t*.85)
-        dx=(-12 if self.name=='matchday' else 5)*settle
-        scale=1+.006*math.sin(t*.7)
-        size=tuple(max(1,round(value*scale)) for value in self.hero.size)
-        art=self.hero if size==self.hero.size else self.hero.resize(size,Image.Resampling.LANCZOS)
-        stage=Image.new('RGBA',(720,1280))
-        if self.name in ('matchday','atelier','aurora'):
-            s=self.suite
-            bg=s.ink if s.dark else s.paper
-            orbit(stage,(73,649,648,968),mix(bg,s.accent,.36),t)
-        stage.alpha_composite(art,(round(self.center[0]+dx-art.width/2),
-                                  round(self.center[1]+dy-art.height/2)))
         canvas=self.background.copy()
-        canvas.alpha_composite(stage.crop((0,480,720,1060)),(0,480))
+        if self.is_3d:
+            stage_3d=render_3d_stage(self.name,index,self.bg_srgb,backdrop_hdr=self.backdrop_hdr,episode=self.episode)
+            canvas.alpha_composite(stage_3d,(0,480))
+        else:
+            t=(index-45)/30
+            amplitude={'matchday':2.5,'atelier':2.,'sumi':1.7,'aurora':4.,'archive':1.4}[self.name]
+            dy=16*settle+amplitude*math.sin(t*.85)
+            dx=(-12 if self.name=='matchday' else 5)*settle
+            scale=1+.006*math.sin(t*.7)
+            size=tuple(max(1,round(value*scale)) for value in self.hero.size)
+            art=self.hero if size==self.hero.size else self.hero.resize(size,Image.Resampling.LANCZOS)
+            stage=Image.new('RGBA',(720,1280))
+            if self.name in ('matchday','atelier','aurora'):
+                s=self.suite
+                bg=s.ink if s.dark else s.paper
+                orbit(stage,(73,649,648,968),mix(bg,s.accent,.36),t)
+            stage.alpha_composite(art,(round(self.center[0]+dx-art.width/2),
+                                      round(self.center[1]+dy-art.height/2)))
+            canvas.alpha_composite(stage.crop((0,480,720,1060)),(0,480))
         # Entrance is complete before the readable hold begins.
         if index<11:
             foreground=self.foreground.copy()
@@ -287,14 +319,36 @@ def suite_headers(item,top_k,title,name,language='zh'):
     heading=text_layer(title.splitlines()[0],26,(250,250,252),684-right-18,template,
                        outline=(16,18,23),outline_width=1)
     canvas.alpha_composite(heading,(right+12,54-heading.height//2))
+    def _place(dst, src, dx, dy):
+        sx, sy = max(0, -dx), max(0, -dy)
+        tx, ty = max(0, dx), max(0, dy)
+        if sx < src.width and sy < src.height and tx < dst.width and ty < dst.height:
+            dst.alpha_composite(src, (tx, ty), (sx, sy))
+
     frames=[]
     for i in range(16):
-        # Small vertical arrival and alpha, never a growing decorative underline.
-        progress=1-(1-min(1.,i/10))**3
+        # Expressive per-suite kinetic arrival; frames[-1] settles identically for audit.
+        t_raw=min(1.,i/12)
+        progress=1-(1-t_raw)**3
         frame=Image.new('RGBA',canvas.size)
-        moving=canvas.copy()
-        moving.putalpha(moving.getchannel('A').point(lambda value:round(value*progress)))
-        frame.alpha_composite(moving,(0,round(-5*(1-progress))))
+        if name=='sunlit':
+            dy=round(14*(1-progress))
+            moving=canvas.copy()
+            moving.putalpha(moving.getchannel('A').point(lambda value:round(value*progress)))
+            _place(frame,moving,0,dy)
+        elif name=='kinetic':
+            # Joyful elastic overshoot settle before frame 15
+            inv=1-t_raw
+            bounce=(inv**2.4)*math.cos(t_raw*math.pi*1.5)
+            dy=round(18*bounce)
+            moving=canvas.copy()
+            moving.putalpha(moving.getchannel('A').point(lambda value:round(value*min(1.,i/7))))
+            _place(frame,moving,0,dy)
+        else:
+            p_legacy=1-(1-min(1.,i/10))**3
+            moving=canvas.copy()
+            moving.putalpha(moving.getchannel('A').point(lambda value:round(value*p_legacy)))
+            _place(frame,moving,0,round(-5*(1-p_legacy)))
         frames.append(cv2.cvtColor(np.asarray(frame),cv2.COLOR_RGBA2BGRA))
     return frames
 
@@ -336,6 +390,8 @@ def transition_sound(name):
         'sumi':('brown',.014,250,1600),
         'aurora':('pink',.020,1400,4800),
         'archive':('brown',.016,350,2300),
+        'sunlit':('pink',.018,450,2400),
+        'kinetic':('pink',.020,700,3200),
     }[name]
     return (f'anoisesrc=d=0.4:c={noise}:r=48000:a={level}:seed=42,'
             f'highpass=f={low},lowpass=f={high},afade=t=in:d=0.08,afade=t=out:st=0.14:d=0.26,'

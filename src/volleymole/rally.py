@@ -18,6 +18,24 @@ def grouped(indices, times, gap):
     return groups
 
 
+def score_rally(duration, ball_metrics, action_events, participation, config, selection_mode='rallies'):
+    """Score local proposals; detected spikes are hypotheses, not confirmed highlights."""
+    if selection_mode not in ('rallies', 'events'):
+        raise ValueError('未知候选选择模式')
+    features = {'duration': 0.,
+        'flight': min((ball_metrics['flight_ratio']+.75*ball_metrics['low_ball_ratio'])/.55, 1),
+        'turns': 0., 'actions': float(bool(action_events)),
+        'coverage': ball_metrics['visible_ratio'], 'participation': min(participation, 1)}
+    if selection_mode == 'rallies':
+        spikes = sum(e['action'] == 'spike' for e in action_events)
+        features.update(duration=min(duration/config.get('rally_duration_full_sec', 32), 1),
+            spike=min(spikes/2, 1), turns=min(ball_metrics['trajectory_changes']/12, 1),
+            actions=min(len(action_events)/5, 1))
+    parts = {key: round(config['weights'].get(key, 0)*value, 3) for key, value in features.items()}
+    quality = min(1., max(.2, participation/.85)**3) if selection_mode == 'rallies' else 1.
+    return round(sum(parts.values())*quality, 2), parts
+
+
 def build_manifest(source, analytics_path, ball_path, pts_path, directory, config, provenance, *, selection_mode='events'):
     if selection_mode not in ('rallies', 'events'):
         raise ValueError('未知候选选择模式')
@@ -129,18 +147,9 @@ def build_manifest(source, analytics_path, ball_path, pts_path, directory, confi
             if v1*v2 < 0 and min(abs(v1),abs(v2)) > .004*h and t[i]-last_turn > .35:
                 turns.append(float(t[i])); last_turn = t[i]
         participating = float(np.median(counts[s:e])) / max_count
-        features = {'duration': 0., 'flight': min((flight+.75*float(low[s:e].mean()))/.55, 1),
-                    'turns': 0., 'actions': float(bool(events)),
-                    'coverage': coverage, 'participation': min(participating, 1)}
-        if selection_mode=='rallies':
-            # Restore the complete-rally fallback from 4399475. Event discovery
-            # keeps its independent evidence-backed scoring and loose proposals.
-            features.update(duration=min((b-a)/28, 1), turns=min(len(turns)/12, 1),
-                            actions=min(len(events)/5, 1))
-        parts = {key: round(config['weights'][key]*v, 3) for key,v in features.items()}
-        # Sparse-player warmup must not outrank full play in the rally route.
-        quality = min(1., max(.2, participating/.85)**3) if selection_mode=='rallies' else 1.
-        score = round(sum(parts.values())*quality, 2)
+        metrics = {'flight_ratio': flight, 'low_ball_ratio': float(low[s:e].mean()),
+                   'visible_ratio': coverage, 'trajectory_changes': len(turns)}
+        score, parts = score_rally(b-a, metrics, events, participating, config, selection_mode)
         reasons = []
         warnings = []
         if b-a < config['min_rally_sec']:
