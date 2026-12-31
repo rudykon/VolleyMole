@@ -2,7 +2,7 @@
   <img src="src/volleymole/assets/branding/volleymole.svg" alt="VolleyMole" width="360">
   <h1>VolleyMole · 排球视频自动剪辑</h1>
   <p>从单机位比赛录像剪出五佳球、十佳球和趣味集锦，保留完整攻防与现场原声。</p>
-  <p><a href="README_EN.md">English</a> · <a href="https://github.com/rudykon/VolleyMole/releases/tag/v0.4.0">下载 v0.4.0</a> · <a href="#快速开始">快速开始</a> · <a href="docs/README.md">使用指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
+  <p><a href="README_EN.md">English</a> · <a href="https://github.com/rudykon/VolleyMole/releases/tag/v0.5.0">下载 v0.5.0</a> · <a href="#快速开始">快速开始</a> · <a href="docs/README.md">使用指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
 </div>
 
 <p align="center">
@@ -12,6 +12,18 @@
   <a href="https://github.com/rudykon/VolleyMole/releases/download/v0.4.0/VolleyMole-studio3d.mp4">3D 标题卡对比 · 3 秒</a> ·
   <a href="https://github.com/rudykon/VolleyMole/releases/download/side-out-v2.1.0/Side-Out-preview.mp4">Side Out 场馆片头与排名转场 · 20 秒</a>
 </p>
+
+## 年度混剪《不落》
+
+<p align="center">
+  <a href="https://github.com/rudykon/VolleyMole/releases/download/v0.5.0/VolleyMole-annual-preview.mp4"><img src="docs/media/annual.gif" width="608" alt="年度短片片头、黑白定格、往返和片尾问答"></a>
+</p>
+
+把一年的好球剪成横屏短片。可以从已有比赛剪辑单截取原片，也可以自己挑片段、改章名、指定定格和往返时刻。现场声会压低配乐，片尾留给球场上的对话。支持 720p 预览和 4K 输出。
+
+按[快速开始](#快速开始)安装后，运行 `volleymole annual demo --output runs/first-year`，也可以在网页打开 **专业工具 → 年度混剪 · 不落**。示例使用无声合成球场，不需要模型或 API。请安装中文字体或视觉素材包。
+
+[工程指南](docs/annual.md) · [可编辑示例 ZIP](https://github.com/rudykon/VolleyMole/releases/download/v0.5.0/VolleyMole-annual-demo.zip) · [完整预览 · 19.3 秒](https://github.com/rudykon/VolleyMole/releases/download/v0.5.0/VolleyMole-annual-preview.mp4)
 
 ## 选球与剪辑
 
@@ -116,10 +128,8 @@ flowchart LR
 
 | 下载 | 内容 |
 | --- | --- |
-| [v0.4.0](https://github.com/rudykon/VolleyMole/releases/tag/v0.4.0) | 源码、wheel、3D 动效预览和 SHA-256 |
+| [v0.5.0](https://github.com/rudykon/VolleyMole/releases/tag/v0.5.0) | 源码、wheel、《不落》示例工程、预览 MP4 和 SHA-256 |
 | [assets-v3](https://github.com/rudykon/VolleyMole/releases/tag/assets-v3) | 约 167 MiB，支持[离线导入](docs/模板与配音.md#assets) |
 | [Side Out v2.1.0](https://github.com/rudykon/VolleyMole/releases/tag/side-out-v2.1.0) | 可选 4K 剪辑包，含镜头、混音和独立校验入口 |
-
-下一阶段计划把年度集锦的分章、标题、重点特效和原声混音整理为可复用的扩展。当前版本专注于单场及多局剪辑。
 
 [贡献指南](CONTRIBUTING.md) · [开发与验证](docs/开发与验证.md) · [更新记录](CHANGELOG.md) · [MIT 代码许可](LICENSE) · [第三方来源与素材说明](THIRD_PARTY.md)

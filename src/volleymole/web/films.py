@@ -252,6 +252,18 @@ def publish_job(root, job, log='', cancelled=None):
         return publish_run(workspace, values.get('output'), title=title,
                            started=job.get('started_at') or job.get('created_at', 0),
                            reused=bool(re.search(r'\[render(?:_lively)?\] 复用已验证结果', log)), cancelled=cancelled)
+    if job.get('command') == 'annual' and job.get('subcommand') in {'demo', 'render'}:
+        directory = workspace.path(values.get('output'), exist=True)
+        source = workspace.path(str(directory / 'film.mp4'), exist=True)
+        timeline = read(workspace, directory / 'timeline.json')
+        if not timeline.get('sha256') or timeline.get('full_decode') != 'passed':
+            return []
+        title = timeline['title'] + (' · 年度示例' if job['subcommand'] == 'demo' else ' · 年度混剪')
+        chapters = [{'rank': i, 'title': timeline['titles'][row['chapter']]}
+                    for i, row in enumerate((c for c in timeline['clips'] if c['first']), 1)]
+        return [publish_file(workspace, source, title=title, cancelled=cancelled,
+                             inherited={'collection': 'annual', 'highlights': chapters},
+                             verified_sha256=timeline['sha256'])]
     if job.get('command') == 'broadcast' and job.get('subcommand') == 'assemble':
         source = workspace.path(values.get('movie'), exist=True)
         output = workspace.path(values.get('output'), exist=True)

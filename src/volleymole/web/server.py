@@ -55,12 +55,16 @@ class Workspace:
         self.media_cache=MediaCache(self)
 
     def path(self,value,*,exist=False):
+        return self.checked_path(self.root, value, exist=exist)
+
+    @staticmethod
+    def checked_path(root, value, *, exist=False):
         if not isinstance(value,str) or not value or '\x00' in value: raise ValueError('请选择工作区内的路径')
         path=Path(value).expanduser()
-        path=(self.root/path).resolve() if not path.is_absolute() else path.resolve()
-        if not path.is_relative_to(self.root): raise ValueError('只能访问当前工作区内的文件')
-        parts=path.relative_to(self.root).parts
-        if any(path.is_relative_to(self.root / area) for area in
+        path=(root/path).resolve() if not path.is_absolute() else path.resolve()
+        if not path.is_relative_to(root): raise ValueError('只能访问当前工作区内的文件')
+        parts=path.relative_to(root).parts
+        if any(path.is_relative_to(root / area) for area in
                (venues.PRODUCTION, venues.DELIVERY.parent, venues.HISTORY.parent)):
             raise ValueError('场馆工程和档案仅限本地访问，请从场馆页打开已发布内容')
         if any(SECRET.search(p) for p in parts if p!='.analysis-cache') or (parts and parts[0] in PROTECTED):
@@ -430,6 +434,10 @@ class Handler(BaseHTTPRequestHandler):
             if url.path=='/api/resume': return self.send_json(self.app.resume(body.get('path')))
             if url.path=='/api/jobs':
                 command=body.get('command');sub=body.get('subcommand');values=body.get('values',{}).copy()
+                if command=='annual' and sub=='init' and values.get('input_dir'):
+                    self.app.argument_path(values['input_dir'], 'output')
+                if command=='annual' and sub in ('demo','render','card','picks') and not values.get('output'):
+                    values['output']='runs/annual/'+time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:6]
                 if command=='broadcast':
                     if not broadcast.installed(self.app.root):
                         raise ValueError('当前工作区尚未安装片头与转场交付包')

@@ -6,7 +6,7 @@ recursive-include templates/builtin *.json
 recursive-exclude src/volleymole/assets *.png *.jpg *.jpeg *.webp *.ttf *.otf *.ttc
 prune scripts/annual_buluo
 exclude scripts/annual_buluo_frozen.py scripts/freeze_annual_buluo_template.py
-include docs/media/workbench.png docs/media/studio3d.gif
+include docs/media/workbench.png docs/media/studio3d.gif docs/media/annual.gif
 prune templates/custom
 prune templates/bundles
 global-exclude __pycache__ *.py[cod]

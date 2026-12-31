@@ -2,13 +2,31 @@
   <img src="src/volleymole/assets/branding/volleymole.svg" width="360" alt="VolleyMole">
   <h1>VolleyMole · Volleyball highlight editor</h1>
   <p>Turn single-camera match footage into a vertical top five, top ten or blooper reel.</p>
-  <p><a href="README.md">中文</a> · <a href="https://github.com/rudykon/VolleyMole/releases/tag/v0.4.0">Download v0.4.0</a> · <a href="CHANGELOG.md">Release history</a></p>
+  <p><a href="README.md">中文</a> · <a href="https://github.com/rudykon/VolleyMole/releases/tag/v0.5.0">Download v0.5.0</a> · <a href="CHANGELOG.md">Release history</a></p>
   <img src="docs/media/studio3d.gif" width="500" alt="The same diving save with Sunlit Court and Pop Rally graphics">
 </div>
 
 VolleyMole detects rallies, ranks plays across sets and crops around the ball. The edit keeps the original court audio and can add slow-motion replays. Every pick links back to a source file and timestamp. The Python CLI and Chinese-language web workspace use the same pipeline.
 
 [Watch the 20-second Side Out preview](https://github.com/rudykon/VolleyMole/releases/download/side-out-v2.1.0/Side-Out-preview.mp4) · [Compare the two animated title cards](https://github.com/rudykon/VolleyMole/releases/download/v0.4.0/VolleyMole-studio3d.mp4)
+
+## Annual film · v0.5.0
+
+Cut a landscape season film from selected clips or a previous match edit. The `annual` command groups plays into nine optional chapters, adds brush titles, and applies freezes or ping-pong replays only at marked moments. Supply your own soundtrack to duck it under court sound and fade it out before the closing exchange.
+
+![A silent animated court with chapter titles, a freeze and a ping-pong replay](docs/media/annual.gif)
+
+After installing the project and a CJK font, try the offline sample. It runs on CPU without models or API keys.
+
+```bash
+volleymole annual demo --output runs/first-year
+volleymole annual check --story runs/first-year/story.json
+volleymole annual render --story runs/first-year/story.json --quality 1080p --output runs/second-cut
+```
+
+Open `film.mp4` and inspect `review.jpg` and `timeline.json`. To start from your own material, run `volleymole annual init --input-dir data/season` on preselected clips, or `volleymole annual picks --from-run runs/my-match --output data/season` to extract original highlights. Use a new output directory each time. Check serves and complete attacks yourself before rendering. Times in the story refer to the individual source files.
+
+[Editable project](https://github.com/rudykon/VolleyMole/releases/download/v0.5.0/VolleyMole-annual-demo.zip) · [19.3-second preview](https://github.com/rudykon/VolleyMole/releases/download/v0.5.0/VolleyMole-annual-preview.mp4) · [Project format and examples in Chinese](docs/annual.md)
 
 ## First edit
 

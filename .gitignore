@@ -37,6 +37,7 @@ reports/
 
 # Python environments, build output and caches
 .venv/
+.venv-annual/
 venv/
 __pycache__/
 *.py[cod]

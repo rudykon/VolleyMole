@@ -9,6 +9,7 @@ from pathlib import Path
 COMMANDS = {
     'run': ('单视频剪辑', 'run_match', 'argument_parser'),
     'match': ('整场多局合辑', 'match_collection', 'match_argument_parser'),
+    'annual': ('年度混剪 · 不落', 'annual', 'argument_parser'),
     'infer': ('独立模型推理', 'inference', 'argument_parser'),
     'verify': ('成片完整性验证', 'run_match', 'verify_argument_parser'),
     'review-replays': ('慢回放复核', 'replay_stage', 'argument_parser'),
@@ -21,6 +22,7 @@ COMMANDS = {
     'templates': ('模板导入与导出', 'templates', 'argument_parser'),
 }
 LABELS = {
+    'story':'年度工程 JSON', 'roster':'人物对应表 JSON',
     'venue_intro':'场馆片头', 'venue_transition':'排名转场', 'venue_score':'片头配乐',
     'venue_card_score':'转场配乐', 'venue_mix':'片头与转场音量', 'venue_replay':'回放短转场',
     'movie':'原始成片', 'intro':'固定片头', 'score':'基础配乐（片头）', 'card_score':'排名卡配乐', 'report':'排名卡报告', 'transition':'排名卡转场',

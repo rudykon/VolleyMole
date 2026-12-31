@@ -49,6 +49,7 @@ jobs:
             test_action_spotting \
             test_analysis_cache \
             test_analysis_routing \
+            test_annual \
             test_assets \
             test_broadcast \
             test_consolidated_inference_entry \
